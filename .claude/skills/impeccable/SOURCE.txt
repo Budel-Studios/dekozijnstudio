@@ -1,0 +1,2 @@
+Impeccable 4.13.8 (engine 0.1.42), copied from https://github.com/pbakaus/impeccable at commit ef0e1c5 on 2026-12-14.
+Apache-2.0, see LICENSE and NOTICE.md. Update: npx impeccable update (or copy .claude/skills/impeccable from a newer release).

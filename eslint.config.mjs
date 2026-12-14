@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored agent skills (e.g. Impeccable): third-party code, not part of the site.
+    ".claude/**",
   ]),
 ]);
 
