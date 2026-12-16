@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +24,10 @@ export function LogoMark({ className }: { className?: string }) {
 /** @deprecated Use LogoMark. Kept so older imports keep working. */
 export const WindowMark = LogoMark;
 
-/** Wordmark + mark. `inverse` for dark backgrounds. */
+/**
+ * Wordmark + mark, as the brand SVG files (text outlined as paths, so the
+ * logo does not depend on the site font). `inverse` for dark backgrounds.
+ */
 export function Logo({
   inverse = false,
   className,
@@ -35,18 +39,17 @@ export function Logo({
     <Link
       href="/"
       aria-label="De Kozijnstudio, naar de homepage"
-      className={cn(
-        "inline-flex shrink-0 items-center gap-2.5",
-        inverse ? "text-paper" : "text-ink",
-        className,
-      )}
+      className={cn("inline-flex shrink-0 items-center", className)}
     >
-      <LogoMark />
-      <span className="whitespace-nowrap font-display text-xl leading-none tracking-[-0.03em] sm:text-[1.375rem]">
-        <span className="font-medium">de </span>
-        <span className="font-extrabold">kozijn</span>
-        <span className="font-medium">studio</span>
-      </span>
+      <Image
+        src={inverse ? "/brand/logo-inverse.svg" : "/brand/logo.svg"}
+        alt=""
+        width={243}
+        height={40}
+        unoptimized
+        loading={inverse ? "lazy" : "eager"}
+        className="h-8 w-auto sm:h-[2.125rem]"
+      />
     </Link>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Sora } from "next/font/google";
+import { Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -8,19 +8,13 @@ import { organizationSchema, jsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
-// Merkstijl 2026-09: characterful display face for headings, friendly sans for body.
-const heading = Bricolage_Grotesque({
-  variable: "--font-heading",
+// Rebrand 2026: one Swiss grotesque for headings and body (free alternative to
+// Suisse Int'l). The logo wordmark is an SVG file and does not use this font.
+const grotesk = Hanken_Grotesk({
+  variable: "--font-grotesk",
   subsets: ["latin"],
   display: "swap",
-  weight: ["500", "600", "700", "800"],
-});
-
-const body = Sora({
-  variable: "--font-body",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -48,7 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="nl"
-      className={`${heading.variable} ${body.variable} h-full antialiased`}
+      className={`${grotesk.variable} h-full antialiased`}
     >
       <head>
         <script

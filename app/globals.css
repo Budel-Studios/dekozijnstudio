@@ -3,31 +3,34 @@
 
 /*
   De Kozijnstudio — design tokens (Tailwind v4, CSS-based @theme).
-  MERKSTIJL: fris limoengroen als signatuur, warm gebroken wit, zacht
-  antraciet en een subtiele houttint.
+  REBRAND 2026 (actief, keuze gebruiker 15-12-2026): donkergroen + lime + mint,
+  Swiss grotesque (Hanken Grotesk), glasmorfisme alleen als accent.
   HOEKIG (okt 2026, keuze gebruiker): een kozijn is altijd haaks, en zo sluit
   de site aan op MTB Bouw. Geen afgeronde hoeken, geen pill-knoppen en geen
   zwevende schaduwen: vlakken worden gescheiden door lijnen (border-mist).
   De standaard radius-schaal van Tailwind is daarom leeggemaakt.
+  Contrast (WCAG AA, gemeten op mint #e6f1e8 en wit): muted 5,8:1 / 6,7:1,
+  wood 5,2:1 / 6,1:1. Gebruik voor gedempte tekst `text-muted`, niet ink/45–65.
 */
 @theme {
   /* Brand colours */
-  --color-ink: #23272a; /* antraciet — tekst & donkere vlakken */
-  --color-paper: #ffffff; /* wit — kaarten */
-  --color-paper-soft: #f7f6f3; /* warm gebroken wit — pagina-basis */
-  --color-mint: #f1f5e4; /* zachte limoen-tint — rustige accentvlakken */
-  --color-lime: #abe000; /* signatuurgroen — primaire CTA (tekst = ink) */
+  --color-ink: #15302b; /* donkergroen — tekst & donkere vlakken */
+  --color-paper: #ffffff; /* wit — kaarten / glas */
+  --color-paper-soft: #e6f1e8; /* mint — pagina-basis & rustige secties */
+  --color-mint: #e6f1e8; /* expliciete mint-alias */
+  --color-muted: #4a6159; /* gedempte tekst (AA op mint en wit) */
+  --color-lime: #abe000; /* MTB-lime — accent & primaire CTA (tekst = ink) */
   --color-lime-hover: #9bcc00;
-  --color-forest: #4d7c0f; /* leesbaar groen — links/iconen (AA op wit) */
-  --color-forest-hover: #3f6212;
-  --color-wood: #8a6a3d; /* hout — tekstaccent (AA op warm wit) */
-  --color-wood-soft: #c9a36b; /* natuurlijk hout — vlakken/kaders */
-  --color-mist: #e3dfd6; /* warme lijnen/vlakken */
+  --color-forest: #1e4a3c; /* mid-groen — links/secundaire accenten */
+  --color-forest-hover: #163a2f;
+  --color-wood: #52675f; /* salie — eyebrow-tekst (iets donkerder dan #5c7568 voor AA) */
+  --color-wood-soft: #aac3b2; /* salie — vlakken/kaders */
+  --color-mist: #cbddd0; /* mint-grijze lijnen */
 
-  /* Typography — Bricolage Grotesque (koppen) + Sora (tekst) via next/font */
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system,
+  /* Typography — Hanken Grotesk (koppen en tekst) via next/font */
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
-  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
 
   /* Type scale (display sizes for headings) */
   --text-display-sm: 2.25rem;
@@ -43,7 +46,7 @@
 
   /* Shadows — alleen een strakke lijn; panelen die over de pagina vallen
      (mega-menu) krijgen een korte, harde schaduw. */
-  --shadow-soft: 0 1px 0 rgb(35 39 42 / 0.06), 0 12px 24px -16px rgb(35 39 42 / 0.18);
+  --shadow-soft: 0 1px 0 rgb(21 48 43 / 0.06), 0 12px 24px -16px rgb(21 48 43 / 0.2);
 
   /* Aanvraagpaneel (slide-over, zoals op mtbbouw.com) */
   --animate-overlay-in: overlay-in 0.25s ease-out;
@@ -71,7 +74,7 @@
 
 /*
  * Custom prose overrides — keeps article typography in line with the brand
- * design system (Bricolage Grotesque headings, ink text, forest links, lime accents).
+ * design system (Hanken Grotesk headings, ink text, forest links, lime accents).
  */
 @layer base {
   .prose {
@@ -162,7 +165,7 @@
   }
 
   body {
-    background-color: var(--color-paper-soft); /* warm wit als pagina-basis */
+    background-color: var(--color-paper-soft); /* mint als pagina-basis */
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -179,9 +182,17 @@
     text-wrap: balance;
   }
 
-  /* Visible, brand-coloured focus state for accessibility (WCAG AA). */
+  /* Visible, brand-coloured focus state for accessibility (WCAG AA).
+     --focus-ring is forest on light surfaces and lime inside dark ones
+     (hero, ink sections, footer: mark them with data-tone="dark"). */
+  :root {
+    --focus-ring: var(--color-forest);
+  }
+  [data-tone="dark"] {
+    --focus-ring: var(--color-lime);
+  }
   :focus-visible {
-    outline: 3px solid var(--color-forest);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
   }
 
@@ -244,7 +255,7 @@
 .twente-map {
   --map-land: var(--color-ink);
   --map-road: #ffffff;
-  --map-border: #6f7275;
+  --map-border: #5f7a6f;
   --map-accent: var(--color-lime);
   --map-bg: var(--color-paper);
 }

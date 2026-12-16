@@ -35,7 +35,7 @@ Design-tokens (Tailwind/CSS — stem af op het echte logo):
 | `mist` | `#E7E5E0` | Lijnen, vlakken |
 | `lime` (MTB Bouw) | `#ABE000` | Subtiele merksignatuur — alleen als vlak/streepje/punt of als tekst op donkere achtergrond (te laag contrast op wit) |
 
-> **REBRAND 2026 (actief — vervangt bovenstaande tabel):** donkergroen + lime + mint, Swiss grotesque, **volledig hoekig**, glasmorfisme-accenten. Tokennamen zijn behouden, alleen de waarden hermapt in `app/globals.css`:
+> **REBRAND 2026 (actief — vervangt bovenstaande tabel; op 15-12-2026 door de gebruiker opnieuw leidend gemaakt. De tussentijdse merkstijl van sept 2026 — antraciet, warm wit, Bricolage Grotesque, Sora — is daarmee vervallen):** donkergroen + lime + mint, Swiss grotesque, **volledig hoekig**, glasmorfisme-accenten. Tokennamen zijn behouden, alleen de waarden hermapt in `app/globals.css`:
 > | Token | Nieuw | Gebruik |
 > |---|---|---|
 > | `ink` | `#15302B` (donkergroen) | tekst & donkere secties |
@@ -43,11 +43,13 @@ Design-tokens (Tailwind/CSS — stem af op het echte logo):
 > | `paper-soft` / `mint` | `#E6F1E8` | **pagina-basis** (body) & rustige secties |
 > | `lime` | `#ABE000` (MTB-lime) | accent + **primaire CTA** (tekst = `ink`); hover `lime-hover` `#9BCC00` |
 > | `forest` | `#1E4A3C` | links / secundaire accenten |
-> | `wood` | `#5C7568` (salie) | voorheen hout → gedempt groen accent (eyebrow-tekst) |
+> | `wood` | `#52675F` (salie) | eyebrow-tekst. Iets donkerder dan het oorspronkelijke voorstel `#5C7568`, dat op mint maar 4,3:1 haalt (AA vraagt 4,5:1) |
+> | `muted` | `#4A6159` | gedempte tekst (`text-muted`, 5,8:1 op mint). Gebruik dit in plaats van `text-ink/45…65` |
 > | `mist` | `#CBDDD0` | mint-grijze lijnen |
 >
 > - **Font:** Hanken Grotesk via `next/font` (vrij alternatief voor Suisse Int'l; `--font-grotesk` → `--font-sans`/`--font-display`). Suisse Int'l kan later self-hosted.
-> - **Hoekig:** alle radius-tokens `0px` + globale regel `[class*="rounded"]{border-radius:0!important}`.
+> - **Hoekig:** geen radius (zie "Hoekig ontwerp" hieronder: de radius-schaal is leeg).
+> - **Focus:** `--focus-ring` is forest; binnen donkere vlakken (`data-tone="dark"`) lime.
 > - **CTA:** primaire knop = lime met donkergroene tekst.
 
 Typografie: strakke, moderne sans (bv. `Inter` of `Geist` voor body; een verfijnde display-sans voor koppen). Ruime line-height, duidelijke type-schaal.
@@ -201,7 +203,7 @@ Home · Over ons · Kunststof kozijnen · Houten kozijnen · Aluminium kozijnen 
 
 #### Logo "hoekprofiel" (okt 2026, keuze gebruiker: concept C)
 - **Beeldmerk**: kozijnhoek met sponning — buitenste L in `currentColor` (ink / paper), binnenste L altijd `lime`. Geometrie (viewBox 40): `M5 38V5H38` + `M17 38V17H38`, stroke 6, rechte uiteinden.
-- **Woordmerk**: "de **kozijn**studio" in kleine letters, Bricolage Grotesque 500/800, tracking −0.03em. Component: `components/logo.tsx` (`Logo`, `LogoMark`; `WindowMark` = alias).
+- **Woordmerk**: "de **kozijn**studio" in kleine letters, Bricolage Grotesque 500/800, tracking −0.03em, als paden in de SVG-bestanden. Component: `components/logo.tsx` toont `public/brand/logo.svg` / `logo-inverse.svg` (dus los van het sitefont); `LogoMark` = alleen het beeldmerk. Sinds de rebrand (15-12-2026) is de donkere kleur `#15302B`.
 - **Bestanden**: `public/brand/logo.svg`, `logo-inverse.svg`, `logo-mark.svg`, `logo-mark-inverse.svg` (tekst als paden, font-onafhankelijk). App-iconen: `app/icon.svg` + `app/favicon.ico` (ink tegel, wit/lime merk), `app/apple-icon.png`, sitebreed deelbeeld `public/og/default.png` (via `lib/seo.ts`), logo voor schema `public/brand/logo-512.png`.
 - **Header**: volledig desktopmenu vanaf `xl` (1280px); daaronder hamburgermenu (bij `lg` paste het menu niet meer).
 - **Opschoning**: interne `TODO:`-notities in `data/kozijnen-gids.ts` worden niet meer getoond (gestript in `product-specs.tsx`, rij verborgen als er niets overblijft — de data blijft de checklist). Footer-claim vervangen door "Kozijnen met transparante prijzen, van inmeten tot montage." `/styleguide` op noindex. Lint schoon.
