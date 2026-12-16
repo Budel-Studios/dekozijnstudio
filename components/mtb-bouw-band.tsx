@@ -27,7 +27,7 @@ export function MtbBouwBand({ tone = "soft" }: { tone?: Tone }) {
           <h2 className={`mt-4 text-2xl sm:text-3xl ${dark ? "text-paper" : "text-ink"}`}>
             Kozijnen en bouwkundig werk in één planning
           </h2>
-          <p className={`mt-4 leading-relaxed ${dark ? "text-paper/70" : "text-ink/65"}`}>
+          <p className={`mt-4 leading-relaxed ${dark ? "text-paper/70" : "text-muted"}`}>
             {company.naam} is een handelsnaam van {company.entiteit}. MTB Bouw is
             het bouwbedrijf voor verbouw, renovatie en aan- en uitbouw. Moet er
             voor je nieuwe kozijnen een opening groter, een latei vervangen of
@@ -67,7 +67,7 @@ export function MtbBouwBand({ tone = "soft" }: { tone?: Tone }) {
                 <h3 className={`font-display font-semibold ${dark ? "text-paper" : "text-ink"}`}>
                   {service.title}
                 </h3>
-                <p className={`mt-2 text-sm leading-relaxed ${dark ? "text-paper/65" : "text-ink/60"}`}>
+                <p className={`mt-2 text-sm leading-relaxed ${dark ? "text-paper/65" : "text-muted"}`}>
                   {service.description}
                 </p>
               </div>

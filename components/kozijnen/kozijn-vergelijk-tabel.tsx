@@ -36,7 +36,7 @@ export function KozijnVergelijkTabel() {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-ink/50">
+      <p className="mt-3 text-xs leading-relaxed text-muted">
         De prijsklasse is een onderlinge vergelijking (€ = voordeligst, €€€ =
         hoogste segment), geen bedrag. Wat jouw kozijnen kosten, hangt af van
         profiel, maat, glas, kleur en montage. Dat staat in je voorstel, nadat we

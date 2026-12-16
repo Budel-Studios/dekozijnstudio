@@ -34,7 +34,7 @@ export function HeroSplit({ image = "/hero/hero-1.jpg" }: { image?: string }) {
             </span>
             .
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/65">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             Transparante prijzen incl. btw, vaste montagetarieven en complete
             bouwkundige begeleiding via MTB Bouw. Werkgebied: Twente &
             Oost-Nederland.
@@ -72,7 +72,7 @@ export function HeroSplit({ image = "/hero/hero-1.jpg" }: { image?: string }) {
 
           {/* Zwevende 'vanaf'-chip */}
           <div className="absolute -left-3 bottom-10 border border-white/30 bg-white/85 px-5 py-3 shadow-soft backdrop-blur-md sm:-left-6">
-            <p className="text-xs text-ink/55">Compleet, incl. montage</p>
+            <p className="text-xs text-muted">Compleet, incl. montage</p>
             <p className="font-display text-2xl font-semibold text-ink">
               Prijs <span className="text-forest">op aanvraag</span>
             </p>

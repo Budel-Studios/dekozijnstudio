@@ -61,7 +61,7 @@ export function ProfielTabs({
               <span
                 className={cn(
                   "text-[11px] font-semibold uppercase tracking-wide",
-                  selected ? "text-forest" : "text-ink/45",
+                  selected ? "text-forest" : "text-muted",
                 )}
               >
                 {tab.materiaal}

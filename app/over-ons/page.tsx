@@ -110,7 +110,7 @@ export default function OverOnsPage() {
                   <ContactLink kind="phone" location="over-ons" className={link}>
                     {company.telefoon}
                   </ContactLink>{" "}
-                  <span className="text-ink/60">({company.openingstijden})</span>
+                  <span className="text-muted">({company.openingstijden})</span>
                 </dd>
               </div>
               <div>

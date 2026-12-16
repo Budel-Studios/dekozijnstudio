@@ -347,7 +347,7 @@ export default function FaqPage() {
 
           <div className="mt-10 border border-mist bg-paper-soft p-6 text-center">
             <p className="font-medium text-ink">Staat je vraag er niet bij?</p>
-            <p className="mt-2 text-sm text-ink/65">
+            <p className="mt-2 text-sm text-muted">
               Neem contact met ons op, dan helpen we je verder.
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-3">

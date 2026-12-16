@@ -33,7 +33,7 @@ export function PriceSummary({
         {SHOW_PRODUCT_PRICES && (
           <div className="border-t border-mist pt-2">
             <Line k="Bruto (incl. btw)" v={formatEuro(totals.brutoInclBtw)} strong />
-            <p className="mt-0.5 text-xs text-ink/45">
+            <p className="mt-0.5 text-xs text-muted">
               waarvan btw ({MONTAGE.btwPercentage}%): {formatEuro(totals.btwBedrag)}
             </p>
           </div>
@@ -62,13 +62,13 @@ export function PriceSummary({
               <Line k="Aanbetaling bij opdracht" v={formatEuro(totals.aanbetaling)} />
               <Line k="Restant bij oplevering" v={formatEuro(totals.restantBijOplevering)} />
             </dl>
-            <p className="mt-2.5 text-xs leading-relaxed text-ink/45">
+            <p className="mt-2.5 text-xs leading-relaxed text-muted">
               De aanbetaling dekt de maatwerkproductie van je kozijnen. Het restant
               (resterend kozijndeel en montage) betaal je bij oplevering.
             </p>
           </>
         ) : (
-          <p className="mt-2.5 text-xs leading-relaxed text-ink/45">
+          <p className="mt-2.5 text-xs leading-relaxed text-muted">
             Bij maatwerk vragen we een aanbetaling voor de productie; de montage
             betaal je achteraf. De bedragen staan in je voorstel na het inmeten.
           </p>
@@ -91,7 +91,7 @@ function Line({
 }) {
   return (
     <div className="flex justify-between gap-3">
-      <dt className={cn("text-ink/60", strong && "font-medium text-ink")}>{k}</dt>
+      <dt className={cn("text-muted", strong && "font-medium text-ink")}>{k}</dt>
       <dd
         className={cn(
           "text-right text-ink",

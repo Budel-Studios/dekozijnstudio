@@ -7,7 +7,7 @@ export function RelatedArticles({ articles }: { articles: ArticleMeta[] }) {
 
   return (
     <aside aria-label="Gerelateerde artikelen">
-      <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-ink/40">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-muted">
         Gerelateerde artikelen
       </p>
       <ul className="space-y-2">

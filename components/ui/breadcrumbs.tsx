@@ -9,7 +9,7 @@ export type Crumb = {
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <nav aria-label="Kruimelpad">
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/55">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (

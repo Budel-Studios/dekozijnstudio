@@ -13,7 +13,7 @@ import { ContactLink } from "@/components/contact-link";
  */
 export function SiteFooter() {
   return (
-    <footer className="bg-ink text-paper">
+    <footer className="bg-ink text-paper" data-tone="dark">
       <div aria-hidden className="h-1 bg-lime" />
       {/* Same outer width as the header bar. */}
       <div className="mx-auto w-full max-w-[96rem] px-5 py-20 sm:px-6 md:py-24 lg:px-8">
@@ -35,19 +35,20 @@ export function SiteFooter() {
               prijzen inclusief btw.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <ContactLink
-                kind="phone"
-                location="footer"
-                className="inline-flex items-center bg-paper px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-lime"
-              >
-                {company.telefoon}
-              </ContactLink>
+              {/* Lime is reserved for the main action. */}
               <Link
                 href={primaryCta.href}
-                className="inline-flex items-center border border-paper/40 px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
+                className="inline-flex items-center bg-lime px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-lime-hover"
               >
                 {primaryCta.label}
               </Link>
+              <ContactLink
+                kind="phone"
+                location="footer"
+                className="inline-flex items-center border border-paper/40 px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
+              >
+                {company.telefoon}
+              </ContactLink>
             </div>
           </div>
         </div>
@@ -165,7 +166,7 @@ export function SiteFooter() {
                 </Link>
               ))}
             </nav>
-            <p className="label-mono text-paper/45">
+            <p className="label-mono text-paper/60">
               © {new Date().getFullYear()} {company.naam} · handelsnaam van {company.entiteit} · KvK {company.kvk}
             </p>
           </div>

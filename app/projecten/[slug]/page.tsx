@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: Props) {
               <blockquote className="border-l-4 border-lime pl-5 italic text-ink/75">{p.klantreactie}</blockquote>
             )}
             {p.prijsToelichting && blok("Wat het kostte", p.prijsToelichting)}
-            <p className="text-xs text-ink/55">Uitgevoerd door {p.uitvoerendePartij}.</p>
+            <p className="text-xs text-muted">Uitgevoerd door {p.uitvoerendePartij}.</p>
           </div>
           <div className="grid content-start gap-4">
             {p.fotos.map((f) => (

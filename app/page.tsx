@@ -224,7 +224,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema()) }} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden text-paper" aria-labelledby="hero-title">
+      <section className="relative overflow-hidden text-paper" aria-labelledby="hero-title" data-tone="dark">
         {/* Sfeerbeeld — geen eigen project. Vervangen door een echte projectfoto uit Enschede zodra die er is. */}
         <Image
           src="/images/home-hero.jpg"
@@ -234,7 +234,8 @@ export default function Home() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/20" />
+        {/* Mobile: text sits at the bottom, so darken from the bottom up; wider screens: from the left. */}
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/75 to-ink/35 sm:bg-gradient-to-r sm:from-ink/90 sm:via-ink/65 sm:to-ink/20" />
         <Container className="relative flex min-h-[34rem] items-end pb-16 pt-24 sm:min-h-[38rem] sm:pb-20">
           <div className="max-w-3xl">
             <p className="mb-5 inline-flex items-center gap-2 border border-paper/30 bg-ink/30 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] backdrop-blur-md">
@@ -275,7 +276,7 @@ export default function Home() {
           <div className="mt-12 grid gap-px overflow-hidden border border-mist bg-mist md:grid-cols-3">
             {redenen.map(({ icon: Icon, title, body }) => (
               <article key={title} className="bg-paper p-7 sm:p-9">
-                <span className="grid size-12 place-items-center bg-lime text-ink">
+                <span className="grid size-12 place-items-center border border-mist bg-paper-soft text-forest">
                   <Icon className="size-5" />
                 </span>
                 <h3 className="mt-8 text-xl text-ink">{title}</h3>
@@ -489,7 +490,7 @@ export default function Home() {
             <p className="mt-4 leading-relaxed text-ink/70">
               We werken vanuit Enschede, aan de {company.adres}. In elke wijk, en in de dorpen eromheen.
             </p>
-            <p className="label-mono mt-8 text-ink/55">Stadsdelen en kernen</p>
+            <p className="label-mono mt-8 text-muted">Stadsdelen en kernen</p>
             <ul className="mt-3 flex flex-wrap gap-2" aria-label="Stadsdelen en kernen van Enschede">
               {enschedeDelen.map((d) => (
                 <li key={d} className="border border-mist bg-paper px-3 py-1.5 text-sm text-ink/75">

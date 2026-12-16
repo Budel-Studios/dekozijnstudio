@@ -8,7 +8,7 @@ export function Keuzehulp() {
     <div className="grid gap-5 sm:grid-cols-2">
       {KEUZEHULP.map((item) => (
         <div key={item.situatie} className="border border-mist bg-paper p-6">
-          <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-ink/60">
+          <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-muted">
             <span aria-hidden className="h-3.5 w-1 bg-lime" />
             {item.situatie}
           </p>

@@ -44,8 +44,8 @@ export function LegalLayout({
           </div>
           <Eyebrow>Juridisch</Eyebrow>
           <h1 className="mt-4 text-display-sm text-ink sm:text-display">{title}</h1>
-          {intro && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink/60">{intro}</p>}
-          <p className="mt-5 text-sm text-ink/40">Laatst bijgewerkt: {lastUpdated}</p>
+          {intro && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>}
+          <p className="mt-5 text-sm text-muted">Laatst bijgewerkt: {lastUpdated}</p>
         </Container>
       </div>
 

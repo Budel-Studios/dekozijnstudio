@@ -14,7 +14,7 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
   return (
     <nav aria-label="Inhoudsopgave" className="hidden lg:block">
       <div className="sticky top-32">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted">
           Inhoudsopgave
         </p>
         <ol className="space-y-1.5">
@@ -24,7 +24,7 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
                 href={`#${item.id}`}
                 className={cn(
                   "block text-sm leading-snug transition-colors hover:text-forest",
-                  item.level === 3 ? "pl-3 text-ink/50" : "text-ink/70",
+                  item.level === 3 ? "pl-3 text-muted" : "text-ink/70",
                 )}
               >
                 {item.title}

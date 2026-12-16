@@ -123,7 +123,7 @@ export function TwenteMapFigure({
         className,
       )}
     >
-      <div className="label-mono flex items-center justify-between text-ink/45">
+      <div className="label-mono flex items-center justify-between text-muted">
         <span>52.3° N — 6.8° O</span>
         <span>14 gemeenten</span>
       </div>
@@ -153,7 +153,7 @@ export function TwenteMapFigure({
         >
           <div className="flex items-stretch whitespace-nowrap border border-mist bg-paper text-ink shadow-soft">
             <div className="py-2 pl-3.5 pr-4 leading-tight">
-              <div className="label-mono text-ink/50">{activePlace?.hasPage ? "Kozijnen in" : "Werkgebied"}</div>
+              <div className="label-mono text-muted">{activePlace?.hasPage ? "Kozijnen in" : "Werkgebied"}</div>
               <div className="mt-0.5 font-display text-base font-semibold tracking-[-0.01em]">{activePlace?.name}</div>
             </div>
             <span className="grid w-10 place-items-center bg-lime text-ink">
@@ -164,7 +164,7 @@ export function TwenteMapFigure({
       </div>
       <figcaption className="mt-6 flex items-end justify-between gap-4">
         <span className="font-display text-3xl font-semibold uppercase tracking-[0.3em] sm:text-5xl">Twente</span>
-        <span className="whitespace-nowrap text-right text-[0.625rem] leading-tight text-ink/45">
+        <span className="whitespace-nowrap text-right text-[0.625rem] leading-tight text-muted">
           Kaart: CBS/PDOK
           <br />© OpenStreetMap-bijdragers
         </span>

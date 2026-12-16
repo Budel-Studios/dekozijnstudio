@@ -82,7 +82,7 @@ export default function OffertePage() {
               </div>
             )}
 
-            <p className="mt-4 text-xs leading-relaxed text-ink/55">
+            <p className="mt-4 text-xs leading-relaxed text-muted">
               Je gegevens en foto&apos;s gaan per e-mail naar ons en worden niet gepubliceerd. Lees de{" "}
               <Link href="/privacy" className="underline underline-offset-2">
                 privacyverklaring

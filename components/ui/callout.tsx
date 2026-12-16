@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils";
 type CalloutVariant = "info" | "warning" | "disclaimer";
 
 const styles: Record<CalloutVariant, string> = {
-  info: "border-forest/20 bg-forest/5 text-forest",
+  info: "border-forest/30 bg-forest/5 text-ink",
   warning: "border-wood/30 bg-wood/8 text-ink",
   disclaimer:
-    "border-mist bg-paper-soft text-ink/65 text-sm",
+    "border-mist bg-paper-soft text-muted text-sm",
 };
 
 /**

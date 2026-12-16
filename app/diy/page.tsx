@@ -55,7 +55,7 @@ export default function DiyPage() {
             <h2 className="mt-4 text-2xl text-ink sm:text-3xl">
               Levering inclusief begeleiding
             </h2>
-            <p className="mt-4 leading-relaxed text-ink/65">
+            <p className="mt-4 leading-relaxed text-muted">
               Maatwerk kozijnen leveren we niet zomaar voor de deur. Bij elke
               DIY-levering zit een complete instructieset en kunt u tijdens de
               montage bellen met onze technische medewerkers.
@@ -72,7 +72,7 @@ export default function DiyPage() {
           <h2 className="mt-4 mb-6 text-2xl text-ink sm:text-3xl">
             Eerlijk advies over wanneer het werkt
           </h2>
-          <p className="leading-relaxed text-ink/65">
+          <p className="leading-relaxed text-muted">
             Zelf plaatsen werkt goed in de volgende situaties:
           </p>
           <FeatureList items={wasmogelijk} className="mt-5" />

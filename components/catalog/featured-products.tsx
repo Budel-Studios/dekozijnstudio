@@ -18,7 +18,7 @@ export function FeaturedProducts() {
             <h2 className="mt-4 text-2xl text-ink sm:text-3xl">
               Begin bij een product
             </h2>
-            <p className="mt-3 leading-relaxed text-ink/60">
+            <p className="mt-3 leading-relaxed text-muted">
               Kies een product en stel het samen in de configurator. Je ziet
               meteen wat de montage kost; de prijs van je kozijnen krijg je op maat.
             </p>

@@ -141,14 +141,14 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
                     type="button"
                     onClick={close}
                     aria-label="Sluiten"
-                    className="absolute right-4 top-4 grid size-10 place-items-center text-ink/60 transition-colors hover:bg-paper-soft hover:text-ink"
+                    className="absolute right-4 top-4 grid size-10 place-items-center text-muted transition-colors hover:bg-paper-soft hover:text-ink"
                   >
                     <CloseIcon className="size-6" />
                   </button>
                   <h2 id="aanvraag-titel" className="pr-10 text-2xl font-bold text-ink">
                     Vraag een voorstel
                   </h2>
-                  <p className="mt-1 text-sm text-ink/60">In drie korte stappen, vrijblijvend</p>
+                  <p className="mt-1 text-sm text-muted">In drie korte stappen, vrijblijvend</p>
                 </div>
                 <VoorstelForm
                   key={formKey}
@@ -166,7 +166,7 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
 }
 
 function ContactChips() {
-  const chip = "inline-flex items-center gap-1.5 text-xs text-ink/65 hover:text-ink";
+  const chip = "inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink";
   return (
     <div className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2">
       <ContactLink kind="phone" location="drawer" className={chip}>

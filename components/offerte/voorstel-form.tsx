@@ -63,7 +63,7 @@ const initial: FormState = {
 };
 
 const inputClass =
-  "w-full border border-mist bg-paper px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-ink/40 focus:border-forest focus:ring-2 focus:ring-forest/15 aria-[invalid=true]:border-red-500 sm:text-sm";
+  "w-full border border-mist bg-paper px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15 aria-[invalid=true]:border-red-500 sm:text-sm";
 
 /** Resize + re-encode a photo in the browser so uploads stay small. */
 async function compress(file: File): Promise<File> {
@@ -275,7 +275,7 @@ export function VoorstelForm({
         {STEPS.map((label, i) => (
           <li key={label} className="flex-1">
             <div className={cn("h-1.5 transition-colors duration-300", i <= step ? "bg-lime" : "bg-mist")} />
-            <span className={cn("mt-1.5 block text-[11px] font-medium", i === step ? "text-ink" : "text-ink/50")}>
+            <span className={cn("mt-1.5 block text-[11px] font-medium", i === step ? "text-ink" : "text-muted")}>
               {label}
             </span>
           </li>
@@ -288,7 +288,7 @@ export function VoorstelForm({
         <p className="text-xs font-semibold uppercase tracking-widest text-wood">
           Stap {step + 1} van {STEPS.length}
         </p>
-        <p className="text-xs text-ink/55">{STEPS[step]}</p>
+        <p className="text-xs text-muted">{STEPS[step]}</p>
       </div>
       <div className="mt-2.5 flex gap-1.5" aria-hidden>
         {STEPS.map((_, i) => (
@@ -414,7 +414,7 @@ export function VoorstelForm({
               <p className="text-sm font-medium text-ink" id={fid("fotos-label")}>
                 Foto&apos;s (optioneel)
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-ink/55">
+              <p className="mt-1 text-xs leading-relaxed text-muted">
                 {`Bijvoorbeeld de gevel en de kozijnen van binnen. Maximaal ${FOTO_LIMIETEN.maxAantal} foto's. We gebruiken ze alleen om je aanvraag te beoordelen; ze worden niet gepubliceerd.`}
               </p>
               <div className="mt-3 flex flex-wrap gap-3">
@@ -433,7 +433,7 @@ export function VoorstelForm({
                   </div>
                 ))}
                 {fotos.length < FOTO_LIMIETEN.maxAantal && (
-                  <label className="grid size-24 cursor-pointer place-items-center border border-dashed border-ink/25 text-center text-xs text-ink/60 hover:border-forest hover:text-forest focus-within:ring-2 focus-within:ring-forest/30">
+                  <label className="grid size-24 cursor-pointer place-items-center border border-dashed border-ink/25 text-center text-xs text-muted hover:border-forest hover:text-forest focus-within:ring-2 focus-within:ring-forest/30">
                     <span>{processing ? "Bezig…" : "+ Foto toevoegen"}</span>
                     <input
                       type="file"
@@ -464,7 +464,7 @@ export function VoorstelForm({
                   placeholder="Bijvoorbeeld: drie ramen aan de voorkant, ongeveer 120 bij 150 cm, en een achterdeur."
                 />
               </Field>
-              <p className="mt-1.5 text-xs text-ink/55">
+              <p className="mt-1.5 text-xs text-muted">
                 Globale maten zijn nog geen productiematen. Voordat er iets besteld wordt, meten we bij je thuis in.
               </p>
             </div>
@@ -643,7 +643,7 @@ function StepHeading({
       <h2 ref={ref} tabIndex={-1} className="font-display text-xl font-semibold text-ink outline-none">
         {title}
       </h2>
-      {hint && <p className="mt-1.5 text-sm text-ink/60">{hint}</p>}
+      {hint && <p className="mt-1.5 text-sm text-muted">{hint}</p>}
     </div>
   );
 }

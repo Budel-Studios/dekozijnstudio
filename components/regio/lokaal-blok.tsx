@@ -24,7 +24,7 @@ export function LokaalBlok({ titel, children }: { titel: string; children: React
           <div className="mt-4 space-y-4 leading-relaxed text-ink/70">{children}</div>
         </div>
         <nav aria-label="Kozijnen per plaats" className="self-end">
-          <p className="label-mono text-ink/55">Kozijnen per plaats</p>
+          <p className="label-mono text-muted">Kozijnen per plaats</p>
           <ul className="mt-3 border-t border-mist">
             {plaatsen.map((p) => (
               <li key={p.slug} className="border-b border-mist">
@@ -34,7 +34,7 @@ export function LokaalBlok({ titel, children }: { titel: string; children: React
                 >
                   <span>
                     Kozijnen in {p.name}
-                    <span className="ml-2 text-sm text-ink/50">{p.tagline}</span>
+                    <span className="ml-2 text-sm text-muted">{p.tagline}</span>
                   </span>
                   <ArrowUpRightIcon className="size-4 shrink-0 opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
                 </Link>

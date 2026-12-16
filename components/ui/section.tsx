@@ -27,7 +27,11 @@ export function Section({
   id?: string;
 }) {
   return (
-    <Tag id={id} className={cn("py-16 sm:py-20 lg:py-24", tones[tone], className)}>
+    <Tag
+      id={id}
+      data-tone={tone === "ink" ? "dark" : undefined}
+      className={cn("py-16 sm:py-20 lg:py-24", tones[tone], className)}
+    >
       {children}
     </Tag>
   );

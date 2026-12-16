@@ -38,7 +38,7 @@ function MegaPanel({ group, open, onClose }: { group: NavGroup; open: boolean; o
           <div>
             {/* p, not h2: menu panels are on every page and stay out of the outline. */}
             <p className="font-display text-2xl leading-tight tracking-[-0.02em] text-ink">{group.intro.title}</p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink/60">{group.intro.text}</p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{group.intro.text}</p>
             <Link
               href={group.intro.href}
               onClick={onClose}
@@ -61,7 +61,7 @@ function MegaPanel({ group, open, onClose }: { group: NavGroup; open: boolean; o
                 <span>
                   <span className="block text-lg font-medium tracking-[-0.01em] text-ink">{link.label}</span>
                   {link.description && (
-                    <span className="mt-0.5 block text-sm leading-snug text-ink/55">{link.description}</span>
+                    <span className="mt-0.5 block text-sm leading-snug text-muted">{link.description}</span>
                   )}
                 </span>
               </Link>
@@ -138,7 +138,7 @@ export function SiteHeader() {
             <Link
               href="/mtb-bouw"
               onClick={closeAll}
-              className="label-mono hidden border-l border-mist pl-4 text-ink/55 transition-colors hover:text-ink sm:block"
+              className="label-mono hidden border-l border-mist pl-4 text-muted transition-colors hover:text-ink sm:block"
             >
               <span className="block">Een merk van</span>
               <span className="block text-ink/85">MTB Bouw</span>
@@ -277,7 +277,7 @@ export function SiteHeader() {
                   >
                     {group.label}
                     <ChevronDownIcon
-                      className={cn("size-5 text-ink/45 transition-transform", open ? "rotate-180" : "-rotate-90")}
+                      className={cn("size-5 text-muted transition-transform", open ? "rotate-180" : "-rotate-90")}
                     />
                   </button>
                   <ul hidden={!open} className="space-y-4 pb-5">
@@ -288,7 +288,7 @@ export function SiteHeader() {
                           <span>
                             <span className="block text-lg font-medium text-ink">{link.label}</span>
                             {link.description && (
-                              <span className="mt-0.5 block text-sm text-ink/55">{link.description}</span>
+                              <span className="mt-0.5 block text-sm text-muted">{link.description}</span>
                             )}
                           </span>
                         </Link>
@@ -324,7 +324,7 @@ export function SiteHeader() {
             </ContactLink>
           </div>
 
-          <p className="label-mono mt-10 text-ink/55">
+          <p className="label-mono mt-10 text-muted">
             Een merk van{" "}
             <Link href="/mtb-bouw" className="text-ink underline underline-offset-4">
               MTB Bouw

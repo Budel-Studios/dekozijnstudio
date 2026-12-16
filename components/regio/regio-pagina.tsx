@@ -142,7 +142,7 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
               })}
             </ul>
             {!isHub && (
-              <p className="mt-6 text-sm leading-relaxed text-ink/65">
+              <p className="mt-6 text-sm leading-relaxed text-muted">
                 {data.naam} is geen vestiging maar hoort bij ons werkgebied.{" "}
                 <Link
                   href={hubPad}
@@ -195,7 +195,7 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
       >
         <div className="max-w-3xl space-y-4">
           {data.lokaleContext.map((alinea, i) => (
-            <p key={i} className="leading-relaxed text-ink/65">
+            <p key={i} className="leading-relaxed text-muted">
               {alinea}
             </p>
           ))}

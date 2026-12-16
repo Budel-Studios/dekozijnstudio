@@ -42,7 +42,7 @@ export function TwenteMapSection({
   };
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 overflow-hidden bg-ink text-paper">
+    <section id={id} aria-labelledby={`${id}-title`} data-tone="dark" className="scroll-mt-20 overflow-hidden bg-ink text-paper">
       <Container width="wide" className="py-20 md:py-28">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -80,7 +80,7 @@ export function TwenteMapSection({
                       <span
                         className={cn(
                           "label-num mt-0.5 w-7 transition-colors",
-                          isActive ? "text-lime" : "text-paper/45",
+                          isActive ? "text-lime" : "text-paper/60",
                         )}
                       >
                         {String(i + 1).padStart(2, "0")}

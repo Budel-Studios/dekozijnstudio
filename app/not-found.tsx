@@ -33,14 +33,14 @@ export default function NotFound() {
               <span />
             </div>
             <p className="relative font-display text-6xl font-semibold text-ink/80">404</p>
-            <p className="relative mt-1 text-sm text-ink/55">geen uitzicht hier…</p>
+            <p className="relative mt-1 text-sm text-muted">geen uitzicht hier…</p>
           </div>
         </div>
 
         <h1 className="text-display-sm font-semibold tracking-tight text-ink sm:text-display">
           Dit raam kijkt uit op niets.
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-ink/65">
+        <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted">
           De pagina die je zoekt bestaat niet (meer). Kies hieronder waar je
           naartoe wilt, of ga terug naar de homepage.
         </p>
@@ -59,7 +59,7 @@ export default function NotFound() {
             >
               <span>
                 <span className="block text-sm font-medium text-ink group-hover:text-forest">{s.label}</span>
-                <span className="block text-xs text-ink/55">{s.note}</span>
+                <span className="block text-xs text-muted">{s.note}</span>
               </span>
               <ArrowRightIcon className="size-4 shrink-0 text-ink/30 transition-transform group-hover:translate-x-0.5 group-hover:text-forest" />
             </Link>

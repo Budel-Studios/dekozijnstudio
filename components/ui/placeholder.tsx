@@ -24,7 +24,7 @@ export function Placeholder({
         className,
       )}
     >
-      <span className="text-sm font-medium uppercase tracking-widest text-ink/45">
+      <span className="text-sm font-medium uppercase tracking-widest text-muted">
         {children ?? label}
       </span>
     </div>

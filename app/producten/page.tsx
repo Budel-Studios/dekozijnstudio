@@ -76,7 +76,7 @@ export default function ProductenPage() {
             <div className="mb-8 max-w-xl">
               <Eyebrow>{familie.titel}</Eyebrow>
               <h2 className="mt-4 text-2xl text-ink sm:text-3xl">{familie.titel}</h2>
-              <p className="mt-3 leading-relaxed text-ink/60">{familie.omschrijving}</p>
+              <p className="mt-3 leading-relaxed text-muted">{familie.omschrijving}</p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {familie.presets.map((preset) => (

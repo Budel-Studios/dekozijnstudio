@@ -122,7 +122,7 @@ export default function MtbBouwPage() {
                 </span>
               ))}
             </div>
-            <p className="mt-4 text-sm text-ink/60">
+            <p className="mt-4 text-sm text-muted">
               Het volledige aanbod vind je op{" "}
               <a href={MTB_URL} target="_blank" rel="noopener noreferrer" className={link}>
                 mtbbouw.com

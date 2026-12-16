@@ -178,7 +178,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
             <p className="text-xs font-semibold uppercase tracking-widest text-wood">
               Stap {step + 1} van {STEPS.length}
             </p>
-            <p className="text-xs text-ink/50">{STEPS[step]}</p>
+            <p className="text-xs text-muted">{STEPS[step]}</p>
           </div>
           <div className="mt-2.5 flex gap-1.5" aria-hidden>
             {STEPS.map((_, i) => (
@@ -267,14 +267,14 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
                 onChange={(v) => update({ aantal: v })}
               />
             </div>
-            <p className="mt-4 text-sm text-ink/55">
+            <p className="mt-4 text-sm text-muted">
               Oppervlak per kozijn: <strong>{breakdown.areaM2.toFixed(2)} m²</strong>
             </p>
 
             {showDraairichting && (
               <fieldset className="mt-7">
                 <legend className="mb-3 text-sm font-medium text-ink">
-                  Draairichting <span className="font-normal text-ink/45">(van buitenaf gezien)</span>
+                  Draairichting <span className="font-normal text-muted">(van buitenaf gezien)</span>
                 </legend>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {CONFIG_DRAAIRICHTING.map((d) => (
@@ -316,7 +316,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
               <legend className="mb-3 text-sm font-medium text-ink">Kleur</legend>
               {(["standaard", "ral", "hout"] as KleurCategorie[]).map((cat) => (
                 <div key={cat} className="mb-4 last:mb-0">
-                  <p className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/45">
+                  <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">
                     {KLEUR_CATEGORIE_LABEL[cat]}
                   </p>
                   <div className="flex flex-wrap gap-2.5">
@@ -394,7 +394,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
                         <input type="checkbox" checked={checked} onChange={() => toggleOptie(o.value)} className="size-4 accent-forest" />
                         <span className="text-sm font-medium text-ink">{o.label}</span>
                       </span>
-                      <span className="mt-1 pl-6 text-xs text-ink/55">{o.description}</span>
+                      <span className="mt-1 pl-6 text-xs text-muted">{o.description}</span>
                     </label>
                   );
                 })}
@@ -415,7 +415,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
               />
               <span>
                 <span className="block text-sm font-medium text-ink">Ventilatierooster toevoegen</span>
-                <span className="mt-0.5 block text-xs text-ink/55">Aanbevolen bij goed isolerende kozijnen.</span>
+                <span className="mt-0.5 block text-xs text-muted">Aanbevolen bij goed isolerende kozijnen.</span>
               </span>
             </label>
 
@@ -498,7 +498,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
               <>
                 <MontageEditor config={config} checkedIds={montageChecked} onToggle={toggleMontage} />
                 <div className="mt-5 flex items-center justify-between border-t border-mist pt-4 text-sm">
-                  <span className="text-ink/60">Montage subtotaal (incl. btw)</span>
+                  <span className="text-muted">Montage subtotaal (incl. btw)</span>
                   <span className="font-semibold text-ink">
                     {formatEuro(totals.montage.subtotaalInclBtw)}
                   </span>
@@ -514,24 +514,24 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
             <div className="border border-forest/20 bg-forest/5 p-6 text-center">
               {SHOW_PRODUCT_PRICES ? (
                 <>
-                  <p className="text-sm text-ink/60">
+                  <p className="text-sm text-muted">
                     {totals.isde.subsidie > 0 ? "Netto investering (na ISDE, incl. btw)" : "Geschat totaal (incl. btw)"}
                   </p>
                   <p className="mt-1 font-display text-4xl font-semibold text-ink">
                     {formatEuro(totals.nettoInvestering)}
                   </p>
-                  <p className="mt-1 text-sm text-ink/55">
+                  <p className="mt-1 text-sm text-muted">
                     Bruto {formatEuro(totals.brutoInclBtw)}
                     {totals.isde.subsidie > 0 ? ` · ISDE − ${formatEuro(totals.isde.subsidie)}` : ""}
                   </p>
                 </>
               ) : (
                 <>
-                  <p className="text-sm text-ink/60">Kozijnprijs</p>
+                  <p className="text-sm text-muted">Kozijnprijs</p>
                   <p className="mt-1 font-display text-2xl font-semibold text-ink">
                     {PRICE_ON_REQUEST}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/55">
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
                     Je kozijnprijs stellen we op maat vast na je aanvraag. De
                     montagekosten zie je hierboven al wel, per werkzaamheid.
                   </p>
@@ -644,7 +644,7 @@ function LiveSummary({
       {/* Live tekening (buitenaanzicht) */}
       <div className="mb-5 border border-mist bg-paper p-4">
         <KozijnPreview config={config} />
-        <p className="mt-2 text-center text-xs uppercase tracking-widest text-ink/40">
+        <p className="mt-2 text-center text-xs uppercase tracking-widest text-muted">
           Buitenaanzicht
         </p>
         {profiel?.specs && (
@@ -654,7 +654,7 @@ function LiveSummary({
                 <span className="relative block size-10 shrink-0 overflow-hidden border border-mist bg-paper">
                   <Image src={profiel.afbeelding} alt={`Profiel ${profiel.label}`} fill sizes="40px" className="object-contain p-0.5" />
                 </span>
-                <span className="text-[11px] font-medium uppercase tracking-wide text-ink/55">{profiel.label}</span>
+                <span className="text-[11px] font-medium uppercase tracking-wide text-muted">{profiel.label}</span>
               </div>
             )}
             <SpecRow label="Zichtbreedte" value={`${profiel.specs.kozijnMm[0]} mm`} />
@@ -675,7 +675,7 @@ function LiveSummary({
       <dl className="mt-4 space-y-2 text-sm">
         {rows.map(([label, value]) => (
           <div key={label} className="flex justify-between gap-3">
-            <dt className="text-ink/55">{label}</dt>
+            <dt className="text-muted">{label}</dt>
             <dd className="text-right font-medium text-ink">{value}</dd>
           </div>
         ))}
@@ -685,7 +685,7 @@ function LiveSummary({
         {hasProduct ? (
           <PriceSummary totals={totals} />
         ) : (
-          <p className="text-xs text-ink/45">
+          <p className="text-xs text-muted">
             {SHOW_PRODUCT_PRICES
               ? "Kies materiaal, type en glas voor een live prijsoverzicht."
               : "Kies materiaal, type en glas voor een overzicht van je samenstelling en de montagekosten."}
@@ -703,7 +703,7 @@ function Step({ title, hint, children }: { title: string; hint?: string; childre
     <div>
       <div className="mb-6">
         <h2 className="font-display text-xl font-semibold text-ink">{title}</h2>
-        {hint && <p className="mt-1.5 text-sm text-ink/55">{hint}</p>}
+        {hint && <p className="mt-1.5 text-sm text-muted">{hint}</p>}
       </div>
       {children}
     </div>
@@ -739,7 +739,7 @@ function SelectCard({
           </span>
         )}
       </span>
-      {description && <span className="text-xs leading-relaxed text-ink/55">{description}</span>}
+      {description && <span className="text-xs leading-relaxed text-muted">{description}</span>}
     </button>
   );
 }
@@ -784,7 +784,7 @@ function ProfielCard({
         )}
       </span>
       {profiel.omschrijving && (
-        <span className="text-xs leading-relaxed text-ink/55">{profiel.omschrijving}</span>
+        <span className="text-xs leading-relaxed text-muted">{profiel.omschrijving}</span>
       )}
       {specs && (
         <span className="mt-1.5 flex flex-wrap gap-1.5">
@@ -799,7 +799,7 @@ function ProfielCard({
 
 function SpecChip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="bg-mist/70 px-1.5 py-0.5 text-[11px] font-medium text-ink/65">
+    <span className="bg-mist/70 px-1.5 py-0.5 text-[11px] font-medium text-muted">
       {children}
     </span>
   );
@@ -808,7 +808,7 @@ function SpecChip({ children }: { children: React.ReactNode }) {
 function SpecRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-3">
-      <dt className="text-ink/50">{label}</dt>
+      <dt className="text-muted">{label}</dt>
       <dd className="font-medium text-ink/80">{value}</dd>
     </div>
   );
@@ -842,7 +842,7 @@ function NumberField({
         }}
         className="w-full border border-mist bg-paper px-4 py-3 text-sm text-ink outline-none focus:border-forest focus:ring-2 focus:ring-forest/15"
       />
-      <p className="mt-1 text-xs text-ink/40">{min}–{max}</p>
+      <p className="mt-1 text-xs text-muted">{min}–{max}</p>
     </div>
   );
 }

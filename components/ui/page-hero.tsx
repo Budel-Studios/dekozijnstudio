@@ -41,7 +41,7 @@ export function PageHero({
             {title}
           </h1>
           {lead && (
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/65">
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
               {lead}
             </p>
           )}

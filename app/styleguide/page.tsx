@@ -63,7 +63,7 @@ export default function StyleguidePage() {
           <h1 className="text-display-sm sm:text-display mt-5 text-ink">
             Styleguide
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/55">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
             Tokens en componenten van De Kozijnstudio. Premium, minimal,
             toegankelijk.
           </p>
@@ -95,7 +95,7 @@ export default function StyleguidePage() {
                 key={t.label}
                 className="flex flex-wrap items-baseline gap-x-4 gap-y-1"
               >
-                <span className="w-28 shrink-0 text-xs uppercase tracking-widest text-ink/40">
+                <span className="w-28 shrink-0 text-xs uppercase tracking-widest text-muted">
                   {t.label}
                 </span>
                 <span className={`${t.className} text-ink`}>
@@ -105,7 +105,7 @@ export default function StyleguidePage() {
             ))}
             <div className="grid gap-4 pt-4 sm:grid-cols-2">
               <div className="border border-mist p-5">
-                <p className="text-xs uppercase tracking-widest text-ink/40">
+                <p className="text-xs uppercase tracking-widest text-muted">
                   Display — Hanken Grotesk
                 </p>
                 <p className="mt-2 font-display text-2xl text-ink">
@@ -113,7 +113,7 @@ export default function StyleguidePage() {
                 </p>
               </div>
               <div className="border border-mist p-5">
-                <p className="text-xs uppercase tracking-widest text-ink/40">
+                <p className="text-xs uppercase tracking-widest text-muted">
                   Body — Hanken Grotesk
                 </p>
                 <p className="mt-2 leading-relaxed text-ink/70">
