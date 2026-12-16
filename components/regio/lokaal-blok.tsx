@@ -16,21 +16,21 @@ export function LokaalBlok({ titel, children }: { titel: string; children: React
   const plaatsen = mapPlaces().filter((p) => p.hasPage);
 
   return (
-    <Section className="border-t border-mist">
+    <Section className="border-t border-border">
       <Container className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
           <Eyebrow>Enschede en Twente</Eyebrow>
-          <h2 className="mt-4 text-2xl text-ink sm:text-3xl">{titel}</h2>
+          <h2 className="mt-4 text-h2 text-ink">{titel}</h2>
           <div className="mt-4 space-y-4 leading-relaxed text-ink/70">{children}</div>
         </div>
         <nav aria-label="Kozijnen per plaats" className="self-end">
-          <p className="label-mono text-muted">Kozijnen per plaats</p>
-          <ul className="mt-3 border-t border-mist">
+          <p className="label-caps text-muted">Kozijnen per plaats</p>
+          <ul className="mt-3 border-t border-border">
             {plaatsen.map((p) => (
-              <li key={p.slug} className="border-b border-mist">
+              <li key={p.slug} className="border-b border-border">
                 <Link
                   href={p.href}
-                  className="group flex items-center justify-between gap-4 py-3 text-ink transition-colors hover:text-forest"
+                  className="group flex items-center justify-between gap-4 py-3 text-ink transition-colors hover:text-accent-ink"
                 >
                   <span>
                     Kozijnen in {p.name}
@@ -40,10 +40,10 @@ export function LokaalBlok({ titel, children }: { titel: string; children: React
                 </Link>
               </li>
             ))}
-            <li className="border-b border-mist">
+            <li className="border-b border-border">
               <Link
                 href="/werkgebied"
-                className="group flex items-center justify-between gap-4 py-3 text-ink transition-colors hover:text-forest"
+                className="group flex items-center justify-between gap-4 py-3 text-ink transition-colors hover:text-accent-ink"
               >
                 <span>Heel Twente</span>
                 <ArrowUpRightIcon className="size-4 shrink-0 opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />

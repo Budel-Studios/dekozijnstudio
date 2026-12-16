@@ -36,5 +36,9 @@ export const MODULES = {
   diy: false,
 } as const;
 
-/** Internal design pages (styleguide, hero options) are never public in production. */
-export const SHOW_INTERNAL_PAGES = process.env.NODE_ENV !== "production";
+/**
+ * Internal design pages (styleguide, hero options): visible in development and
+ * on Vercel previews, never on the production site. Always noindex.
+ */
+export const SHOW_INTERNAL_PAGES =
+  process.env.NODE_ENV !== "production" || process.env.VERCEL_ENV === "preview";

@@ -21,7 +21,7 @@ import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 
 const CATEGORIES: ProductCategorie[] = ["ramen", "deuren", "schuifpuien"];
 
-const link = "font-medium text-forest underline underline-offset-2";
+const link = "font-medium text-accent-ink underline underline-offset-2";
 
 /**
  * Page copy per category (SEO title, description, H1, lead and one practical
@@ -149,7 +149,7 @@ export default async function CategoriePage({
         actions={
           <>
             <Button href="/configurator">Naar de configurator</Button>
-            <Button href="/offerte" variant="secondary">Vraag een voorstel</Button>
+            <Button href="/offerte" variant="secondary">Plan een adviesgesprek</Button>
           </>
         }
       />
@@ -159,7 +159,7 @@ export default async function CategoriePage({
           <Container>
             <div className="mb-8 max-w-xl">
               <Eyebrow>{familie.titel}</Eyebrow>
-              <h2 className="mt-4 text-2xl text-ink sm:text-3xl">{familie.titel}</h2>
+              <h2 className="mt-4 text-h2 text-ink">{familie.titel}</h2>
               <p className="mt-3 leading-relaxed text-muted">{familie.omschrijving}</p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -173,7 +173,7 @@ export default async function CategoriePage({
 
       <Section tone={families.length % 2 === 0 ? "paper" : "soft"}>
         <Container width="narrow">
-          <h2 className="text-xl text-ink">Waar je op let</h2>
+          <h2 className="text-h3 text-ink">Waar je op let</h2>
           <p className="mt-3 leading-relaxed text-ink/70">{tekst.aandachtspunt}</p>
           <p className="mt-4 leading-relaxed text-ink/70">
             Twijfel je over het materiaal?{" "}
@@ -197,7 +197,7 @@ export default async function CategoriePage({
         lead="Vertel ons wat je wilt. Je krijgt een voorstel met de kozijnen en de montage per onderdeel."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/producten" variant="light">
               Alle producten
             </Button>

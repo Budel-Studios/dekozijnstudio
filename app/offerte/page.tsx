@@ -17,7 +17,7 @@ import { MODULES } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Voorstel voor nieuwe kozijnen aanvragen",
   description:
-    "Vraag een voorstel aan voor jouw kozijnen. Deel je woonplaats, wensen en eventueel foto's, zodat we gericht naar je situatie kunnen kijken.",
+    "Plan een adviesgesprek voor jouw kozijnen. Deel je woonplaats, wensen en eventueel foto's, zodat we gericht naar je situatie kunnen kijken.",
   path: "/offerte",
 });
 
@@ -40,14 +40,14 @@ export default async function OffertePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: jsonLd(breadcrumbSchema([{ label: "Home", href: "/" }, { label: "Vraag een voorstel", href: "/offerte" }])),
+          __html: jsonLd(breadcrumbSchema([{ label: "Home", href: "/" }, { label: "Plan een adviesgesprek", href: "/offerte" }])),
         }}
       />
       <PageHero
-        eyebrow="Vraag een voorstel"
+        eyebrow="Plan een adviesgesprek"
         title="Vertel ons over jouw kozijnen"
         lead="Drie korte stappen: je wens, je situatie en hoe we je kunnen bereiken. Foto's en maten zijn niet verplicht. Een aanvraag is vrijblijvend."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Vraag een voorstel" }]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Plan een adviesgesprek" }]}
       />
 
       <Section>
@@ -58,18 +58,18 @@ export default async function OffertePage({
 
           <aside className="lg:sticky lg:top-32">
             <Eyebrow>Wat er daarna gebeurt</Eyebrow>
-            <h2 className="mb-6 mt-4 text-xl font-semibold text-ink">Na je aanvraag</h2>
+            <h2 className="mb-6 mt-4 text-h3 text-ink">Na je aanvraag</h2>
             <FeatureList items={inmeten ? [...naAanvraag, inmeten] : naAanvraag} />
 
-            <div className="mt-8 border border-mist bg-paper-soft p-6">
+            <div className="mt-8 border border-border bg-bg p-6">
               <p className="font-semibold text-ink">Liever direct contact?</p>
               <p className="mt-2 text-sm leading-relaxed text-ink/70">
                 Bel{" "}
-                <ContactLink kind="phone" location="offerte" className="font-medium text-forest underline underline-offset-2">
+                <ContactLink kind="phone" location="offerte" className="font-medium text-accent-ink underline underline-offset-2">
                   {company.telefoon}
                 </ContactLink>{" "}
                 of stuur een{" "}
-                <ContactLink kind="whatsapp" location="offerte" className="font-medium text-forest underline underline-offset-2">
+                <ContactLink kind="whatsapp" location="offerte" className="font-medium text-accent-ink underline underline-offset-2">
                   WhatsApp-bericht
                 </ContactLink>
                 .
@@ -77,7 +77,7 @@ export default async function OffertePage({
             </div>
 
             {MODULES.configurator && (
-              <div className="mt-4 border border-mist bg-paper-soft p-6">
+              <div className="mt-4 border border-border bg-bg p-6">
                 <p className="font-semibold text-ink">Weet je al precies wat je wilt?</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink/70">
                   Stel je kozijn zelf samen in de configurator en stuur je project in één keer door.

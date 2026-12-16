@@ -33,7 +33,7 @@ export function MontageEditor({
 
   if (regels.length === 0) {
     return (
-      <p className="border border-mist bg-paper-soft px-4 py-3 text-sm text-muted">
+      <p className="border border-border bg-bg px-4 py-3 text-sm text-muted">
         Geen montagewerkzaamheden van toepassing (zonder montage of nog geen
         configuratie).
       </p>
@@ -47,8 +47,8 @@ export function MontageEditor({
         if (inCat.length === 0) return null;
         return (
           <div key={categorie}>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-wood">{categorie}</p>
-            <div className="divide-y divide-mist border border-mist">
+            <p className="mb-2 label-caps text-muted">{categorie}</p>
+            <div className="divide-y divide-border border border-border">
               {inCat.map((regel) => (
                 <MontageRow
                   key={regel.id}
@@ -63,7 +63,7 @@ export function MontageEditor({
         );
       })}
 
-      <p className="border border-wood/30 bg-wood/5 px-4 py-3 text-xs leading-relaxed text-ink/70">
+      <p className="border border-border bg-accent-soft px-4 py-3 text-xs leading-relaxed text-ink/70">
         <strong className="text-ink">Hoogwerker?</strong> {HOOGWERKER_NOTE}
       </p>
     </div>
@@ -94,7 +94,7 @@ function MontageRow({
         type="checkbox"
         checked={checked}
         onChange={(e) => onToggle(e.target.checked)}
-        className="size-4 shrink-0 accent-forest"
+        className="size-4 shrink-0 accent-accent-ink"
       />
       <div className="flex-1">
         <p className={cn("text-sm font-medium", checked ? "text-ink" : "text-muted")}>{regel.label}</p>

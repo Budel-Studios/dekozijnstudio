@@ -13,7 +13,7 @@ type Tone = "paper" | "soft" | "ink";
 const serviceIcons = [WrenchIcon, HomeIcon];
 
 /**
- * Reusable MTB Bouw block — explains in plain words that De Kozijnstudio is a
+ * Reusable MTB Bouw block — explains in plain words that Kozijnstudio is a
  * trade name of MTB Bouw B.V. and that MTB Bouw does the building work around
  * kozijnen. Placed on home, montage and bouwkundige aanpassingen. `tone`
  * matches the page background.
@@ -35,12 +35,12 @@ export function MtbBouwBand({
     <Section tone={tone}>
       <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <Eyebrow className={dark ? "text-paper/50" : undefined}>MTB Bouw</Eyebrow>
-          <h2 className={`mt-4 text-2xl sm:text-3xl ${dark ? "text-paper" : "text-ink"}`}>
+          <Eyebrow className={dark ? "text-on-dark/50" : undefined}>MTB Bouw</Eyebrow>
+          <h2 className={`mt-4 text-h2 ${dark ? "text-on-dark" : "text-ink"}`}>
             Kozijnen en bouwkundig werk in één planning
           </h2>
-          <p className={`mt-4 leading-relaxed ${dark ? "text-paper/70" : "text-muted"}`}>
-            {company.naam} is een handelsnaam van {zinEinde(company.entiteit)} MTB Bouw is
+          <p className={`mt-4 leading-relaxed ${dark ? "text-on-dark/70" : "text-muted"}`}>
+            {company.handelsnaam} is een handelsnaam van {zinEinde(company.entiteit)} MTB Bouw is
             het bouwbedrijf voor verbouw, renovatie en aan- en uitbouw. Moet er
             voor je nieuwe kozijnen een opening groter, een latei vervangen of
             metselwerk aangepast worden? Dan doet MTB Bouw dat werk, afgestemd op
@@ -51,7 +51,7 @@ export function MtbBouwBand({
             <Button
               href={MTB_URL}
               variant="secondary"
-              className={dark ? "border-paper/25 bg-transparent text-paper hover:bg-paper/10" : undefined}
+              className={dark ? "border-on-dark/25 bg-transparent text-on-dark hover:bg-on-dark/10" : undefined}
             >
               <span>Naar mtbbouw.com</span>
               <ArrowUpRightIcon className="size-3.5" />
@@ -66,20 +66,20 @@ export function MtbBouwBand({
               <div
                 key={service.title}
                 className={`border p-5 ${
-                  dark ? "border-paper/15 bg-paper/5" : "border-mist bg-paper"
+                  dark ? "border-on-dark/15 bg-on-dark/5" : "border-border bg-surface"
                 }`}
               >
                 <div
                   className={`mb-3 flex size-10 items-center justify-center ${
-                    dark ? "bg-lime/15" : "bg-forest/8"
+                    dark ? "bg-accent-soft" : "bg-accent-soft"
                   }`}
                 >
-                  <Icon className={`size-5 ${dark ? "text-lime" : "text-forest"}`} />
+                  <Icon className={`size-5 ${dark ? "text-accent" : "text-accent-ink"}`} />
                 </div>
-                <h3 className={`font-display font-semibold ${dark ? "text-paper" : "text-ink"}`}>
+                <h3 className={`font-display font-semibold ${dark ? "text-on-dark" : "text-ink"}`}>
                   {service.title}
                 </h3>
-                <p className={`mt-2 text-sm leading-relaxed ${dark ? "text-paper/65" : "text-muted"}`}>
+                <p className={`mt-2 text-sm leading-relaxed ${dark ? "text-on-dark/65" : "text-muted"}`}>
                   {service.description}
                 </p>
               </div>
@@ -98,9 +98,9 @@ function KozijnwerkBand({ tone }: { tone: Tone }) {
       <Container className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
           <Eyebrow>MTB Bouw</Eyebrow>
-          <h2 className="mt-4 text-3xl text-ink sm:text-4xl">Bouwkundig werk rond je kozijnen</h2>
+          <h2 className="mt-4 text-h2 text-ink">Bouwkundig werk rond je kozijnen</h2>
           <p className="mt-4 leading-relaxed text-muted">
-            {company.naam} is een handelsnaam van {zinEinde(company.entiteit)} Moet er voor je nieuwe kozijnen een
+            {company.handelsnaam} is een handelsnaam van {zinEinde(company.entiteit)} Moet er voor je nieuwe kozijnen een
             opening groter, een latei vervangen of metselwerk aangepast worden? Dan doet MTB Bouw dat werk, in
             dezelfde planning als je kozijnen.
           </p>
@@ -108,29 +108,29 @@ function KozijnwerkBand({ tone }: { tone: Tone }) {
             <Button href="/bouwkundige-aanpassingen" variant="secondary">
               Bouwkundige aanpassingen <ArrowRightIcon />
             </Button>
-            <Link href="/mtb-bouw" className="text-sm font-medium text-forest underline underline-offset-2">
+            <Link href="/mtb-bouw" className="text-sm font-medium text-accent-ink underline underline-offset-2">
               Meer over MTB Bouw
             </Link>
           </div>
         </div>
-        <div className="grid gap-px self-start border border-mist bg-mist sm:grid-cols-2">
-          <div className="bg-paper p-6">
+        <div className="grid gap-px self-start border border-border bg-border sm:grid-cols-2">
+          <div className="bg-surface p-6">
             <h3 className="text-base font-semibold text-ink">Wat MTB Bouw doet</h3>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink/80">
               {mtbBouwkundigWerk.map((w) => (
                 <li key={w} className="flex gap-2.5">
-                  <WrenchIcon className="mt-0.5 size-4 shrink-0 text-forest" />
+                  <WrenchIcon className="mt-0.5 size-4 shrink-0 text-accent-ink" />
                   {w}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="bg-paper p-6">
+          <div className="bg-surface p-6">
             <h3 className="text-base font-semibold text-ink">Wat dat voor jou betekent</h3>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink/80">
               {mtbVoordelen.map((v) => (
                 <li key={v} className="flex gap-2.5">
-                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-forest" />
+                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-accent-ink" />
                   {v}
                 </li>
               ))}

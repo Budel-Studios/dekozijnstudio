@@ -2,7 +2,7 @@
  * Projects — the proof section (SEO-strategie 2026-10 (privé projectdocument), h8 "Projectpagina's").
  *
  * Only add a project when ALL of this is true:
- *  - it really exists and De Kozijnstudio (not only MTB Bouw) was the party
+ *  - it really exists and Kozijnstudio (not only MTB Bouw) was the party
  *    that delivered it — set `uitvoerendePartij` truthfully;
  *  - the client gave permission for photos (and any quote) to be published;
  *  - photos are real photos of the work (never generated or stock images).
@@ -24,7 +24,7 @@ export type Project = {
   /** Place at a sensible level of detail, e.g. "Enschede-Zuid" — never a street address. */
   plaats: string;
   woningtype: string;
-  uitvoerendePartij: "De Kozijnstudio" | "De Kozijnstudio en MTB Bouw";
+  uitvoerendePartij: "Kozijnstudio" | "Kozijnstudio en MTB Bouw";
   klantvraag: string;
   uitgangssituatie: string;
   keuzes: string[];

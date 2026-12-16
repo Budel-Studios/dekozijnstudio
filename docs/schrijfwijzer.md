@@ -1,4 +1,4 @@
-# Schrijfwijzer De Kozijnstudio (vanaf 29-10-2026)
+# Schrijfwijzer Kozijnstudio (vanaf 29-10-2026)
 
 Geldt voor alle publieke teksten: pagina's, data-bestanden, kennisartikelen, formulieren, e-mails aan klanten. Bron: de SEO-strategie (privé, in het claude.ai-project KozijnStudio: `claude/seo-strategie-2026-10.md`) (intern, nooit publiceren).
 
@@ -7,8 +7,8 @@ Geldt voor alle publieke teksten: pagina's, data-bestanden, kennisartikelen, for
 - Let op de inversie: *kunt u* → **kun je**, *wilt u* → **wil je**, *heeft u* → **heb je**, *bent u* → **ben je**, *zoekt u* → **zoek je**, *weet u* → **weet je**. Zonder inversie: *u kunt* → **je kunt**, *u heeft* → **je hebt**, *u bent* → **je bent**.
 - Rustig, concreet, menselijk. Geen agressieve verkooptaal, geen superlatieven ("dé kozijnleverancier", "de beste", "de goedkoopste"), geen "gratis".
 - Begin een uitleg met het directe antwoord; daarna de toelichting.
-- Merknaam: **De Kozijnstudio** (midden in een zin: "bij De Kozijnstudio").
-- Primaire actie overal: **Vraag een voorstel** → `/offerte`. Het woord "offerte" mag in lopende tekst blijven.
+- Merknaam: **Kozijnstudio** (midden in een zin: "bij Kozijnstudio"). Alleen waar het om de handelsnaam gaat: "De Kozijnstudio is een handelsnaam van MTB Bouw B.V."
+- Primaire actie overal: **Plan een adviesgesprek** → `/offerte`. Het woord "offerte" mag in lopende tekst blijven.
 
 ## Claims — alleen wat bevestigd is
 Het feitenregister staat in `data/feiten.ts`. Zolang een feit `needs_confirmation` is, komt het **niet** in publieke tekst. Nu nog onbevestigd:

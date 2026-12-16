@@ -19,7 +19,7 @@ export default function AlgemeneVoorwaardenPage() {
     >
       <h2>1. Wie zijn wij?</h2>
       <p>
-        In deze voorwaarden bedoelen we met &lsquo;wij&rsquo; of &lsquo;ons&rsquo;: {company.naam},
+        In deze voorwaarden bedoelen we met &lsquo;wij&rsquo; of &lsquo;ons&rsquo;: {company.handelsnaam},
         een handelsnaam van {company.entiteit}, {company.adres}, {company.postcodePlaats}, KvK{" "}
         {company.kvk}. Met &lsquo;je&rsquo; of &lsquo;klant&rsquo; bedoelen we de persoon of het
         bedrijf met wie wij een overeenkomst sluiten.

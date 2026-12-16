@@ -116,7 +116,7 @@ export default async function KennisArtikelPage({
       />
 
       {/* Hero */}
-      <div className="border-b border-mist bg-paper-soft py-12 sm:py-16">
+      <div className="border-b border-border bg-bg py-12 sm:py-16">
         <Container>
           <div className="mb-6">
             <Breadcrumbs
@@ -128,7 +128,7 @@ export default async function KennisArtikelPage({
             />
           </div>
           <Eyebrow>{article.category}</Eyebrow>
-          <h1 className="mt-4 max-w-3xl text-display-sm text-ink sm:text-display">
+          <h1 className="mt-4 max-w-3xl text-h1-page text-ink">
             {article.title}
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
@@ -178,7 +178,7 @@ export default async function KennisArtikelPage({
               </div>
 
               {/* In-article CTA */}
-              <div className="mt-12 border border-forest/20 bg-forest/5 p-6">
+              <div className="mt-12 border border-border bg-accent-soft p-6">
                 <p className="font-display font-semibold text-ink">
                   Wat betekent dit voor jouw woning?
                 </p>
@@ -188,11 +188,11 @@ export default async function KennisArtikelPage({
                 </p>
                 <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <Button href="/offerte" size="sm">
-                    Vraag een voorstel
+                    Plan een adviesgesprek
                   </Button>
                   <Link
                     href="/kosten"
-                    className="text-sm font-medium text-forest underline underline-offset-2 hover:text-ink"
+                    className="text-sm font-medium text-accent-ink underline underline-offset-2 hover:text-ink"
                   >
                     Bekijk waaruit de prijs bestaat
                   </Link>

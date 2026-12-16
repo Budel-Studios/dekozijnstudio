@@ -18,7 +18,7 @@ export default function BedanktPage() {
     <Section tone="soft">
       <Container width="narrow">
         <Eyebrow>Aanvraag ontvangen</Eyebrow>
-        <h1 className="mt-4 text-display-sm text-ink">Bedankt, je aanvraag is binnen</h1>
+        <h1 className="mt-4 text-h1-page text-ink">Bedankt, je aanvraag is binnen</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/70">
           We bekijken je wensen en nemen contact met je op om de volgende stap te bespreken.
         </p>

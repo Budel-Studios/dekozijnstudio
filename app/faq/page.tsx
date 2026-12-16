@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
   path: "/faq",
 });
 
-const link = "font-medium text-forest underline underline-offset-2 hover:no-underline";
+const link = "font-medium text-accent-ink underline underline-offset-2 hover:no-underline";
 
 /** Adds a register fact as an extra sentence once it is verified (data/feiten.ts). */
 function zin(tekst: string | null): string {
@@ -331,7 +331,7 @@ export default function FaqPage() {
         title="Veelgestelde vragen over kozijnen"
         lead="Antwoorden over kosten, inmeten, montage, subsidie en hoe we werken. Staat je vraag er niet bij? Neem gerust contact op."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Veelgestelde vragen" }]}
-        actions={<Button href="/offerte">Vraag een voorstel</Button>}
+        actions={<Button href="/offerte">Plan een adviesgesprek</Button>}
       />
 
       <Section>
@@ -353,7 +353,7 @@ export default function FaqPage() {
             staan de stappen, wat er in je voorstel komt en de vragen die daarover het meest gesteld worden.
           </p>
 
-          <div className="mt-10 border border-mist bg-paper-soft p-6 text-center">
+          <div className="mt-10 border border-border bg-bg p-6 text-center">
             <p className="font-medium text-ink">Staat je vraag er niet bij?</p>
             <p className="mt-2 text-sm text-muted">
               Neem contact met ons op, dan helpen we je verder.
@@ -363,7 +363,7 @@ export default function FaqPage() {
                 Stel je vraag
               </Button>
               <Button href="/offerte" size="sm">
-                Vraag een voorstel
+                Plan een adviesgesprek
               </Button>
             </div>
           </div>

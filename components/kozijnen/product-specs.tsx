@@ -38,12 +38,12 @@ export function ProductSpecs({ product }: { product: ProductGids }) {
   const maten = maatRows(product.materiaal, product.profielValue);
 
   return (
-    <div className="border border-mist bg-paper p-6 sm:p-8">
+    <div className="border border-border bg-surface p-6 sm:p-8">
       <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
         {/* Beeld + kerngegevens */}
         <div>
           {product.afbeelding && (
-            <div className="relative mb-4 aspect-square w-full overflow-hidden border border-mist bg-paper">
+            <div className="relative mb-4 aspect-square w-full overflow-hidden border border-border bg-surface">
               <Image
                 src={product.afbeelding}
                 alt={`Doorsnede van het profiel ${product.titel}`}
@@ -55,7 +55,7 @@ export function ProductSpecs({ product }: { product: ProductGids }) {
           )}
 
           {maten.length > 0 && (
-            <dl className={`space-y-1.5 text-sm ${product.afbeelding ? "border-t border-mist pt-4" : ""}`}>
+            <dl className={`space-y-1.5 text-sm ${product.afbeelding ? "border-t border-border pt-4" : ""}`}>
               {maten.map(([label, waarde]) => (
                 <div key={label} className="flex justify-between gap-3">
                   <dt className="text-muted">{label}</dt>
@@ -68,13 +68,13 @@ export function ProductSpecs({ product }: { product: ProductGids }) {
 
         {/* Tekst + rubrieken */}
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-wood">
+          <p className="label-caps text-muted">
             {product.leverancier}
           </p>
-          <h3 className="mt-2 text-xl text-ink">{product.titel}</h3>
+          <h3 className="mt-2 text-h3 text-ink">{product.titel}</h3>
           <p className="mt-3 leading-relaxed text-ink/70">{product.intro}</p>
 
-          <dl className="mt-6 divide-y divide-mist border-t border-mist">
+          <dl className="mt-6 divide-y divide-border border-t border-border">
             {product.specs.map((row) => {
               const waarde = publicWaarde(row.waarde);
               if (!waarde) return null;

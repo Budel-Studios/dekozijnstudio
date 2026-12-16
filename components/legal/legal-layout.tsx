@@ -37,13 +37,13 @@ export function LegalLayout({
           }}
         />
       )}
-      <div className="border-b border-mist bg-paper-soft py-12 sm:py-16">
+      <div className="border-b border-border bg-bg py-12 sm:py-16">
         <Container width="narrow">
           <div className="mb-6">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: title }]} />
           </div>
           <Eyebrow>Juridisch</Eyebrow>
-          <h1 className="mt-4 text-display-sm text-ink sm:text-display">{title}</h1>
+          <h1 className="mt-4 text-h1-page text-ink">{title}</h1>
           {intro && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>}
           <p className="mt-5 text-sm text-muted">Laatst bijgewerkt: {lastUpdated}</p>
         </Container>

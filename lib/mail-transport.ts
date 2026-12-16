@@ -58,7 +58,7 @@ async function viaResend(mail: OutgoingMail, apiKey: string): Promise<DeliveryRe
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: `${mail.fromName ?? "De Kozijnstudio"} <${from}>`,
+        from: `${mail.fromName ?? "Kozijnstudio"} <${from}>`,
         to: [mail.to ?? LEAD_MAILBOX],
         subject: mail.subject,
         text: mail.text,
@@ -97,7 +97,7 @@ async function viaSmtp(mail: OutgoingMail, cfg: NonNullable<ReturnType<typeof sm
       auth: { user: cfg.user, pass: cfg.pass },
     });
     await transporter.sendMail({
-      from: `"${mail.fromName ?? "De Kozijnstudio"}" <${cfg.from}>`,
+      from: `"${mail.fromName ?? "Kozijnstudio"}" <${cfg.from}>`,
       to: mail.to ?? LEAD_MAILBOX,
       ...(mail.replyTo ? { replyTo: mail.replyTo } : {}),
       subject: mail.subject,

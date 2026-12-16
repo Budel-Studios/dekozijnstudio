@@ -31,7 +31,7 @@ export function PriceSummary({
         <Line k="Montage & werk" v={formatEuro(totals.montage.subtotaalInclBtw)} />
 
         {SHOW_PRODUCT_PRICES && (
-          <div className="border-t border-mist pt-2">
+          <div className="border-t border-border pt-2">
             <Line k="Bruto (incl. btw)" v={formatEuro(totals.brutoInclBtw)} strong />
             <p className="mt-0.5 text-xs text-muted">
               waarvan btw ({MONTAGE.btwPercentage}%): {formatEuro(totals.btwBedrag)}
@@ -40,7 +40,7 @@ export function PriceSummary({
         )}
 
         {isde.subsidie > 0 && (
-          <div className="border-t border-mist pt-2">
+          <div className="border-t border-border pt-2">
             <Line
               k="ISDE-subsidie (ontvang je van RVO)"
               v={`− ${formatEuro(isde.subsidie)}`}
@@ -54,8 +54,8 @@ export function PriceSummary({
       </dl>
 
       {/* Betaalsplitsing */}
-      <div className="mt-4 border border-mist bg-paper p-4">
-        <p className="text-xs font-semibold uppercase tracking-widest text-wood">Betaling</p>
+      <div className="mt-4 border border-border bg-surface p-4">
+        <p className="label-caps text-muted">Betaling</p>
         {SHOW_PRODUCT_PRICES ? (
           <>
             <dl className="mt-2.5 space-y-1.5">
@@ -96,7 +96,7 @@ function Line({
         className={cn(
           "text-right text-ink",
           strong && "font-semibold",
-          accent && "font-medium text-forest",
+          accent && "font-medium text-accent-ink",
         )}
       >
         {v}

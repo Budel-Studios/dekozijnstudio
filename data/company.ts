@@ -1,12 +1,17 @@
 /**
  * Bedrijfsgegevens — één bron voor juridische pagina's, footer en contact.
- * De Kozijnstudio opereert voorlopig als handelsnaam van MTB Bouw B.V.;
+ * Kozijnstudio opereert voorlopig als handelsnaam van MTB Bouw B.V.;
  * alle gegevens hieronder zijn de MTB Bouw-gegevens (keuze eigenaar).
  * Gegevens met [haken] nog te verifiëren/invullen.
  */
 export const company = {
-  /** Handelsnaam waaronder de site opereert */
-  naam: "De Kozijnstudio",
+  /** Merknaam op de site en in het logo (keuze eigenaar, dec 2026) */
+  naam: "Kozijnstudio",
+  /**
+   * Handelsnaam zoals die al in de juridische teksten stond; ook voor schema.org.
+   * NB: controleer bij de KvK of "Kozijnstudio" ook als handelsnaam is ingeschreven.
+   */
+  handelsnaam: "De Kozijnstudio",
   /** Juridische entiteit (voorlopig MTB Bouw B.V. — eigen B.V. volgt mogelijk later) */
   entiteit: "MTB Bouw B.V.",
   moeder: "MTB Bouw",

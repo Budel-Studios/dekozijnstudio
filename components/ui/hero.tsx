@@ -20,11 +20,11 @@ export function Hero({
   media?: ReactNode;
 }) {
   return (
-    <section className="bg-paper-soft">
+    <section className="bg-bg">
       <Container className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
         <div>
           {eyebrow && <div className="mb-5">{eyebrow}</div>}
-          <h1 className="text-display-sm sm:text-display lg:text-display-lg text-ink">
+          <h1 className="text-h1-page text-ink">
             {title}
           </h1>
           {subtitle && (

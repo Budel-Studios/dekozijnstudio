@@ -8,10 +8,10 @@ import { VERGELIJK_RIJEN } from "@/data/kozijnen-gids";
 export function KozijnVergelijkTabel() {
   return (
     <div>
-      <div className="overflow-x-auto border border-mist">
+      <div tabIndex={0} role="region" aria-label="Tabel, scroll opzij voor meer" className="overflow-x-auto border border-border">
         <table className="w-full min-w-[820px] text-left text-sm">
           <thead>
-            <tr className="bg-paper-soft text-ink">
+            <tr className="bg-bg text-ink">
               <th scope="col" className="px-4 py-3 font-semibold">Product</th>
               <th scope="col" className="px-4 py-3 font-semibold">Materiaal</th>
               <th scope="col" className="px-4 py-3 font-semibold">Uitstraling</th>
@@ -21,7 +21,7 @@ export function KozijnVergelijkTabel() {
               <th scope="col" className="px-4 py-3 font-semibold">Past vaak bij</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-mist">
+          <tbody className="divide-y divide-border">
             {VERGELIJK_RIJEN.map((rij) => (
               <tr key={rij.product} className="align-top">
                 <th scope="row" className="whitespace-nowrap px-4 py-3 font-medium text-ink">{rij.product}</th>

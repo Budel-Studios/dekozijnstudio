@@ -14,13 +14,13 @@ export function MontageTarieven() {
 
   return (
     <div>
-      <div className="overflow-hidden border border-mist bg-paper">
+      <div className="overflow-hidden border border-border bg-surface">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">
             Montagetarieven per eenheid, inclusief btw
           </caption>
           <thead>
-            <tr className="border-b border-mist bg-paper-soft text-xs uppercase tracking-widest text-muted">
+            <tr className="border-b border-border bg-bg text-xs uppercase tracking-widest text-muted">
               <th scope="col" className="px-5 py-3 font-semibold">
                 Werkzaamheid
               </th>
@@ -34,7 +34,7 @@ export function MontageTarieven() {
           </thead>
           <tbody>
             {regels.map((regel) => (
-              <tr key={regel.id} className="border-b border-mist last:border-0">
+              <tr key={regel.id} className="border-b border-border last:border-0">
                 <td className="px-5 py-3 text-ink">
                   {regel.label}
                   {regel.toelichting && (

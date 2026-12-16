@@ -17,18 +17,18 @@ export function HeroLayers({
   inset?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-paper via-paper to-paper-soft">
+    <section className="relative overflow-hidden bg-gradient-to-br from-surface via-surface to-bg">
       {/* hout/lime accenten */}
-      <div aria-hidden className="pointer-events-none absolute right-0 top-0 size-[32rem] rounded-full bg-wood/10 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -left-24 bottom-0 size-80 rounded-full bg-lime/10 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute right-0 top-0 size-[32rem] rounded-full bg-accent-soft blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -left-24 bottom-0 size-80 rounded-full bg-accent-soft blur-3xl" />
 
       <Container className="relative grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:py-28">
         {/* Tekst */}
         <div>
           <Eyebrow>Premium kozijnen, eerlijk geprijsd</Eyebrow>
-          <h1 className="mt-5 text-display-sm font-semibold tracking-tight text-ink sm:text-display lg:text-display-lg">
+          <h1 className="mt-5 text-h1-page text-ink">
             Glas, hout en aluminium.{" "}
-            <span className="text-forest">Zonder ruis.</span>
+            <span className="text-accent-ink">Zonder ruis.</span>
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
             Stel uw kozijn samen, zie direct de montagekosten incl. btw en
@@ -43,8 +43,8 @@ export function HeroLayers({
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/70">
             {["Transparante prijzen", "Vanaf ± 8 weken levertijd", "1 partner: kozijn + bouw"].map((t) => (
               <span key={t} className="flex items-center gap-2">
-                <span className="flex size-5 items-center justify-center bg-lime/20">
-                  <CheckIcon className="size-3 text-forest" />
+                <span className="flex size-5 items-center justify-center bg-accent-soft">
+                  <CheckIcon className="size-3 text-accent-ink" />
                 </span>
                 {t}
               </span>
@@ -55,7 +55,7 @@ export function HeroLayers({
         {/* Gelaagd beeld */}
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           {/* hoofdfoto */}
-          <div className="relative aspect-[4/3] overflow-hidden shadow-soft ring-1 ring-ink/5">
+          <div className="relative aspect-[4/3] overflow-hidden ring-1 ring-ink/5">
             <Image
               src={image}
               alt="Lichte woonkamer met grote kozijnen"
@@ -67,25 +67,25 @@ export function HeroLayers({
           </div>
 
           {/* hout-gekaderd mini-beeld, rechtsboven */}
-          <div className="absolute -right-3 -top-6 hidden h-28 w-36 overflow-hidden border-4 border-wood/30 bg-paper shadow-soft sm:block">
+          <div className="absolute -right-3 -top-6 hidden h-28 w-36 overflow-hidden border-4 border-border bg-surface sm:block">
             <Image src={inset} alt="Detail van een kozijn" fill sizes="160px" className="object-cover" />
           </div>
 
           {/* zwevende glas-prijskaart, linksonder */}
-          <div className="absolute -bottom-6 -left-3 border border-white/40 bg-white/80 p-4 shadow-soft backdrop-blur-md sm:-left-6 sm:p-5">
+          <div className="absolute -bottom-6 -left-3 border border-white/40 bg-white/80 p-4 sm:-left-6 sm:p-5">
             <div className="flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center bg-forest/10">
-                <LeafIcon className="size-5 text-forest" />
+              <span className="flex size-9 items-center justify-center bg-accent-soft">
+                <LeafIcon className="size-5 text-accent-ink" />
               </span>
               <div>
                 <p className="text-xs text-muted">HR++ · wit · incl. montage</p>
                 <p className="font-display text-xl font-semibold text-ink">
-                  Prijs <span className="text-forest">op aanvraag</span>
+                  Prijs <span className="text-accent-ink">op aanvraag</span>
                 </p>
               </div>
             </div>
-            <div className="mt-3 flex items-center gap-1.5 border-t border-mist pt-3 text-xs text-muted">
-              <span aria-hidden className="size-1.5 bg-lime" />
+            <div className="mt-3 flex items-center gap-1.5 border-t border-border pt-3 text-xs text-muted">
+              <span aria-hidden className="size-1.5 bg-accent" />
               Mogelijk ISDE-subsidie bij HR++ of triple glas
             </div>
           </div>

@@ -16,8 +16,12 @@ const ENSCHEDE_UPDATE = "2026-10-31";
 /** Homepage sharpened (proposal example, new order) and links to it added. */
 const HOMEPAGE_SCHERPER = "2026-12-16";
 
+/** New brand style, new homepage order and /inspiratie. */
+const MERKSTIJL = "2026-12-17";
+
 const staticPaths: Array<{ path: string; updated: string }> = [
-  { path: "/", updated: HOMEPAGE_SCHERPER },
+  { path: "/", updated: MERKSTIJL },
+  { path: "/inspiratie", updated: MERKSTIJL },
   { path: "/kunststof-kozijnen", updated: ENSCHEDE_UPDATE },
   { path: "/kosten", updated: HOMEPAGE_SCHERPER },
   { path: "/montage", updated: CONTENT_UPDATED },

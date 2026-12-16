@@ -20,7 +20,7 @@ export function Placeholder({
       role="img"
       aria-label={`Placeholder — ${label}`}
       className={cn(
-        "flex min-h-40 items-center justify-center border border-dashed border-ink/20 bg-mint/60 p-6 text-center",
+        "flex min-h-40 items-center justify-center border border-dashed border-ink/20 bg-border/40 p-6 text-center",
         className,
       )}
     >
@@ -34,8 +34,8 @@ export function Placeholder({
 /** Small inline tag that flags placeholder/wireframe content. */
 export function PlaceholderTag({ children }: { children?: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 border border-dashed border-wood/60 bg-wood/5 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-wood">
-      <span aria-hidden className="size-1.5 bg-wood" />
+    <span className="inline-flex items-center gap-2 border border-dashed border-border bg-accent-soft px-3 py-1 label-caps text-muted">
+      <span aria-hidden className="size-1.5 bg-muted" />
       {children ?? "Wireframe · placeholder"}
     </span>
   );

@@ -1,69 +1,30 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { ArrowUpRightIcon, InstagramIcon, WhatsAppIcon } from "@/components/icons";
-import { footerGroups, legalLinks, werkgebiedLinks, primaryCta } from "@/lib/navigation";
+import { footerGroups, legalLinks, werkgebiedLinks } from "@/lib/navigation";
 import { company } from "@/data/company";
 import { ContactLink } from "@/components/contact-link";
 
 /**
- * Footer — same structure as mtbbouw.com: a lime brand line on top, a large
- * closing question that opens the request panel, the sitemap columns with a
- * contact column, and a bottom bar with social buttons and the legal line.
- * Links to /offerte open the request panel (see aanvraag-drawer).
+ * Footer on the dark brand colour: logo, sitemap, confirmed company details
+ * (data/company.ts) and the legal line. The closing call to action is the
+ * contact section (CtaBlok) on the page itself, so it is not repeated here.
  */
 export function SiteFooter() {
   // Bottom padding on small screens keeps the last line clear of the mobile action bar.
   return (
-    <footer className="bg-ink pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-paper xl:pb-0" data-tone="dark">
-      <div aria-hidden className="h-1 bg-lime" />
-      {/* Same outer width as the header bar. */}
-      <div className="mx-auto w-full max-w-[96rem] px-5 py-20 sm:px-6 md:py-24 lg:px-8">
-        {/* Closing CTA */}
-        <div className="grid gap-10 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-8">
-            <p className="label-mono text-paper/60">Een merk van MTB Bouw</p>
-            <Link
-              href={primaryCta.href}
-              className="group mt-6 block font-display text-5xl font-semibold leading-[0.95] tracking-[-0.035em] md:text-7xl"
-            >
-              Klaar voor nieuwe kozijnen?{" "}
-              <ArrowUpRightIcon className="inline-block size-10 align-baseline text-lime transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 md:size-14" />
-            </Link>
-          </div>
-          <div className="md:col-span-4">
-            <p className="max-w-sm text-base leading-relaxed text-paper/75">
-              Vertel wat je wilt vervangen. Je krijgt een voorstel dat per onderdeel is uitgesplitst, met
-              prijzen inclusief btw.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {/* Lime is reserved for the main action. */}
-              <Link
-                href={primaryCta.href}
-                className="inline-flex items-center bg-lime px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-lime-hover"
-              >
-                {primaryCta.label}
-              </Link>
-              <ContactLink
-                kind="phone"
-                location="footer"
-                className="inline-flex items-center border border-paper/40 px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
-              >
-                {company.telefoon}
-              </ContactLink>
-            </div>
-          </div>
-        </div>
-
+    <footer className="bg-dark pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-on-dark lg:pb-0" data-tone="dark">
+      <div className="mx-auto w-full max-w-[88rem] px-5 sm:px-6 lg:px-12 xl:px-16">
         {/* Columns: brand, sitemap, contact */}
-        <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-paper/15 pt-10 sm:grid-cols-3 lg:grid-cols-7">
-          <div className="col-span-2 sm:col-span-3 lg:col-span-2 lg:pr-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 border-t border-on-dark/20 py-16 sm:grid-cols-3 lg:grid-cols-4 lg:py-20 xl:grid-cols-7">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-4 xl:col-span-2 xl:pr-10">
             <Logo inverse />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-paper/65">
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-on-dark/75">
               Kozijnen vervangen in Enschede en Twente, met een voorstel waarin elk onderdeel apart staat.
             </p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-paper/65">
-              De Kozijnstudio is een merk van{" "}
-              <Link href="/mtb-bouw" className="text-paper underline underline-offset-4 hover:text-lime">
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-on-dark/75">
+              Kozijnstudio is onderdeel van{" "}
+              <Link href="/mtb-bouw" className="text-on-dark underline underline-offset-4 hover:text-accent">
                 MTB Bouw
               </Link>
               , het bouwbedrijf uit Enschede voor renovatie, verbouw en aanbouw.
@@ -72,7 +33,7 @@ export function SiteFooter() {
               href="https://www.mtbbouw.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="label-mono mt-4 inline-flex items-center gap-1.5 text-paper/75 transition-colors hover:text-lime"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm text-on-dark/75 transition-colors hover:text-accent"
             >
               mtbbouw.com
               <ArrowUpRightIcon className="size-3.5" />
@@ -81,11 +42,11 @@ export function SiteFooter() {
 
           {footerGroups.map((group) => (
             <nav key={group.label} aria-label={group.label}>
-              <p className="label-mono text-paper/55">{group.label}</p>
+              <p className="text-sm font-semibold text-on-dark">{group.label}</p>
               <ul className="mt-4 space-y-2 text-sm">
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-paper/80 transition-colors hover:text-lime">
+                    <Link href={link.href} className="text-on-dark/80 transition-colors hover:text-accent">
                       {link.label}
                     </Link>
                   </li>
@@ -95,8 +56,8 @@ export function SiteFooter() {
           ))}
 
           <div>
-            <p className="label-mono text-paper/55">Contact</p>
-            <ul className="mt-4 space-y-2 text-sm text-paper/80">
+            <p className="text-sm font-semibold text-on-dark">Contact</p>
+            <ul className="mt-4 space-y-2 text-sm text-on-dark/80">
               <li>
                 <address className="not-italic leading-relaxed">
                   {company.entiteit}
@@ -105,18 +66,18 @@ export function SiteFooter() {
                   <br />
                   {company.postcodePlaats}
                   <br />
-                  <span className="text-paper/55">
+                  <span className="text-on-dark/70">
                     {company.openingstijden} · bezoek op afspraak
                   </span>
                 </address>
               </li>
               <li>
-                <a href={`mailto:${company.email}`} className="transition-colors hover:text-lime">
+                <a href={`mailto:${company.email}`} className="transition-colors hover:text-accent">
                   {company.email}
                 </a>
               </li>
               <li>
-                <ContactLink kind="phone" location="footer-contact" className="transition-colors hover:text-lime">
+                <ContactLink kind="phone" location="footer-contact" className="transition-colors hover:text-accent">
                   {company.telefoon}
                 </ContactLink>
               </li>
@@ -125,22 +86,22 @@ export function SiteFooter() {
         </div>
 
         {/* Werkgebied */}
-        <nav aria-label="Werkgebied" className="mt-12 flex flex-wrap items-baseline gap-x-5 gap-y-2">
-          <p className="label-mono text-paper/55">Werkgebied</p>
+        <nav aria-label="Werkgebied" className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+          <p className="text-sm font-semibold text-on-dark">Werkgebied</p>
           {werkgebiedLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="text-sm text-paper/75 transition-colors hover:text-lime">
+            <Link key={link.href} href={link.href} className="text-sm text-on-dark/75 transition-colors hover:text-accent">
               {link.label}
             </Link>
           ))}
         </nav>
 
         {/* Bottom bar: social + legal */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-paper/15 pt-8 lg:flex-row lg:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-6 border-t border-on-dark/20 py-8 lg:flex-row lg:items-center">
           <div className="flex gap-2">
             <ContactLink
               kind="whatsapp"
               location="footer"
-              className="flex size-10 items-center justify-center border border-paper/25 text-paper/80 transition-colors hover:bg-paper hover:text-ink"
+              className="flex size-12 items-center justify-center border border-on-dark/25 text-on-dark/80 transition-colors hover:bg-surface hover:text-ink"
             >
               <WhatsAppIcon className="size-5" />
               <span className="sr-only">WhatsApp</span>
@@ -150,7 +111,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram van MTB Bouw"
-              className="flex size-10 items-center justify-center border border-paper/25 text-paper/80 transition-colors hover:bg-paper hover:text-ink"
+              className="flex size-12 items-center justify-center border border-on-dark/25 text-on-dark/80 transition-colors hover:bg-surface hover:text-ink"
             >
               <InstagramIcon className="size-5" />
             </a>
@@ -161,14 +122,14 @@ export function SiteFooter() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="label-mono text-paper/55 transition-colors hover:text-paper"
+                  className="text-sm text-on-dark/75 transition-colors hover:text-on-dark"
                 >
                   {link.label}
                 </Link>
               ))}
             </nav>
-            <p className="label-mono text-paper/60">
-              © {new Date().getFullYear()} {company.naam} · handelsnaam van {company.entiteit} · KvK {company.kvk}
+            <p className="text-sm text-on-dark/75">
+              © {new Date().getFullYear()} {company.naam} · {company.entiteit} · KvK {company.kvk}
             </p>
           </div>
         </div>

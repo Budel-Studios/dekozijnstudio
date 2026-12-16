@@ -164,10 +164,10 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_340px] lg:items-start">
       {/* ── Wizard panel ── */}
-      <div className="order-2 border border-mist bg-paper p-6 sm:p-8 lg:order-1">
+      <div className="order-2 border border-border bg-surface p-6 sm:p-8 lg:order-1">
         {preselectedLabel && (
-          <div className="mb-6 flex items-center gap-2.5 border border-lime/40 bg-lime/8 px-4 py-2.5 text-sm text-ink/75">
-            <span aria-hidden className="size-1.5 bg-lime" />
+          <div className="mb-6 flex items-center gap-2.5 border border-accent/40 bg-accent-soft px-4 py-2.5 text-sm text-ink/75">
+            <span aria-hidden className="size-1.5 bg-accent" />
             Gekozen product: <strong className="font-semibold text-ink">{preselectedLabel}</strong>
           </div>
         )}
@@ -175,7 +175,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
         {/* Progress */}
         <div className="mb-8">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-widest text-wood">
+            <p className="label-caps text-muted">
               Stap {step + 1} van {STEPS.length}
             </p>
             <p className="text-xs text-muted">{STEPS[step]}</p>
@@ -186,7 +186,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
                 key={i}
                 className={cn(
                   "h-1.5 flex-1 transition-colors",
-                  i <= step ? "bg-lime" : "bg-mist",
+                  i <= step ? "bg-accent" : "bg-border",
                 )}
               />
             ))}
@@ -316,7 +316,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
               <legend className="mb-3 text-sm font-medium text-ink">Kleur</legend>
               {(["standaard", "ral", "hout"] as KleurCategorie[]).map((cat) => (
                 <div key={cat} className="mb-4 last:mb-0">
-                  <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">
+                  <p className="mb-2 label-caps text-muted">
                     {KLEUR_CATEGORIE_LABEL[cat]}
                   </p>
                   <div className="flex flex-wrap gap-2.5">
@@ -331,7 +331,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
                           title={k.ral ? `${k.label} (${k.ral})` : k.label}
                           className={cn(
                             "flex items-center gap-2 border py-1.5 pl-1.5 pr-3 text-xs font-medium transition-colors",
-                            active ? "border-forest bg-forest/5 text-ink" : "border-mist text-ink/70 hover:bg-paper-soft",
+                            active ? "border-accent-ink bg-accent-soft text-ink" : "border-border text-ink/70 hover:bg-bg",
                           )}
                         >
                           <span
@@ -362,7 +362,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
                       title={hs.description}
                       className={cn(
                         "flex items-center gap-2 border py-1.5 pl-1.5 pr-3 text-xs font-medium transition-colors",
-                        active ? "border-forest bg-forest/5 text-ink" : "border-mist text-ink/70 hover:bg-paper-soft",
+                        active ? "border-accent-ink bg-accent-soft text-ink" : "border-border text-ink/70 hover:bg-bg",
                       )}
                     >
                       <span
@@ -387,11 +387,11 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
                       key={o.value}
                       className={cn(
                         "flex cursor-pointer flex-col border p-4 transition-colors",
-                        checked ? "border-forest bg-forest/5" : "border-mist hover:bg-paper-soft",
+                        checked ? "border-accent-ink bg-accent-soft" : "border-border hover:bg-bg",
                       )}
                     >
                       <span className="flex items-center gap-2">
-                        <input type="checkbox" checked={checked} onChange={() => toggleOptie(o.value)} className="size-4 accent-forest" />
+                        <input type="checkbox" checked={checked} onChange={() => toggleOptie(o.value)} className="size-4 accent-accent-ink" />
                         <span className="text-sm font-medium text-ink">{o.label}</span>
                       </span>
                       <span className="mt-1 pl-6 text-xs text-muted">{o.description}</span>
@@ -406,12 +406,12 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
         {/* ── Step 6: Ventilatie ── */}
         {step === 5 && (
           <Step title="Ventilatierooster" hint="Optioneel, voor frisse lucht in huis. Je kiest zelf de positie en de kleur.">
-            <label className="flex cursor-pointer items-start gap-3 border border-mist p-4 transition-colors hover:bg-paper-soft">
+            <label className="flex cursor-pointer items-start gap-3 border border-border p-4 transition-colors hover:bg-bg">
               <input
                 type="checkbox"
                 checked={ventilatieAan}
                 onChange={(e) => setVentilatie(e.target.checked)}
-                className="mt-0.5 size-4 accent-forest"
+                className="mt-0.5 size-4 accent-accent-ink"
               />
               <span>
                 <span className="block text-sm font-medium text-ink">Ventilatierooster toevoegen</span>
@@ -448,7 +448,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
                           title={k.label}
                           className={cn(
                             "flex items-center gap-2 border py-1.5 pl-1.5 pr-3 text-xs font-medium transition-colors",
-                            active ? "border-forest bg-forest/5 text-ink" : "border-mist text-ink/70 hover:bg-paper-soft",
+                            active ? "border-accent-ink bg-accent-soft text-ink" : "border-border text-ink/70 hover:bg-bg",
                           )}
                         >
                           <span className="size-6 border border-black/10" style={{ backgroundColor: k.hex }} aria-hidden />
@@ -497,7 +497,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
             ) : (
               <>
                 <MontageEditor config={config} checkedIds={montageChecked} onToggle={toggleMontage} />
-                <div className="mt-5 flex items-center justify-between border-t border-mist pt-4 text-sm">
+                <div className="mt-5 flex items-center justify-between border-t border-border pt-4 text-sm">
                   <span className="text-muted">Montage subtotaal (incl. btw)</span>
                   <span className="font-semibold text-ink">
                     {formatEuro(totals.montage.subtotaalInclBtw)}
@@ -511,7 +511,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
         {/* ── Step 9: Resultaat / projectoverzicht ── */}
         {step === 8 && (
           <Step title="Je projectoverzicht">
-            <div className="border border-forest/20 bg-forest/5 p-6 text-center">
+            <div className="border border-border bg-accent-soft p-6 text-center">
               {SHOW_PRODUCT_PRICES ? (
                 <>
                   <p className="text-sm text-muted">
@@ -589,7 +589,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
 
         {/* Navigation */}
         {step < STEPS.length - 1 && (
-          <div className="mt-8 flex items-center justify-between gap-3 border-t border-mist pt-6">
+          <div className="mt-8 flex items-center justify-between gap-3 border-t border-border pt-6">
             <Button type="button" variant="ghost" onClick={back} className={cn(step === 0 && "invisible")}>
               ← Vorige
             </Button>
@@ -640,18 +640,18 @@ function LiveSummary({
   ];
 
   return (
-    <aside className="order-1 border border-mist bg-paper-soft p-6 lg:order-2 lg:sticky lg:top-32">
+    <aside className="order-1 border border-border bg-bg p-6 lg:order-2 lg:sticky lg:top-32">
       {/* Live tekening (buitenaanzicht) */}
-      <div className="mb-5 border border-mist bg-paper p-4">
+      <div className="mb-5 border border-border bg-surface p-4">
         <KozijnPreview config={config} />
         <p className="mt-2 text-center text-xs uppercase tracking-widest text-muted">
           Buitenaanzicht
         </p>
         {profiel?.specs && (
-          <dl className="mt-3 space-y-1 border-t border-mist pt-3 text-xs">
+          <dl className="mt-3 space-y-1 border-t border-border pt-3 text-xs">
             {profiel.afbeelding && (
               <div className="mb-2 flex items-center gap-2">
-                <span className="relative block size-10 shrink-0 overflow-hidden border border-mist bg-paper">
+                <span className="relative block size-10 shrink-0 overflow-hidden border border-border bg-surface">
                   <Image src={profiel.afbeelding} alt={`Profiel ${profiel.label}`} fill sizes="40px" className="object-contain p-0.5" />
                 </span>
                 <span className="text-[11px] font-medium uppercase tracking-wide text-muted">{profiel.label}</span>
@@ -669,7 +669,7 @@ function LiveSummary({
         )}
       </div>
 
-      <p className="text-xs font-semibold uppercase tracking-widest text-wood">
+      <p className="label-caps text-muted">
         Je samenstelling
       </p>
       <dl className="mt-4 space-y-2 text-sm">
@@ -681,7 +681,7 @@ function LiveSummary({
         ))}
       </dl>
 
-      <div className="mt-5 border-t border-mist pt-4">
+      <div className="mt-5 border-t border-border pt-4">
         {hasProduct ? (
           <PriceSummary totals={totals} />
         ) : (
@@ -702,7 +702,7 @@ function Step({ title, hint, children }: { title: string; hint?: string; childre
   return (
     <div>
       <div className="mb-6">
-        <h2 className="font-display text-xl font-semibold text-ink">{title}</h2>
+        <h2 className="font-display text-h3 text-ink">{title}</h2>
         {hint && <p className="mt-1.5 text-sm text-muted">{hint}</p>}
       </div>
       {children}
@@ -728,14 +728,14 @@ function SelectCard({
       aria-pressed={active}
       className={cn(
         "flex flex-col items-start gap-1 border p-4 text-left transition-colors",
-        active ? "border-forest bg-forest/5 ring-1 ring-forest/20" : "border-mist hover:bg-paper-soft",
+        active ? "border-accent-ink bg-accent-soft ring-1 ring-ink/25" : "border-border hover:bg-bg",
       )}
     >
       <span className="flex w-full items-center justify-between">
         <span className="text-sm font-medium text-ink">{title}</span>
         {active && (
-          <span className="flex size-5 items-center justify-center bg-lime/20">
-            <CheckIcon className="size-3 text-forest" />
+          <span className="flex size-5 items-center justify-center bg-accent-soft">
+            <CheckIcon className="size-3 text-accent-ink" />
           </span>
         )}
       </span>
@@ -761,11 +761,11 @@ function ProfielCard({
       aria-pressed={active}
       className={cn(
         "flex flex-col items-start gap-1 border p-4 text-left transition-colors",
-        active ? "border-forest bg-forest/5 ring-1 ring-forest/20" : "border-mist hover:bg-paper-soft",
+        active ? "border-accent-ink bg-accent-soft ring-1 ring-ink/25" : "border-border hover:bg-bg",
       )}
     >
       {profiel.afbeelding && (
-        <span className="relative mb-2 block h-24 w-full overflow-hidden border border-mist bg-paper">
+        <span className="relative mb-2 block h-24 w-full overflow-hidden border border-border bg-surface">
           <Image
             src={profiel.afbeelding}
             alt={`Profiel ${profiel.label}`}
@@ -778,8 +778,8 @@ function ProfielCard({
       <span className="flex w-full items-center justify-between gap-2">
         <span className="text-sm font-medium text-ink">{profiel.label}</span>
         {active && (
-          <span className="flex size-5 shrink-0 items-center justify-center bg-lime/20">
-            <CheckIcon className="size-3 text-forest" />
+          <span className="flex size-5 shrink-0 items-center justify-center bg-accent-soft">
+            <CheckIcon className="size-3 text-accent-ink" />
           </span>
         )}
       </span>
@@ -799,7 +799,7 @@ function ProfielCard({
 
 function SpecChip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="bg-mist/70 px-1.5 py-0.5 text-[11px] font-medium text-muted">
+    <span className="bg-border/70 px-1.5 py-0.5 text-[11px] font-medium text-muted">
       {children}
     </span>
   );
@@ -840,7 +840,7 @@ function NumberField({
           if (Number.isNaN(n)) return;
           onChange(Math.min(max, Math.max(min, n)));
         }}
-        className="w-full border border-mist bg-paper px-4 py-3 text-sm text-ink outline-none focus:border-forest focus:ring-2 focus:ring-forest/15"
+        className="min-h-12 w-full rounded-sm border border-border-strong bg-surface px-4 py-3 text-[1rem] leading-normal text-ink transition-colors placeholder:text-muted hover:border-ink aria-[invalid=true]:border-2 aria-[invalid=true]:border-error"
       />
       <p className="mt-1 text-xs text-muted">{min}–{max}</p>
     </div>

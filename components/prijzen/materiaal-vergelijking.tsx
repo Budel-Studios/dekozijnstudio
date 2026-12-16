@@ -48,10 +48,10 @@ function prijs(materiaal: string, rij: Rij): number {
 export function MateriaalVergelijking() {
   return (
     <div>
-      <div className="overflow-x-auto border border-mist">
+      <div tabIndex={0} role="region" aria-label="Tabel, scroll opzij voor meer" className="overflow-x-auto border border-border">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
-            <tr className="bg-paper-soft text-ink">
+            <tr className="bg-bg text-ink">
               <th scope="col" className="px-4 py-3 font-semibold">Type</th>
               <th scope="col" className="px-4 py-3 font-semibold">Glas</th>
               <th scope="col" className="px-4 py-3 font-semibold">Afmeting</th>
@@ -60,7 +60,7 @@ export function MateriaalVergelijking() {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-mist">
+          <tbody className="divide-y divide-border">
             {RIJEN.map((rij, i) => (
               <tr key={i} className="align-middle">
                 <th scope="row" className="px-4 py-3 font-medium text-ink">{rij.type}</th>

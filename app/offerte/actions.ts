@@ -6,7 +6,7 @@ import { sendVoorstelEmail, type VoorstelFoto } from "@/lib/email";
 export type VoorstelResult = { ok: true } | { ok: false; error: string };
 
 /**
- * Server action for "Vraag een voorstel". Receives FormData (fields as JSON in
+ * Server action for "Plan een adviesgesprek". Receives FormData (fields as JSON in
  * `data`, optional photos in `fotos`), validates everything again on the
  * server and only reports success after the e-mail was accepted by the SMTP
  * server. Nothing is stored by the website.

@@ -32,7 +32,7 @@ import {
 } from "@/lib/project-cart";
 
 const inputClass =
-  "w-full border border-mist bg-paper px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15";
+  "min-h-12 w-full rounded-sm border border-border-strong bg-surface px-4 py-3 text-[1rem] leading-normal text-ink transition-colors placeholder:text-muted hover:border-ink aria-[invalid=true]:border-2 aria-[invalid=true]:border-error";
 
 function lbl<T extends { value: string; label: string }>(list: readonly T[], v?: string) {
   return list.find((x) => x.value === v)?.label ?? "—";
@@ -240,7 +240,7 @@ export function Checkout() {
 
   if (!loaded) {
     return (
-      <div className="border border-mist bg-paper p-8 text-sm text-muted">
+      <div className="border border-border bg-surface p-8 text-sm text-muted">
         Project laden…
       </div>
     );
@@ -248,11 +248,11 @@ export function Checkout() {
 
   if (done) {
     return (
-      <div className="border border-mist bg-paper p-8 text-center sm:p-12">
-        <div className="mx-auto mb-5 flex size-14 items-center justify-center bg-lime/15">
-          <CheckIcon className="size-7 text-forest" />
+      <div className="border border-border bg-surface p-8 text-center sm:p-12">
+        <div className="mx-auto mb-5 flex size-14 items-center justify-center bg-accent-soft">
+          <CheckIcon className="size-7 text-accent-ink" />
         </div>
-        <h2 className="font-display text-2xl font-semibold text-ink">Bedankt, je project is binnen</h2>
+        <h2 className="font-display text-h3 text-ink">Bedankt, je project is binnen</h2>
         <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted">
           We hebben je project met alle kozijnen ontvangen en nemen contact met
           je op om de volgende stap en het inmeten te bespreken.
@@ -263,7 +263,7 @@ export function Checkout() {
             <a
               href={pdfUrl}
               download="projectaanvraag-dekozijnstudio.pdf"
-              className="inline-flex h-11 items-center justify-center gap-2 bg-lime px-6 text-sm font-medium text-ink transition-colors hover:bg-lime-hover"
+              className="inline-flex h-11 items-center justify-center gap-2 bg-accent px-6 text-sm font-medium text-ink transition-colors hover:bg-accent-hover"
             >
               ↓ Download pdf
             </a>
@@ -278,7 +278,7 @@ export function Checkout() {
   // Leeg mandje
   if (loaded && items.length === 0) {
     return (
-      <div className="border border-mist bg-paper p-8 text-center sm:p-12">
+      <div className="border border-border bg-surface p-8 text-center sm:p-12">
         <p className="font-display text-xl font-semibold text-ink">Je project is nog leeg</p>
         <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted">
           Stel je eerste kozijn samen in de configurator en voeg het toe aan je
@@ -297,7 +297,7 @@ export function Checkout() {
       {/* ── Hoofdkolom ── */}
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-semibold text-ink">
+          <h2 className="font-display text-lg text-ink">
             Je kozijnen {loaded ? `(${items.length})` : ""}
           </h2>
           <Button href="/configurator" variant="secondary" size="sm">+ Nog een kozijn</Button>
@@ -316,21 +316,21 @@ export function Checkout() {
         ))}
 
         {/* ISDE — explanation only; amounts appear once the rates are checked (data/subsidie.ts) */}
-        <section className="border border-mist bg-paper p-6 sm:p-8">
-          <h2 className="font-display text-lg font-semibold text-ink">Subsidie (ISDE)</h2>
+        <section className="border border-border bg-surface p-6 sm:p-8">
+          <h2 className="font-display text-lg text-ink">Subsidie (ISDE)</h2>
           {totals.isde.eligible ? (
             <>
               {totals.isde.subsidie > 0 ? (
-                <div className="mt-4 border border-forest/20 bg-forest/5 p-5">
+                <div className="mt-4 border border-border bg-accent-soft p-5">
                   <p className="text-sm text-muted">Indicatieve ISDE-subsidie (ontvang je van RVO)</p>
-                  <p className="font-display text-2xl font-semibold text-forest">− {formatEuro(totals.isde.subsidie)}</p>
+                  <p className="font-display text-2xl font-semibold text-accent-ink">− {formatEuro(totals.isde.subsidie)}</p>
                   <p className="mt-1 text-xs text-muted">o.b.v. ± {totals.isde.glasM2.toFixed(1)} m² HR++- of triple glas in dit project</p>
                 </div>
               ) : (
                 <p className="mt-3 text-sm leading-relaxed text-ink/70">
                   Met HR++- of triple glas kom je mogelijk in aanmerking voor de ISDE. Of dat zo is, hangt af van je
                   woning, het glasoppervlak en de uitvoering. Lees{" "}
-                  <Link href="/subsidie" className="font-medium text-forest underline underline-offset-2">
+                  <Link href="/subsidie" className="font-medium text-accent-ink underline underline-offset-2">
                     waar je op moet letten
                   </Link>
                   .
@@ -347,7 +347,7 @@ export function Checkout() {
               <Callout variant="disclaimer" className="mt-4" title={`Gecontroleerd op ${isdeInfo.gecontroleerd}`}>
                 <p>
                   {isdeInfo.disclaimer}{" "}
-                  <a href={isdeInfo.rvoUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-forest underline underline-offset-2 hover:no-underline">
+                  <a href={isdeInfo.rvoUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-accent-ink underline underline-offset-2 hover:no-underline">
                     {isdeInfo.rvoLabel} →
                   </a>
                 </p>
@@ -361,8 +361,8 @@ export function Checkout() {
         </section>
 
         {/* Gegevens */}
-        <section className="border border-mist bg-paper p-6 sm:p-8">
-          <h2 className="font-display text-lg font-semibold text-ink">Je gegevens</h2>
+        <section className="border border-border bg-surface p-6 sm:p-8">
+          <h2 className="font-display text-lg text-ink">Je gegevens</h2>
           <p className="mt-1.5 text-sm text-muted">
             We gebruiken ze alleen om op je project te reageren.
           </p>
@@ -385,17 +385,17 @@ export function Checkout() {
           </div>
 
           <label className="mt-5 flex cursor-pointer items-start gap-3">
-            <input type="checkbox" checked={akkoord} onChange={(ev) => { setAkkoord(ev.target.checked); setErrors((er) => ({ ...er, privacyAkkoord: "" })); }} className="mt-0.5 size-4 accent-forest" />
+            <input type="checkbox" checked={akkoord} onChange={(ev) => { setAkkoord(ev.target.checked); setErrors((er) => ({ ...er, privacyAkkoord: "" })); }} className="mt-0.5 size-4 accent-accent-ink" />
             <span className="text-sm leading-relaxed text-ink/70">
               Ik ga akkoord dat mijn gegevens worden gebruikt om op mijn project te reageren,
               zoals beschreven in de{" "}
-              <Link href="/privacy" className="font-medium text-forest underline underline-offset-2">privacyverklaring</Link>.
+              <Link href="/privacy" className="font-medium text-accent-ink underline underline-offset-2">privacyverklaring</Link>.
             </span>
           </label>
-          {errors.privacyAkkoord && <p className="mt-1.5 text-sm text-red-600">{errors.privacyAkkoord}</p>}
+          {errors.privacyAkkoord && <p className="mt-1.5 text-sm text-error">{errors.privacyAkkoord}</p>}
 
           {submitError && (
-            <p role="alert" className="mt-5 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{submitError}</p>
+            <p role="alert" className="mt-5 border border-error bg-surface px-4 py-3 text-sm text-error">{submitError}</p>
           )}
 
           <div className="mt-6">
@@ -407,8 +407,8 @@ export function Checkout() {
       </div>
 
       {/* ── Prijsoverzicht (sticky) ── */}
-      <aside className="border border-mist bg-paper-soft p-6 lg:sticky lg:top-32">
-        <p className="text-xs font-semibold uppercase tracking-widest text-wood">Projectoverzicht</p>
+      <aside className="border border-border bg-bg p-6 lg:sticky lg:top-32">
+        <p className="label-caps text-muted">Projectoverzicht</p>
         <p className="mt-1 text-sm text-muted">{items.length} kozijn{items.length === 1 ? "" : "en"}</p>
         <div className="mt-4">
           <PriceSummary totals={totals} />
@@ -442,16 +442,16 @@ function ProjectCard({
   const c = item.config;
 
   return (
-    <section className="border border-mist bg-paper p-6 sm:p-8">
+    <section className="border border-border bg-surface p-6 sm:p-8">
       <div className="flex items-start justify-between gap-4">
         <h3 className="font-display text-lg font-semibold text-ink">Kozijn {index + 1}</h3>
-        <button type="button" onClick={onRemove} className="text-sm font-medium text-muted underline underline-offset-2 hover:text-red-600">
+        <button type="button" onClick={onRemove} className="text-sm font-medium text-muted underline underline-offset-2 hover:text-error">
           Verwijderen
         </button>
       </div>
 
       <div className="mt-5 grid gap-6 sm:grid-cols-[150px_1fr] sm:items-start">
-        <div data-kozijn-preview className="border border-mist bg-paper-soft p-3">
+        <div data-kozijn-preview className="border border-border bg-bg p-3">
           <KozijnPreview config={c} />
         </div>
         <dl className="space-y-1.5 text-sm">
@@ -461,7 +461,7 @@ function ProjectCard({
           <Row k="Aantal" v={String(c.aantal)} />
           <Row k="Glas" v={lbl(CONFIG_GLAS, c.glas)} />
           <Row k="Kleur" v={lbl(CONFIG_KLEUREN, c.kleur)} />
-          <div className="mt-2 flex justify-between border-t border-mist pt-2 text-ink">
+          <div className="mt-2 flex justify-between border-t border-border pt-2 text-ink">
             {SHOW_PRODUCT_PRICES ? (
               <>
                 <dt className="font-medium">Kozijn + montage (incl. btw)</dt>
@@ -478,7 +478,7 @@ function ProjectCard({
       </div>
 
       {/* Montage per kozijn (uitklapbaar) */}
-      <div className="mt-5 border-t border-mist pt-4">
+      <div className="mt-5 border-t border-border pt-4">
         <button
           type="button"
           onClick={() => setMontageOpen((o) => !o)}
@@ -530,7 +530,7 @@ function CField({
         aria-invalid={!!error}
         className={inputClass}
       />
-      {error && <p className="mt-1.5 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-1.5 text-sm text-error">{error}</p>}
     </div>
   );
 }

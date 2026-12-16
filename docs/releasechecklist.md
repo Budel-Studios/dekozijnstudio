@@ -51,3 +51,10 @@ Elk feit hieronder is nu verborgen. Bevestigen = status op `verified` + `bron` +
 - Formulier (mobiel en desktop): stapvalidatie, focus naar de stapkop, foto verkleind en als bijlage ontvangen via lokale SMTP, /bedankt met samenvatting, `generate_lead` pas na bevestiging. Met SMTP uit: nette foutmelding, geen succes, geen lead-event.
 - Aanvraagpaneel (schuift over de pagina, zoals op mtbbouw.com): opent vanaf elke link naar /offerte, Esc/overlay/kruisje sluit, achtergrond niet bedienbaar, bedankscherm na verzending, bevestigingsmail naar de klant.
 - **Niet getest:** verzending via Resend (geen sleutel in de testomgeving; SMTP-route wel getest), Vercel-deploy, Core Web Vitals/PageSpeed op productie, schermlezer, Safari/iOS (HEIC-foto's).
+
+## Merkstijl december 2026: wat nog ontbreekt
+- [ ] **Losse woningrender** in hoge resolutie, en de drie materiaalbeelden. Nu uit de homepage-render geknipt (648 px breed) en opgeschaald. Vervangen in `public/images/` met dezelfde bestandsnaam is genoeg.
+- [ ] **Eigen projectfoto's** met toestemming, voor `/inspiratie` en `/projecten`.
+- [ ] **Handelsnaam:** nagaan of "Kozijnstudio" bij de KvK is ingeschreven. Juridische teksten noemen nog "De Kozijnstudio" (`company.handelsnaam`).
+- [ ] **Mail in Vercel:** zonder `RESEND_API_KEY` meldt het formulier eerlijk dat het niet is aangesloten.
+- [ ] **Google Bedrijfsprofiel en sociale kanalen:** nieuwe naam en logo (`public/brand/logo-512.png`).

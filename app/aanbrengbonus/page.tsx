@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
   path: "/aanbrengbonus",
 });
 
-const link = "font-medium text-forest underline underline-offset-2 hover:no-underline";
+const link = "font-medium text-accent-ink underline underline-offset-2 hover:no-underline";
 
 const stappen: Step[] = [
   {
@@ -40,7 +40,7 @@ const stappen: Step[] = [
   {
     title: "Die persoon wordt klant",
     description:
-      "De persoon die je aandraagt noemt jouw code bij de aanvraag en geeft daarna zelf opdracht aan De Kozijnstudio.",
+      "De persoon die je aandraagt noemt jouw code bij de aanvraag en geeft daarna zelf opdracht aan Kozijnstudio.",
   },
   {
     title: "Je ontvangt je bonus",
@@ -58,7 +58,7 @@ const stappen: Step[] = [
 ];
 
 const goedOmTeWeten = [
-  "Je hebt zelf een opdracht gegeven aan De Kozijnstudio",
+  "Je hebt zelf een opdracht gegeven aan Kozijnstudio",
   "Je draagt iemand aan binnen je aanbrengjaar",
   "De persoon die je aandraagt, had nog geen aanvraag of opdracht bij ons lopen",
   "Je krijgt de bonus nadat het aangedragen project is opgeleverd en betaald",
@@ -85,11 +85,11 @@ export default function AanbrengbonusPage() {
       <PageHero
         eyebrow="Aanbrengbonus"
         title="Beveel ons aan en ontvang een bonus"
-        lead="Ben je klant bij De Kozijnstudio en ken je iemand die ook nieuwe kozijnen wil? Draag diegene aan. Wordt die persoon klant, dan ontvang je een bonus."
+        lead="Ben je klant bij Kozijnstudio en ken je iemand die ook nieuwe kozijnen wil? Draag diegene aan. Wordt die persoon klant, dan ontvang je een bonus."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Aanbrengbonus" }]}
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/aanbrengbonus-voorwaarden" variant="secondary">
               Lees de voorwaarden
             </Button>
@@ -100,7 +100,7 @@ export default function AanbrengbonusPage() {
       <Section>
         <Container width="narrow">
           <Eyebrow>Waarom we dit doen</Eyebrow>
-          <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Aanbevelingen in plaats van reclame</h2>
+          <h2 className="mt-4 text-h2 text-ink">Aanbevelingen in plaats van reclame</h2>
           <p className="mt-4 leading-relaxed text-ink/70">
             De meeste mensen vinden een kozijnleverancier via iemand die ze kennen. Liever dan geld uit te geven aan
             reclame, belonen we klanten die ons aanbevelen bij familie, vrienden of buren.
@@ -111,7 +111,7 @@ export default function AanbrengbonusPage() {
       <Section tone="soft">
         <Container width="narrow">
           <Eyebrow>Zo werkt het</Eyebrow>
-          <h2 className="mt-4 mb-8 text-2xl text-ink sm:text-3xl">Van aanbevelen tot bonus</h2>
+          <h2 className="mt-4 mb-8 text-h2 text-ink">Van aanbevelen tot bonus</h2>
           <ProcessSteps steps={stappen} />
         </Container>
       </Section>
@@ -119,7 +119,7 @@ export default function AanbrengbonusPage() {
       <Section>
         <Container width="narrow">
           <Eyebrow>Goed om te weten</Eyebrow>
-          <h2 className="mt-4 mb-6 text-2xl text-ink sm:text-3xl">Wanneer je de bonus krijgt</h2>
+          <h2 className="mt-4 mb-6 text-h2 text-ink">Wanneer je de bonus krijgt</h2>
           <FeatureList items={goedOmTeWeten} />
           <p className="mt-6 leading-relaxed text-ink/70">
             Hoe hoog de bonus is, wat het maximum is, hoe lang je aanbrengjaar duurt en hoe we de bonus uitkeren, lees
@@ -142,10 +142,10 @@ export default function AanbrengbonusPage() {
 
       <CtaBlok
         titel="Nog geen klant?"
-        lead="Vraag een voorstel aan voor je eigen kozijnen. Na je akkoord krijg je je persoonlijke aanbrengcode."
+        lead="Plan een adviesgesprek voor je eigen kozijnen. Na je akkoord krijg je je persoonlijke aanbrengcode."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/contact" variant="light">
               Stel een vraag
             </Button>
