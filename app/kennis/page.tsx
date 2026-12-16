@@ -70,20 +70,20 @@ export default function KennisPage() {
                     <Link
                       key={article.slug}
                       href={`/kennis/${article.slug}`}
-                      className="group flex flex-col justify-between border border-mist bg-paper p-5 transition-colors hover:border-ink/40"
+                      className="group flex flex-col justify-between border border-border bg-surface p-5 transition-colors hover:border-ink/40"
                     >
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-wood">
+                        <p className="label-caps text-muted">
                           {article.category}
                         </p>
-                        <h2 className="mt-2 font-display text-base font-semibold leading-snug text-ink transition-colors group-hover:text-forest">
+                        <h2 className="mt-2 font-display text-base leading-snug text-ink transition-colors group-hover:text-accent-ink">
                           {article.title}
                         </h2>
                         <p className="mt-2 text-sm leading-relaxed text-muted">
                           {article.description}
                         </p>
                       </div>
-                      <p className="mt-4 flex items-center gap-1.5 text-sm font-medium text-forest">
+                      <p className="mt-4 flex items-center gap-1.5 text-sm font-medium text-accent-ink">
                         Lees het artikel
                         <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                       </p>
@@ -100,7 +100,7 @@ export default function KennisPage() {
         <Container>
           <div className="max-w-2xl">
             <Eyebrow>Jouw woning</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">
+            <h2 className="mt-4 text-h2 text-ink">
               Wil je weten wat nieuwe kozijnen voor jouw woning betekenen?
             </h2>
             <p className="mt-4 leading-relaxed text-muted">
@@ -108,7 +108,7 @@ export default function KennisPage() {
               kozijn, glas en montage apart staan.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button href="/offerte">Vraag een voorstel</Button>
+              <Button href="/offerte">Plan een adviesgesprek</Button>
               <Button href="/kosten" variant="secondary">
                 Bekijk de prijsopbouw
               </Button>

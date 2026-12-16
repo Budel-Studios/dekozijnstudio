@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * "Vraag een voorstel" — request schema shared by the client form and the
+ * "Plan een adviesgesprek" — request schema shared by the client form and the
  * server action (SEO-strategie 2026-10 (privé projectdocument), h13: three short steps —
  * wens, situatie, contact).
  *

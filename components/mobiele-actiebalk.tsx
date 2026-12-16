@@ -14,8 +14,8 @@ const HIDDEN_ON = ["/offerte", "/bedankt", "/project", "/configurator"];
 const SHOW_AFTER_PX = 480;
 
 /**
- * Mobile action bar: "Bel" + "Vraag een voorstel", fixed to the bottom of the
- * screen once the visitor scrolls past the hero (below the `xl` breakpoint,
+ * Mobile action bar: "Bel" + "Plan een adviesgesprek", fixed to the bottom of the
+ * screen once the visitor scrolls past the hero (below the `lg` breakpoint,
  * where the header has no request button of its own). On the homepage — the
  * landing page for "kozijnen vervangen in Enschede" — the request link fills
  * in step 1 of the panel. Rendered only after hydration, so visitors without
@@ -52,7 +52,7 @@ export function MobieleActiebalk() {
       aria-hidden={!shown || undefined}
       inert={!shown || undefined}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 border-t border-mist bg-paper/90 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-transform duration-300 ease-out xl:hidden",
+        "fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 transition-transform duration-300 ease-out lg:hidden",
         shown ? "translate-y-0" : "translate-y-full",
       )}
     >
@@ -60,16 +60,16 @@ export function MobieleActiebalk() {
         <ContactLink
           kind="phone"
           location="actiebalk"
-          className="inline-flex h-12 items-center justify-center gap-2 border border-ink/30 bg-paper px-4 text-sm font-semibold text-ink"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-sm border border-ink px-4 text-[1rem] font-semibold text-ink"
         >
           <PhoneIcon className="size-4" />
           Bel
         </ContactLink>
         <Link
           href={href}
-          className="inline-flex h-12 flex-1 items-center justify-center bg-lime px-4 text-sm font-semibold text-ink transition-colors hover:bg-lime-hover"
+          className="inline-flex h-12 flex-1 items-center justify-center rounded-sm bg-accent px-3 text-[1rem] font-semibold text-ink transition-colors hover:bg-accent-hover"
         >
-          Vraag een voorstel
+          Plan een adviesgesprek
         </Link>
       </div>
     </div>

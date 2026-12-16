@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -9,26 +9,27 @@ import { organizationSchema, websiteSchema, jsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
-// Rebrand 2026: one Swiss grotesque for headings and body (free alternative to
-// Suisse Int'l). The logo wordmark is an SVG file and does not use this font.
-const grotesk = Hanken_Grotesk({
-  variable: "--font-grotesk",
-  subsets: ["latin"],
+// Manrope (SIL OFL), self-hosted: no request to Google, and the build needs no
+// network. The logo is an SVG with outlined letters and does not use this font.
+const manrope = localFont({
+  src: "./fonts/manrope-variable.woff2",
+  variable: "--font-manrope",
+  weight: "200 800",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Kozijnen in Enschede en Twente | De Kozijnstudio",
-    template: "%s | De Kozijnstudio",
+    default: "Kozijnen in Enschede en Twente | Kozijnstudio",
+    template: "%s | Kozijnstudio",
   },
   description:
-    "Nieuwe kozijnen in Enschede of Twente? Vergelijk materialen, bekijk onze werkwijze en vraag een voorstel aan voor jouw woning.",
-  applicationName: "De Kozijnstudio",
+    "Nieuwe kozijnen in Enschede of Twente? Vergelijk materialen, bekijk onze werkwijze en plan een adviesgesprek voor jouw woning.",
+  applicationName: "Kozijnstudio",
   openGraph: {
-    siteName: "De Kozijnstudio",
+    siteName: "Kozijnstudio",
     locale: "nl_NL",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -43,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="nl"
-      className={`${grotesk.variable} h-full antialiased`}
+      className={`${manrope.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -51,11 +52,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema(), websiteSchema()) }}
         />
       </head>
-      <body className="flex min-h-full flex-col bg-paper-soft text-ink">
+      <body className="flex min-h-full flex-col bg-bg text-ink">
         <AanvraagDrawerProvider>
           <a
             href="#inhoud"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[70] focus:bg-lime focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[70] focus:rounded-sm focus:bg-accent focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink"
           >
             Naar de inhoud
           </a>

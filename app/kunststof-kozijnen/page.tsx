@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { PageHero } from "@/components/ui/page-hero";
+import { MateriaalBeeld } from "@/components/materiaal-beeld";
+import { inspiratieBeelden } from "@/data/inspiratie";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { FeatureList } from "@/components/ui/feature-list";
@@ -15,11 +17,11 @@ import { MODULES } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Kunststof kozijnen in Enschede",
   description:
-    "Bekijk de keuzes voor kunststof kozijnen in Enschede en Twente. Van uitstraling en glas tot montage en afwerking. Vraag een voorstel aan.",
+    "Bekijk de keuzes voor kunststof kozijnen in Enschede en Twente. Van uitstraling en glas tot montage en afwerking. Plan een adviesgesprek.",
   path: "/kunststof-kozijnen",
 });
 
-const link = "font-medium text-forest underline underline-offset-2";
+const link = "font-medium text-accent-ink underline underline-offset-2";
 
 const toepassingen = [
   "Vervanging van houten of oude kunststof kozijnen in rijwoningen, twee-onder-een-kappers en vrijstaande woningen",
@@ -136,9 +138,10 @@ export default function KunststofKozijnenPage() {
         title="Kunststof kozijnen voor jouw woning in Twente"
         lead="Kunststof wordt veel gekozen bij het vervangen van kozijnen: weinig onderhoud, veel kleuren en goed te combineren met isolerend glas. Hieronder lees je welke keuzes je maakt en waar je op let."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Kunststof kozijnen" }]}
+        media={<MateriaalBeeld beeld={inspiratieBeelden.kunststof} />}
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/kosten" variant="secondary">
               Bekijk de prijsopbouw
             </Button>
@@ -150,15 +153,15 @@ export default function KunststofKozijnenPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Toepassingen</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Waar kunststof goed past</h2>
+            <h2 className="mt-4 text-h2 text-ink">Waar kunststof goed past</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Kunststof kozijnen passen bij de meeste woningen van na de oorlog en bij veel oudere woningen, als het
               profiel goed gekozen is. Ze zijn er voor bijna elk soort raam en deur.
             </p>
             <FeatureList className="mt-6" items={toepassingen} />
           </div>
-          <div className="border border-mist bg-paper-soft p-7">
-            <h2 className="text-xl text-ink">Wanneer een ander materiaal logischer is</h2>
+          <div className="border border-border bg-bg p-7">
+            <h2 className="text-h3 text-ink">Wanneer een ander materiaal logischer is</h2>
             <p className="mt-3 leading-relaxed text-ink/70">
               Bij monumenten en beschermde gevels stelt de gemeente vaak eisen aan materiaal en detaillering; dan is hout
               meestal de route. Wil je heel slanke profielen of een grote schuifpui, dan kijk je eerder naar{" "}
@@ -183,10 +186,10 @@ export default function KunststofKozijnenPage() {
       <Section tone="soft">
         <Container>
           <Eyebrow>Keuzes</Eyebrow>
-          <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Wat je kiest bij kunststof kozijnen</h2>
+          <h2 className="mt-4 text-h2 text-ink">Wat je kiest bij kunststof kozijnen</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {keuzes.map((k) => (
-              <article key={k.titel} className="border border-mist bg-paper p-7">
+              <article key={k.titel} className="border border-border bg-surface p-7">
                 <h3 className="text-lg text-ink">{k.titel}</h3>
                 <p className="mt-2 leading-relaxed text-ink/70">{k.tekst}</p>
               </article>
@@ -210,7 +213,7 @@ export default function KunststofKozijnenPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Prijs</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Wat de prijs van kunststof kozijnen bepaalt</h2>
+            <h2 className="mt-4 text-h2 text-ink">Wat de prijs van kunststof kozijnen bepaalt</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Een prijs per kozijn zegt weinig zonder de uitgangspunten erbij. Dit zijn de keuzes die het verschil maken.
             </p>
@@ -228,7 +231,7 @@ export default function KunststofKozijnenPage() {
           </div>
           <div>
             <Eyebrow>Montage</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Plaatsen en afwerken</h2>
+            <h2 className="mt-4 text-h2 text-ink">Plaatsen en afwerken</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Een goed kozijn kan nog steeds tochten als de aansluiting op de muur niet klopt. Daarom hoort bij het
               plaatsen ook het isoleren en afdichten van de naad tussen kozijn en muur, en het afwerken binnen en buiten.
@@ -265,7 +268,7 @@ export default function KunststofKozijnenPage() {
       <Section tone="soft">
         <Container width="narrow">
           <Eyebrow>Vragen</Eyebrow>
-          <h2 className="mb-8 mt-4 text-2xl text-ink sm:text-3xl">Vragen over kunststof kozijnen</h2>
+          <h2 className="mb-8 mt-4 text-h2 text-ink">Vragen over kunststof kozijnen</h2>
           <FAQ items={vragen} />
         </Container>
       </Section>
@@ -275,7 +278,7 @@ export default function KunststofKozijnenPage() {
         lead="Vertel ons welke kozijnen je wilt vervangen. Met een paar foto's kunnen we je al gericht adviseren."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/kosten" variant="light">
               Bekijk de prijsopbouw
             </Button>

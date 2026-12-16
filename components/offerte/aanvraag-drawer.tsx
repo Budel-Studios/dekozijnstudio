@@ -132,7 +132,7 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
       {mounted && (
         <div
           hidden={!isOpen}
-          className="fixed inset-0 z-[60] flex animate-overlay-in justify-end bg-ink/40 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex animate-overlay-in justify-end bg-dark/40"
           onClick={(e) => e.target === e.currentTarget && close()}
         >
           <div
@@ -141,15 +141,15 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
             aria-modal="true"
             aria-labelledby="aanvraag-titel"
             tabIndex={-1}
-            className="flex h-full w-full max-w-lg animate-drawer-in flex-col bg-paper shadow-2xl outline-none"
+            className="flex h-full w-full max-w-lg animate-drawer-in flex-col bg-surface outline-none"
           >
             {success ? (
               <div className="flex min-h-0 flex-1 animate-pop-in flex-col">
                 <div className="flex-1 overflow-y-auto px-6 py-8">
-                  <span className="mb-6 grid size-14 place-items-center bg-lime text-ink">
+                  <span className="mb-6 grid size-14 place-items-center bg-accent text-ink">
                     <CheckIcon className="size-7" />
                   </span>
-                  <h2 id="aanvraag-titel" ref={successTitle} tabIndex={-1} className="text-2xl font-bold text-ink outline-none">
+                  <h2 id="aanvraag-titel" ref={successTitle} tabIndex={-1} className="text-h3 text-ink outline-none">
                     Dankjewel, je aanvraag is verstuurd
                   </h2>
                   <p className="mt-3 leading-relaxed text-muted">
@@ -159,14 +159,14 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
                   <ol className="mt-3 space-y-3 text-sm leading-relaxed text-ink/80">
                     {VOLGENDE_STAPPEN.map((stap, i) => (
                       <li key={stap} className="flex gap-3">
-                        <span className="label-num text-forest">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="label-num text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
                         <span>{stap}</span>
                       </li>
                     ))}
                   </ol>
                   <BevestigingDetails />
                 </div>
-                <div className="border-t border-mist bg-paper-soft px-6 py-5">
+                <div className="border-t border-border bg-bg px-6 py-5">
                   <Button type="button" onClick={close} className="w-full">
                     Sluiten
                   </Button>
@@ -180,12 +180,12 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
                     type="button"
                     onClick={close}
                     aria-label="Sluiten"
-                    className="absolute right-4 top-4 grid size-10 place-items-center text-muted transition-colors hover:bg-paper-soft hover:text-ink"
+                    className="absolute right-4 top-4 grid size-10 place-items-center text-muted transition-colors hover:bg-bg hover:text-ink"
                   >
                     <CloseIcon className="size-6" />
                   </button>
-                  <h2 id="aanvraag-titel" className="pr-10 text-2xl font-bold text-ink">
-                    Vraag een voorstel
+                  <h2 id="aanvraag-titel" className="pr-10 text-h3 text-ink">
+                    Plan een adviesgesprek
                   </h2>
                   <p className="mt-1 text-sm text-muted">In drie korte stappen, vrijblijvend</p>
                 </div>

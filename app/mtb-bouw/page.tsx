@@ -21,13 +21,13 @@ import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 
 export const metadata = pageMetadata({
-  title: "De Kozijnstudio en MTB Bouw",
+  title: "Kozijnstudio en MTB Bouw",
   description:
     "De Kozijnstudio is een handelsnaam van MTB Bouw B.V. Lees hoe dat zit en wanneer MTB Bouw het bouwkundige werk rond je nieuwe kozijnen uitvoert.",
   path: "/mtb-bouw",
 });
 
-const link = "font-medium text-forest underline underline-offset-2 hover:no-underline";
+const link = "font-medium text-accent-ink underline underline-offset-2 hover:no-underline";
 
 export default function MtbBouwPage() {
   return (
@@ -40,12 +40,12 @@ export default function MtbBouwPage() {
       />
       <PageHero
         eyebrow="MTB Bouw"
-        title="De Kozijnstudio en MTB Bouw"
-        lead={`${company.naam} is een handelsnaam van ${company.entiteit}, een bouwbedrijf uit Enschede. Bij De Kozijnstudio draait het om je kozijnen. MTB Bouw doet het bouwkundige werk dat daar soms bij hoort.`}
+        title="Kozijnstudio en MTB Bouw"
+        lead={`${company.handelsnaam} is een handelsnaam van ${company.entiteit}, een bouwbedrijf uit Enschede. Bij Kozijnstudio draait het om je kozijnen. MTB Bouw doet het bouwkundige werk dat daar soms bij hoort.`}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "MTB Bouw" }]}
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href={MTB_URL} variant="secondary">
               <span>Naar mtbbouw.com</span>
               <ArrowUpRightIcon className="size-3.5" />
@@ -59,23 +59,23 @@ export default function MtbBouwPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Hoe het zit</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Eén bedrijf, twee namen</h2>
+            <h2 className="mt-4 text-h2 text-ink">Eén bedrijf, twee namen</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
-              {company.naam} is geen apart bedrijf, maar een handelsnaam van{" "}
+              {company.handelsnaam} is geen apart bedrijf, maar een handelsnaam van{" "}
               {company.entiteit} (KvK {company.kvk}). Vraag je bij ons een voorstel
               aan en ga je akkoord, dan sluit je de overeenkomst dus met{" "}
               {zinEinde(company.entiteit)}
             </p>
             <p className="mt-4 leading-relaxed text-ink/70">
               Onder de naam MTB Bouw werkt hetzelfde bedrijf aan verbouwingen,
-              renovaties en aan- en uitbouw. De Kozijnstudio richt zich op één
+              renovaties en aan- en uitbouw. Kozijnstudio richt zich op één
               onderwerp: kozijnen kiezen, met een voorstel waarin je per onderdeel
               ziet wat je krijgt.
             </p>
           </div>
           <div>
             <Eyebrow>Bouwkundig werk</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Wanneer MTB Bouw erbij komt</h2>
+            <h2 className="mt-4 text-h2 text-ink">Wanneer MTB Bouw erbij komt</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Niet elk kozijn past zomaar in de bestaande opening. Is er
               bouwkundig werk nodig, dan voert MTB Bouw dat uit. Bijvoorbeeld:
@@ -98,7 +98,7 @@ export default function MtbBouwPage() {
       <Section tone="soft">
         <Container>
           <Eyebrow>MTB Bouw</Eyebrow>
-          <h2 className="mt-4 mb-8 text-2xl text-ink sm:text-3xl">
+          <h2 className="mt-4 mb-8 text-h2 text-ink">
             Waarvoor je bij MTB Bouw terechtkunt
           </h2>
           <div className="grid gap-6 sm:grid-cols-2">
@@ -111,13 +111,13 @@ export default function MtbBouwPage() {
             ))}
           </div>
 
-          <div className="mt-8 border border-mist bg-paper p-6">
+          <div className="mt-8 border border-border bg-surface p-6">
             <p className="text-sm font-medium text-ink">Daarnaast werkt MTB Bouw onder meer aan:</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {mtbAllServices.map((service) => (
                 <span
                   key={service}
-                  className="border border-mist bg-paper-soft px-3 py-1.5 text-xs font-medium text-ink/70"
+                  className="border border-border bg-bg px-3 py-1.5 text-xs font-medium text-ink/70"
                 >
                   {service}
                 </span>
@@ -138,7 +138,7 @@ export default function MtbBouwPage() {
       <Section>
         <Container width="narrow">
           <Eyebrow>Wat het voor je betekent</Eyebrow>
-          <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Kozijnen en verbouwing op elkaar afgestemd</h2>
+          <h2 className="mt-4 text-h2 text-ink">Kozijnen en verbouwing op elkaar afgestemd</h2>
           <p className="mt-4 leading-relaxed text-ink/70">
             Komen er bij je nieuwe kozijnen ook bouwkundige aanpassingen kijken,
             dan hoef je niet zelf een aannemer te zoeken en de planning met
@@ -158,7 +158,7 @@ export default function MtbBouwPage() {
         lead="Vertel ons over je woning en je plannen. We bekijken wat er nodig is en zetten het overzichtelijk in één voorstel."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href={MTB_URL} variant="light">
               <span>Naar mtbbouw.com</span>
               <ArrowUpRightIcon className="size-3.5" />

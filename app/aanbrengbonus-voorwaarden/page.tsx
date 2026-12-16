@@ -25,7 +25,7 @@ export default function AanbrengbonusVoorwaardenPage() {
       <h2>1. Wie kan meedoen?</h2>
       <ul>
         <li>
-          Je kunt meedoen als je als particulier zelf een opdracht hebt gegeven aan {company.naam}, een handelsnaam van{" "}
+          Je kunt meedoen als je als particulier zelf een opdracht hebt gegeven aan {company.handelsnaam}, een handelsnaam van{" "}
           {zinEinde(company.entiteit)}
         </li>
         <li>Na je akkoord op je eigen opdracht krijg je een persoonlijke aanbrengcode.</li>

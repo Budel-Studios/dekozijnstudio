@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
   path: "/producten",
 });
 
-const link = "font-medium text-forest underline underline-offset-2";
+const link = "font-medium text-accent-ink underline underline-offset-2";
 
 export default function ProductenPage() {
   if (!MODULES.configurator) notFound();
@@ -47,12 +47,12 @@ export default function ProductenPage() {
         actions={
           <>
             <Button href="/configurator">Naar de configurator</Button>
-            <Button href="/offerte" variant="secondary">Vraag een voorstel</Button>
+            <Button href="/offerte" variant="secondary">Plan een adviesgesprek</Button>
           </>
         }
       />
 
-      <nav aria-label="Productcategorieën" className="border-b border-mist bg-paper">
+      <nav aria-label="Productcategorieën" className="border-b border-border bg-surface">
         <Container className="flex flex-wrap gap-3 py-5">
           {[
             { label: "Ramen", href: "/producten/ramen" },
@@ -62,7 +62,7 @@ export default function ProductenPage() {
             <Link
               key={c.href}
               href={c.href}
-              className="border border-ink/20 px-4 py-2 text-sm font-medium text-ink hover:border-forest hover:text-forest"
+              className="border border-ink/20 px-4 py-2 text-sm font-medium text-ink hover:border-accent-ink hover:text-accent-ink"
             >
               {c.label}
             </Link>
@@ -75,7 +75,7 @@ export default function ProductenPage() {
           <Container>
             <div className="mb-8 max-w-xl">
               <Eyebrow>{familie.titel}</Eyebrow>
-              <h2 className="mt-4 text-2xl text-ink sm:text-3xl">{familie.titel}</h2>
+              <h2 className="mt-4 text-h2 text-ink">{familie.titel}</h2>
               <p className="mt-3 leading-relaxed text-muted">{familie.omschrijving}</p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -89,7 +89,7 @@ export default function ProductenPage() {
 
       <Section tone="soft">
         <Container width="narrow">
-          <h2 className="text-xl text-ink">Twijfel je over het materiaal?</h2>
+          <h2 className="text-h3 text-ink">Twijfel je over het materiaal?</h2>
           <p className="mt-3 leading-relaxed text-ink/70">
             Elke indeling kan in kunststof, hout of aluminium. Op de pagina{" "}
             <Link href="/kozijnen" className={link}>
@@ -116,7 +116,7 @@ export default function ProductenPage() {
         lead="Vertel ons wat je wilt veranderen. We denken mee over de indeling en je krijgt een voorstel met kozijnen en montage per onderdeel."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/contact" variant="light">
               Neem contact op
             </Button>

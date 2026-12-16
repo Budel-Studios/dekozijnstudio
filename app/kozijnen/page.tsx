@@ -29,7 +29,7 @@ export const metadata = pageMetadata({
   path: "/kozijnen",
 });
 
-const link = "font-medium text-forest underline underline-offset-2";
+const link = "font-medium text-accent-ink underline underline-offset-2";
 
 const MATERIAAL_META: Record<string, { label: string; href: string }> = {
   hout: { label: "Hout", href: "/houten-kozijnen" },
@@ -84,7 +84,7 @@ export default function KozijnenGidsPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Kozijnen vergelijken" }]}
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/kosten" variant="secondary">Bekijk de prijsopbouw</Button>
           </>
         }
@@ -100,7 +100,7 @@ export default function KozijnenGidsPage() {
           {MATERIALEN.map((m) => {
             const meta = MATERIAAL_META[m.key];
             return (
-              <div key={m.key} className="flex flex-col border border-mist bg-paper p-6">
+              <div key={m.key} className="flex flex-col border border-border bg-surface p-6">
                 <h3 className="text-lg font-medium text-ink">{m.titel}</h3>
                 <p className="mt-2 grow leading-relaxed text-ink/70">{m.tekst}</p>
                 {meta && (
@@ -187,7 +187,7 @@ export default function KozijnenGidsPage() {
       <Section>
         <Container className="grid gap-10 lg:grid-cols-3">
           <div>
-            <h2 className="text-xl text-ink">Glas en subsidie</h2>
+            <h2 className="text-h3 text-ink">Glas en subsidie</h2>
             <p className="mt-3 leading-relaxed text-ink/70">
               Elk materiaal kan met HR++ of triple glas. Vervang je bestaand glas, dan kom je misschien in aanmerking voor
               ISDE-subsidie.{" "}
@@ -198,7 +198,7 @@ export default function KozijnenGidsPage() {
             </p>
           </div>
           <div>
-            <h2 className="text-xl text-ink">Montage en vervangen</h2>
+            <h2 className="text-h3 text-ink">Montage en vervangen</h2>
             <p className="mt-3 leading-relaxed text-ink/70">
               Een kozijn is zo goed als de aansluiting op de muur.{" "}
               <Link href="/montage" className={link}>
@@ -212,7 +212,7 @@ export default function KozijnenGidsPage() {
             </p>
           </div>
           <div>
-            <h2 className="text-xl text-ink">Kosten</h2>
+            <h2 className="text-h3 text-ink">Kosten</h2>
             <p className="mt-3 leading-relaxed text-ink/70">
               Materiaal is één van de factoren in de prijs. Maat, indeling, glas, kleur en montage tellen ook mee.{" "}
               <Link href="/kosten" className={link}>
@@ -261,7 +261,7 @@ export default function KozijnenGidsPage() {
         lead="Vertel ons wat je zoekt. Je krijgt een voorstel met het materiaal, het glas en de montage per onderdeel. Voordat er iets besteld wordt, meten we bij je thuis in."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/kosten" variant="light">
               Bekijk de prijsopbouw
             </Button>

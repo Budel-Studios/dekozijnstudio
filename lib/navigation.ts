@@ -1,10 +1,9 @@
 /**
  * Site navigation — single source of truth for header and footer.
- * Structure follows SEO-strategie 2026-10 (privé projectdocument) (h6): a small menu
- * plus one primary action. Since 1-11-2026 the site focuses on "kozijnen
- * vervangen in Enschede": that group comes first and its first link is the
- * homepage (the landing page for that query). Menu: Kozijnen vervangen ·
- * Materialen · Kosten · Over ons. Kennis and werkgebied are in the footer.
+ * Menu (Dec 2026, merkbriefing): Kozijnen · Werkwijze · Inspiratie · Contact,
+ * plus one primary action. The first two open a panel, so kosten, montage and
+ * the link to the homepage section on "kozijnen vervangen in Enschede" stay one
+ * click away (and in the server HTML, for SEO).
  * Routes of modules that are switched off (lib/site.ts MODULES) and pages
  * without real content (projecten) are not linked.
  */
@@ -42,9 +41,10 @@ export const kozijnenLinks: NavLink[] = [
 ];
 
 export const werkLinks: NavLink[] = [
-  { label: "Kozijnen vervangen in Enschede", href: "/", description: "Wanneer, hoe en wat het kost" },
-  { label: "Montage", href: "/montage", description: "Wat bij het monteren hoort" },
   { label: "Werkwijze", href: "/werkwijze", description: "Van eerste vraag tot oplevering" },
+  { label: "Kozijnen vervangen in Enschede", href: "/#zo-gaat-het", description: "Wat er in je woning gebeurt" },
+  { label: "Montage", href: "/montage", description: "Wat bij het monteren hoort" },
+  { label: "Kosten", href: "/kosten", description: "Waar de prijs van afhangt" },
   { label: "Bouwkundige aanpassingen", href: "/bouwkundige-aanpassingen", description: "Opening vergroten, latei, metselwerk" },
   { label: "Subsidie", href: "/subsidie", description: "Isolatieglas en de ISDE" },
 ];
@@ -52,40 +52,40 @@ export const werkLinks: NavLink[] = [
 /** Header: dropdown groups and direct links, in menu order. */
 export const headerGroups: NavGroup[] = [
   {
-    label: "Kozijnen vervangen",
-    links: werkLinks,
+    label: "Kozijnen",
+    links: kozijnenLinks,
     intro: {
-      title: "Kozijnen vervangen in Enschede",
-      text: "Van inmeten tot oplevering: wat er in je woning gebeurt en welke keuzes je maakt.",
-      href: "/#zo-gaat-het",
-      button: "Zo gaat het",
+      title: "Een kozijn voor elke woonstijl",
+      text: "Vergelijk kunststof, aluminium en hout, en bekijk wat bij je woning past.",
+      href: "/kozijnen",
+      button: "Materialen vergelijken",
     },
   },
   {
-    label: "Materialen",
-    links: kozijnenLinks,
+    label: "Werkwijze",
+    links: werkLinks,
     intro: {
-      title: "Kozijnen in hout, kunststof en aluminium",
-      text: "Vergelijk de materialen en bekijk wat bij je woning past.",
-      href: "/kozijnen",
-      button: "Materialen vergelijken",
+      title: "Van eerste idee tot nieuw uitzicht",
+      text: "Kennismaken, samen kiezen en zorgvuldig plaatsen. Lees wat je bij elke stap kunt verwachten.",
+      href: "/werkwijze",
+      button: "Bekijk de werkwijze",
     },
   },
 ];
 
 export const headerDirectLinks: NavLink[] = [
-  { label: "Kosten", href: "/kosten" },
-  { label: "Over ons", href: "/over-ons" },
+  { label: "Inspiratie", href: "/inspiratie" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /** The one primary action, used site-wide. */
 export const primaryCta: NavLink = {
-  label: "Vraag een voorstel",
+  label: "Plan een adviesgesprek",
   href: "/offerte",
 };
 
 export const infoLinks: NavLink[] = [
-  { label: "Kosten", href: "/kosten" },
+  { label: "Inspiratie", href: "/inspiratie" },
   { label: "Kennis", href: "/kennis" },
   { label: "Veelgestelde vragen", href: "/faq" },
   { label: "Werkgebied", href: "/werkgebied" },
@@ -123,8 +123,8 @@ export const legalLinks: NavLink[] = [
 ];
 
 export const footerGroups: NavGroup[] = [
-  { label: "Kozijnen vervangen", links: werkLinks },
-  { label: "Materialen", links: kozijnenLinks },
+  { label: "Kozijnen", links: kozijnenLinks },
+  { label: "Werkwijze", links: werkLinks },
   { label: "Informatie", links: infoLinks },
   { label: "Bedrijf", links: companyLinks },
 ];

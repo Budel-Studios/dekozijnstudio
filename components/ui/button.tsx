@@ -6,26 +6,28 @@ type Variant = "primary" | "secondary" | "ghost" | "light";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-semibold transition-colors duration-200 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform hover:[&_svg]:translate-x-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)] disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border py-3 text-center text-[1rem] font-semibold leading-tight transition-colors duration-200 [&_svg]:size-4 [&_svg]:shrink-0";
 
-// Square, flat buttons (same family as mtbbouw.com): colour changes on hover,
-// nothing floats.
+// Flat buttons, radius 4 px, at least 48 px high. Only the colour changes on
+// hover. Orange always carries dark text (4.8:1), never white.
 const variants: Record<Variant, string> = {
-  primary: "bg-lime text-ink hover:bg-lime-hover",
-  secondary: "border border-ink/30 bg-paper text-ink hover:border-ink hover:bg-ink hover:text-paper",
-  ghost: "text-ink hover:bg-ink/5",
-  light: "bg-paper text-ink hover:bg-lime",
+  primary: "border-transparent bg-accent text-ink hover:bg-accent-hover",
+  secondary: "border-ink bg-transparent text-ink hover:bg-dark hover:text-on-dark",
+  ghost: "border-transparent text-ink underline decoration-1 underline-offset-[6px] hover:text-accent-ink",
+  light: "border-on-dark/50 bg-transparent text-on-dark hover:border-on-dark hover:bg-on-dark hover:text-ink",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-6 text-sm",
-  lg: "h-12 px-6 text-sm sm:px-8",
+  sm: "px-5",
+  md: "px-6",
+  lg: "min-h-14 px-7",
 };
 
 type SharedProps = {
   variant?: Variant;
   size?: Size;
+  /** Shows a spinner, sets aria-busy and blocks a second click (buttons only). */
+  loading?: boolean;
   className?: string;
   children: ReactNode;
 };
@@ -42,10 +44,19 @@ type ButtonProps =
 export function Button({
   variant = "primary",
   size = "md",
+  loading = false,
   className,
   ...props
 }: ButtonProps) {
-  const classes = cn(base, variants[variant], sizes[size], className);
+  const off = "disabled" in props && props.disabled && !loading;
+  const classes = cn(
+    base,
+    off ? "cursor-not-allowed border-transparent bg-border text-muted" : variants[variant],
+    loading && "cursor-progress",
+    // A text button lines up with the text above it, so no side padding.
+    variant === "ghost" ? "text-left" : sizes[size],
+    className,
+  );
 
   if ("href" in props && props.href !== undefined) {
     // Externe links openen automatisch in een nieuw tabblad.
@@ -56,5 +67,16 @@ export function Button({
     return <Link className={classes} {...externalAttrs} {...props} />;
   }
 
-  return <button className={classes} {...(props as ComponentProps<"button">)} />;
+  const { children, disabled, ...rest } = props as ComponentProps<"button">;
+  return (
+    <button className={classes} {...rest} disabled={disabled || loading} aria-busy={loading || undefined}>
+      {loading && (
+        <span
+          aria-hidden
+          className="size-4 shrink-0 rounded-[50%] border-2 border-current border-r-transparent motion-safe:animate-spin"
+        />
+      )}
+      {children}
+    </button>
+  );
 }

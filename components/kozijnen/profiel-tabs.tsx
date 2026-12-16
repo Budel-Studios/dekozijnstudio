@@ -53,15 +53,15 @@ export function ProfielTabs({
               className={cn(
                 "flex shrink-0 flex-col items-start gap-1 border px-4 py-3 text-left transition-colors",
                 selected
-                  ? "border-forest bg-forest/5 ring-1 ring-forest/20"
-                  : "border-mist bg-paper hover:bg-paper-soft",
+                  ? "border-accent-ink bg-accent-soft ring-1 ring-ink/25"
+                  : "border-border bg-surface hover:bg-bg",
               )}
             >
               <span className="text-sm font-medium text-ink">{tab.titel}</span>
               <span
                 className={cn(
                   "text-[11px] font-semibold uppercase tracking-wide",
-                  selected ? "text-forest" : "text-muted",
+                  selected ? "text-accent-ink" : "text-muted",
                 )}
               >
                 {tab.materiaal}

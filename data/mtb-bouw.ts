@@ -1,5 +1,5 @@
 /**
- * MTB Bouw — De Kozijnstudio is a trade name (handelsnaam) of MTB Bouw B.V.
+ * MTB Bouw — Kozijnstudio is a trade name (handelsnaam) of MTB Bouw B.V.
  * MTB Bouw is the construction company for verbouw, renovatie, aan- en
  * uitbouw and the bouwkundig werk around kozijnen.
  *

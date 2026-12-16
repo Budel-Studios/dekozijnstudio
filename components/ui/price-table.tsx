@@ -27,11 +27,11 @@ export function PriceTable({
   className?: string;
 }) {
   return (
-    <div className={cn("overflow-hidden border border-mist", className)}>
+    <div className={cn("overflow-hidden border border-border", className)}>
       <table className="w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="bg-paper-soft text-ink">
+          <tr className="bg-bg text-ink">
             <th scope="col" className="px-5 py-4 font-semibold">
               Onderdeel
             </th>
@@ -40,7 +40,7 @@ export function PriceTable({
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-mist">
+        <tbody className="divide-y divide-border">
           {rows.map((row, index) => (
             <tr key={index} className="align-top">
               <th scope="row" className="px-5 py-4 font-medium text-ink">
@@ -64,7 +64,7 @@ export function PriceTable({
         </tbody>
       </table>
       {footnote && (
-        <p className="border-t border-mist bg-paper px-5 py-3 text-xs text-muted">
+        <p className="border-t border-border bg-surface px-5 py-3 text-xs text-muted">
           {footnote}
         </p>
       )}

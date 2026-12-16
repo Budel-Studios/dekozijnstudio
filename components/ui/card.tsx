@@ -12,7 +12,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "border border-mist bg-paper p-6 transition-colors hover:border-ink/40 sm:p-8",
+        "border border-border bg-surface p-6 sm:p-8",
         className,
       )}
     >
@@ -26,7 +26,7 @@ export function CardEyebrow({ children }: { children: ReactNode }) {
 }
 
 export function CardTitle({ children }: { children: ReactNode }) {
-  return <h3 className="mt-3 text-xl text-ink">{children}</h3>;
+  return <h3 className="mt-3 text-h3 text-ink">{children}</h3>;
 }
 
 export function CardBody({ children }: { children: ReactNode }) {

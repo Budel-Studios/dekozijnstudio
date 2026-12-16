@@ -20,11 +20,11 @@ const suggesties = [
 
 export default function NotFound() {
   return (
-    <section className="bg-paper-soft py-20 sm:py-28">
+    <section className="bg-bg py-20 sm:py-28">
       <Container className="text-center">
         {/* Speels kozijn-raam met '404' als 'uitzicht' */}
         <div className="mx-auto mb-8 w-full max-w-xs">
-          <div className="relative border-[10px] border-paper bg-gradient-to-b from-[#dbe7ee] to-[#c4d9e3] p-6 shadow-soft ring-1 ring-wood/30">
+          <div className="relative border-[10px] border-on-dark bg-gradient-to-b from-[#dbe7ee] to-[#c4d9e3] p-6 ring-1 ring-border">
             {/* raamkruis */}
             <div aria-hidden className="absolute inset-6 grid grid-cols-2 grid-rows-2">
               <span className="border-b border-r border-white/50" />
@@ -37,7 +37,7 @@ export default function NotFound() {
           </div>
         </div>
 
-        <h1 className="text-display-sm font-semibold tracking-tight text-ink sm:text-display">
+        <h1 className="text-h1-page text-ink">
           Dit raam kijkt uit op niets.
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted">
@@ -47,7 +47,7 @@ export default function NotFound() {
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button href="/" size="lg">Terug naar home</Button>
-          <Button href="/offerte" variant="secondary" size="lg">Vraag een voorstel</Button>
+          <Button href="/offerte" variant="secondary" size="lg">Plan een adviesgesprek</Button>
         </div>
 
         <div className="mx-auto mt-12 grid max-w-3xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -55,13 +55,13 @@ export default function NotFound() {
             <Link
               key={s.href}
               href={s.href}
-              className="group flex items-center justify-between gap-3 border border-mist bg-paper px-4 py-3 text-left transition-colors hover:border-ink/40"
+              className="group flex items-center justify-between gap-3 border border-border bg-surface px-4 py-3 text-left transition-colors hover:border-ink/40"
             >
               <span>
-                <span className="block text-sm font-medium text-ink group-hover:text-forest">{s.label}</span>
+                <span className="block text-sm font-medium text-ink group-hover:text-accent-ink">{s.label}</span>
                 <span className="block text-xs text-muted">{s.note}</span>
               </span>
-              <ArrowRightIcon className="size-4 shrink-0 text-ink/30 transition-transform group-hover:translate-x-0.5 group-hover:text-forest" />
+              <ArrowRightIcon className="size-4 shrink-0 text-ink/30 transition-transform group-hover:translate-x-0.5 group-hover:text-accent-ink" />
             </Link>
           ))}
         </div>

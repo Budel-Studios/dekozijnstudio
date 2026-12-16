@@ -14,7 +14,7 @@ type ProjectPayload = {
 /**
  * Verwerkt de project-aanvraag ('Jouw project'): valideert de contactgegevens,
  * herberekent het prijsoverzicht server-side uit alle kozijnen en mailt de
- * volledige specificatie naar De Kozijnstudio. Niets wordt opgeslagen.
+ * volledige specificatie naar Kozijnstudio. Niets wordt opgeslagen.
  */
 export async function submitProject(payload: ProjectPayload): Promise<CheckoutResult> {
   const parsed = checkoutContactSchema.safeParse(payload.contact);

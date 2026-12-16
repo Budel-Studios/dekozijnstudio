@@ -37,7 +37,7 @@ const MATERIALEN = [
   },
 ];
 
-const chipClass = "border border-mist bg-paper px-3 py-1.5 text-sm text-ink/70";
+const chipClass = "border border-border bg-surface px-3 py-1.5 text-sm text-ink/70";
 
 /**
  * Shared template for the werkgebied pages: the regio hub (/werkgebied) and
@@ -98,7 +98,7 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
         )}
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/kosten" variant="secondary">
               Bekijk wat het kost
             </Button>
@@ -119,7 +119,7 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
         <div className="grid gap-10 lg:grid-cols-2">
           <FeatureList items={data.lokaleUsps} />
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-wood">
+            <p className="label-caps text-muted">
               {isHub ? "Plaatsen in ons werkgebied" : "Wijken en plaatsen"}
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -130,7 +130,7 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
                     {href ? (
                       <Link
                         href={href}
-                        className={`${chipClass} inline-block underline decoration-mist underline-offset-4 transition-colors hover:border-forest hover:text-forest`}
+                        className={`${chipClass} inline-block underline decoration-border underline-offset-4 transition-colors hover:border-accent-ink hover:text-accent-ink`}
                       >
                         {plaats}
                       </Link>
@@ -146,7 +146,7 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
                 {data.naam} is geen vestiging maar hoort bij ons werkgebied.{" "}
                 <Link
                   href={hubPad}
-                  className="font-medium text-forest underline underline-offset-2"
+                  className="font-medium text-accent-ink underline underline-offset-2"
                 >
                   Bekijk het hele werkgebied
                 </Link>
@@ -228,8 +228,8 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
         lead="Vertel ons over je woning en je wensen; foto's helpen, maar zijn niet verplicht. We nemen contact met je op om de volgende stap te bespreken."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
-            <Button href="/kosten" variant="secondary">
+            <Button href="/offerte">Plan een adviesgesprek</Button>
+            <Button href="/kosten" variant="light">
               Bekijk wat het kost
             </Button>
           </>

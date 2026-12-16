@@ -26,10 +26,11 @@ export function organizationSchema() {
     "@type": "HomeAndConstructionBusiness",
     "@id": ORGANIZATION_ID,
     name: company.naam,
+    alternateName: company.handelsnaam,
     legalName: company.entiteit,
     url: SITE_URL,
     logo: `${SITE_URL}/brand/logo-512.png`,
-    image: `${SITE_URL}/og/default.png`,
+    image: `${SITE_URL}/og/default.jpg`,
     description:
       "Kozijnen vervangen in Enschede en Twente: advies, levering en montage van kunststof, houten en aluminium kozijnen, met een uitgesplitst voorstel.",
     address: {
