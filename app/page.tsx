@@ -348,6 +348,12 @@ export default function Home() {
                 .
               </p>
             </Callout>
+            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-mist pt-8">
+              <Button href="/offerte?wens=kozijnen&situatie=vervangen">
+                Vraag een voorstel <ArrowRightIcon />
+              </Button>
+              <p className="text-sm text-muted">Vrijblijvend. Foto&apos;s helpen, maar zijn niet nodig.</p>
+            </div>
           </div>
         </Container>
       </Section>

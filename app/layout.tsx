@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { AanvraagDrawerProvider } from "@/components/offerte/aanvraag-drawer";
+import { MobieleActiebalk } from "@/components/mobiele-actiebalk";
 import { organizationSchema, jsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
@@ -55,6 +56,7 @@ export default function RootLayout({
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />
+          <MobieleActiebalk />
         </AanvraagDrawerProvider>
       </body>
     </html>

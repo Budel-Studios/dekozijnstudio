@@ -12,8 +12,9 @@ import { ContactLink } from "@/components/contact-link";
  * Links to /offerte open the request panel (see aanvraag-drawer).
  */
 export function SiteFooter() {
+  // Bottom padding on small screens keeps the last line clear of the mobile action bar.
   return (
-    <footer className="bg-ink text-paper" data-tone="dark">
+    <footer className="bg-ink pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-paper xl:pb-0" data-tone="dark">
       <div aria-hidden className="h-1 bg-lime" />
       {/* Same outer width as the header bar. */}
       <div className="mx-auto w-full max-w-[96rem] px-5 py-20 sm:px-6 md:py-24 lg:px-8">
