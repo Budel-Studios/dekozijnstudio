@@ -1,0 +1,3 @@
+Claude SEO 2.7.1 (AgriciDaniel/claude-seo), copied from https://github.com/AgriciDaniel/claude-seo at commit ab9fe9f on 2026-12-14.
+MIT, see LICENSE. Skills, agents and scripts as in the official manual installer, but inside this repo; paths rewritten from ${CLAUDE_PLUGIN_ROOT} to .claude/skills/. Not copied: hooks and optional paid extensions.
+Python runtime builds itself on first run in ~/.local/share/claude-seo (needs Python 3.11-3.14).
