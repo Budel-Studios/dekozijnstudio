@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { ArrowUpRightIcon } from "@/components/icons";
 import { Container } from "@/components/ui/container";
-import { TwenteMapFigure, useMapTour } from "@/components/twente-map/twente-map-figure";
+import { TwenteMapFigure, useInView, useMapTour } from "@/components/twente-map/twente-map-figure";
 import type { MapPlace } from "@/lib/werkgebied-kaart";
 import { cn } from "@/lib/utils";
 
@@ -30,9 +30,11 @@ export function TwenteMapSection({
 }) {
   const listed = places.filter((p) => p.hasPage);
   const [hovered, setHovered] = useState<string | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef);
   const { current: tourSlug, stop } = useMapTour(
     listed.map((p) => p.slug),
-    true,
+    inView,
   );
   const active = hovered ?? tourSlug;
 
@@ -42,7 +44,13 @@ export function TwenteMapSection({
   };
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} data-tone="dark" className="scroll-mt-20 overflow-hidden bg-ink text-paper">
+    <section
+      ref={sectionRef}
+      id={id}
+      aria-labelledby={`${id}-title`}
+      data-tone="dark"
+      className="scroll-mt-20 overflow-hidden bg-ink text-paper"
+    >
       <Container width="wide" className="py-20 md:py-28">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -75,7 +83,7 @@ export function TwenteMapSection({
                       onMouseLeave={() => setActive(null)}
                       onFocus={() => setActive(p.slug)}
                       onBlur={() => setActive(null)}
-                      className="group flex items-start gap-4 py-4 outline-none focus-visible:bg-paper/5"
+                      className="group flex items-start gap-4 py-4 focus-visible:bg-paper/5"
                     >
                       <span
                         className={cn(

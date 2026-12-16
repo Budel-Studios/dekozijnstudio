@@ -53,8 +53,16 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-full flex-col bg-paper-soft text-ink">
         <AanvraagDrawerProvider>
+          <a
+            href="#inhoud"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[70] focus:bg-lime focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink"
+          >
+            Naar de inhoud
+          </a>
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main id="inhoud" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
           <SiteFooter />
           <MobieleActiebalk />
         </AanvraagDrawerProvider>

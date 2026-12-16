@@ -248,6 +248,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The mobile action bar stays out of sight and out of the tab order while
+   the full-screen mobile menu is open (site-header sets data-menu-open). */
+html[data-menu-open] [data-actiebalk] {
+  visibility: hidden;
+}
+
 /* =====================================================================
  * Twente-kaart (werkgebied) — dezelfde kaart als op mtbbouw.com.
  * Land = ink, wegen wit, actieve gemeente = lime. Vierkante plaatsmarkers.

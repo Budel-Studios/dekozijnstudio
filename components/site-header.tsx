@@ -79,6 +79,9 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSub, setMobileSub] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const triggers = useRef<Record<string, HTMLButtonElement | null>>({});
+  const focusFirstLinkOf = useRef<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
 
@@ -106,9 +109,15 @@ export function SiteHeader() {
     setMobileSub(null);
   }, [cancelClose]);
 
+  // Escape closes what is open and puts focus back where the visitor was.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeAll();
+      if (e.key !== "Escape") return;
+      const trigger = openGroup ? triggers.current[openGroup] : null;
+      const wasMobile = mobileOpen;
+      closeAll();
+      if (wasMobile) menuButton.current?.focus();
+      else trigger?.focus();
     };
     const onClick = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpenGroup(null);
@@ -119,17 +128,42 @@ export function SiteHeader() {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onClick);
     };
-  }, [closeAll]);
+  }, [closeAll, openGroup, mobileOpen]);
 
-  // No page scroll behind the full-screen mobile menu.
+  // A mega menu opened from the keyboard: focus its first link.
+  useEffect(() => {
+    if (!openGroup || focusFirstLinkOf.current !== openGroup) return;
+    focusFirstLinkOf.current = null;
+    const group = headerGroups.find((g) => g.label === openGroup);
+    if (group) document.getElementById(panelId(group))?.querySelector<HTMLElement>("a")?.focus();
+  }, [openGroup]);
+
+  // The full-screen mobile menu is modal: no page scroll behind it, and the
+  // page itself (main, footer) is inert, so Tab stays in the header and menu.
   useEffect(() => {
     if (!mobileOpen) return;
     lockScroll();
-    return unlockScroll;
+    const page = [...document.querySelectorAll<HTMLElement>("main, footer")];
+    page.forEach((el) => (el.inert = true));
+    document.documentElement.dataset.menuOpen = "true";
+    return () => {
+      unlockScroll();
+      page.forEach((el) => (el.inert = false));
+      delete document.documentElement.dataset.menuOpen;
+    };
   }, [mobileOpen]);
 
   return (
-    <div className="sticky top-0 z-50" ref={ref} onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
+    <div
+      className="sticky top-0 z-50"
+      ref={ref}
+      onMouseEnter={cancelClose}
+      onMouseLeave={scheduleClose}
+      // Keyboard: a mega menu closes once focus leaves the header.
+      onBlur={(e) => {
+        if (openGroup && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenGroup(null);
+      }}
+    >
       <header className="relative border-b border-mist bg-paper-soft/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-[96rem] items-stretch px-5 sm:px-6 lg:px-8">
           {/* Logo + endorsement */}
@@ -159,13 +193,20 @@ export function SiteHeader() {
                 >
                   <button
                     type="button"
+                    ref={(el) => {
+                      triggers.current[group.label] = el;
+                    }}
                     aria-expanded={open}
                     aria-controls={panelId(group)}
                     onMouseEnter={() => {
                       cancelClose();
                       setOpenGroup(group.label);
                     }}
-                    onClick={() => setOpenGroup(open ? null : group.label)}
+                    onClick={(e) => {
+                      // detail 0 = Enter/Space, not a mouse click.
+                      if (!open && e.detail === 0) focusFirstLinkOf.current = group.label;
+                      setOpenGroup(open ? null : group.label);
+                    }}
                     className={cn(
                       "flex items-center gap-1.5 whitespace-nowrap text-[0.9375rem] font-medium transition-colors",
                       open ? "text-ink" : "text-ink/70 hover:text-ink",
@@ -227,6 +268,7 @@ export function SiteHeader() {
             </ContactLink>
             <button
               type="button"
+              ref={menuButton}
               onClick={() => {
                 setMobileOpen((o) => !o);
                 setMobileSub(null);

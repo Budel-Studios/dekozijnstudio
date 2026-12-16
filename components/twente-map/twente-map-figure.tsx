@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { ArrowUpRightIcon } from "@/components/icons";
 import type { MapPlace } from "@/lib/werkgebied-kaart";
 import { cn } from "@/lib/utils";
@@ -16,27 +16,48 @@ const MAP_H = 829.1;
 const TOUR_START_MS = 3400;
 const TOUR_STEP_MS = 2200;
 
-/** Calm tour along the places with a page, until the visitor does something. */
+/**
+ * Calm tour along the places with a page: one round, only while `enabled`
+ * (callers pass "map is in view"), never with reduced motion, and it stops
+ * for good as soon as the visitor does something (WCAG 2.2.2).
+ */
 export function useMapTour(tourSlugs: string[], enabled: boolean) {
   const [index, setIndex] = useState<number | null>(null);
   const [stopped, setStopped] = useState(false);
+  const count = tourSlugs.length;
 
   useEffect(() => {
-    if (!enabled || stopped || tourSlugs.length === 0) return;
+    if (!enabled || stopped || count === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let interval: ReturnType<typeof setInterval> | undefined;
-    const start = setTimeout(() => {
-      setIndex(0);
-      interval = setInterval(() => setIndex((i) => ((i ?? 0) + 1) % tourSlugs.length), TOUR_STEP_MS);
-    }, TOUR_START_MS);
-    return () => {
-      clearTimeout(start);
-      if (interval) clearInterval(interval);
-    };
-  }, [enabled, stopped, tourSlugs.length]);
+    const t = setTimeout(
+      () => {
+        if (index !== null && index >= count - 1) {
+          setStopped(true);
+          setIndex(null);
+        } else {
+          setIndex(index === null ? 0 : index + 1);
+        }
+      },
+      index === null ? TOUR_START_MS : TOUR_STEP_MS,
+    );
+    return () => clearTimeout(t);
+  }, [enabled, stopped, count, index]);
 
   const current = enabled && !stopped && index !== null ? (tourSlugs[index] ?? null) : null;
   return { current, stop: () => setStopped(true) };
+}
+
+/** True while at least a quarter of the element is on screen. */
+export function useInView(ref: RefObject<Element | null>) {
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setInView(!!entry?.isIntersecting), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
+  return inView;
 }
 
 export function TwenteMapFigure({
@@ -67,7 +88,8 @@ export function TwenteMapFigure({
   const [hovered, setHovered] = useState<string | null>(null);
   const controlled = controlledActive !== undefined;
   const tourSlugs = places.filter((p) => p.hasPage).map((p) => p.slug);
-  const { current: tourSlug, stop } = useMapTour(tourSlugs, tour && !controlled);
+  const inView = useInView(ref);
+  const { current: tourSlug, stop } = useMapTour(tourSlugs, tour && !controlled && inView);
 
   const active = controlled ? controlledActive : (hovered ?? tourSlug ?? defaultActive);
   const activePlace = places.find((p) => p.slug === active) ?? null;

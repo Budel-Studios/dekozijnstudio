@@ -476,7 +476,7 @@ export default function Home() {
 
       {/* Werkgebied — interactieve Twente-kaart, zoals op mtbbouw.com */}
       <TwenteMapSection
-        svg={<TwenteMapSvg places={kaartPlaatsen} currentHref="/" />}
+        svg={<TwenteMapSvg places={kaartPlaatsen} currentHref="/" linksFocusable={false} />}
         places={kaartPlaatsen}
         title="Vanuit Enschede, in heel Twente."
         intro={
