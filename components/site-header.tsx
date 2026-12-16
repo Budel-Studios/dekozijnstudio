@@ -130,6 +130,20 @@ export function SiteHeader() {
     };
   }, [closeAll, openGroup, mobileOpen]);
 
+  // The mobile menu does not exist from xl up: if the window grows past it
+  // while the menu is open (rotation, zoom, resize), close it, or the page
+  // would stay inert and locked with no visible way out.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1280px)");
+    const onChange = (e: MediaQueryListEvent) => {
+      if (!e.matches) return;
+      setMobileOpen(false);
+      setMobileSub(null);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   // A mega menu opened from the keyboard: focus its first link.
   useEffect(() => {
     if (!openGroup || focusFirstLinkOf.current !== openGroup) return;

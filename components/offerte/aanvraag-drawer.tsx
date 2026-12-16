@@ -72,8 +72,11 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (isOpen || !restoreFocus.current) return;
     restoreFocus.current = false;
-    const el = opener.current;
-    if (el && el.isConnected) el.focus();
+    const visible = (el: Element | null): el is HTMLElement => !!el && el.getClientRects().length > 0;
+    // The opener can be gone or hidden (a link in the mobile menu, which closed
+    // when the panel opened): fall back to the menu button, then to the content.
+    const target = [opener.current, document.querySelector('button[aria-controls="mobile-menu"]'), document.getElementById("inhoud")].find(visible);
+    target?.focus();
   }, [isOpen]);
 
   useEffect(() => {

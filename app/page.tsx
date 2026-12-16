@@ -139,7 +139,7 @@ const vragen: FaqItem[] = [
     question: "Wie haalt de oude kozijnen eruit?",
     answer: (
       <>
-        Dat doen wij, op de montagedag. Of ook het afvoeren van het oude materiaal in je voorstel zit, staat daar als
+        Dat gebeurt op de montagedag. Of ook het afvoeren van het oude materiaal in je voorstel zit, staat daar als
         aparte regel in. Bij{" "}
         <Link href="/montage" className={link}>
           montage
