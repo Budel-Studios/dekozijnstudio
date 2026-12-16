@@ -19,6 +19,7 @@ import {
   situatieSchema,
   summarize,
   wensSchema,
+  type VoorstelPrefill,
 } from "@/lib/offerte-schema";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
@@ -80,6 +81,16 @@ async function compress(file: File): Promise<File> {
   return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
 }
 
+/** Fills only empty answers, so a prefill link never overwrites a visitor's choice. */
+function applyPrefill(d: FormState, p?: VoorstelPrefill): FormState {
+  if (!p) return d;
+  return {
+    ...d,
+    wat: d.wat.length === 0 && p.wat?.length ? p.wat : d.wat,
+    situatie: !d.situatie && p.situatie ? p.situatie : d.situatie,
+  };
+}
+
 function issuesToErrors(issues: { path: PropertyKey[]; message: string }[]): Errors {
   const out: Errors = {};
   for (const issue of issues) {
@@ -97,10 +108,13 @@ function issuesToErrors(issues: { path: PropertyKey[]; message: string }[]): Err
  */
 export function VoorstelForm({
   variant = "page",
+  prefill,
   onSuccess,
   footerExtra,
 }: {
   variant?: "page" | "drawer";
+  /** Answers for step 1 from the link that opened the form; only fills empty fields. */
+  prefill?: VoorstelPrefill;
   onSuccess?: () => void;
   footerExtra?: ReactNode;
 } = {}) {
@@ -110,7 +124,13 @@ export function VoorstelForm({
   const uid = useId();
   const fid = (name: string) => `${uid}${name}`;
   const [step, setStep] = useState(0);
-  const [data, setData] = useState<FormState>(initial);
+  const [data, setData] = useState<FormState>(() => applyPrefill(initial, prefill));
+  // A new prefill (the panel was opened from another link) fills empty answers.
+  const [appliedPrefill, setAppliedPrefill] = useState(prefill);
+  if (prefill !== appliedPrefill) {
+    setAppliedPrefill(prefill);
+    setData((d) => applyPrefill(d, prefill));
+  }
   const [fotos, setFotos] = useState<Foto[]>([]);
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -118,7 +138,28 @@ export function VoorstelForm({
   const [processing, setProcessing] = useState(false);
   const started = useRef(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const submitErrorRef = useRef<HTMLParagraphElement>(null);
   const firstRender = useRef(true);
+  const [errorTick, setErrorTick] = useState(0);
+
+  // After a failed "Volgende"/submit: focus the first invalid field (its error
+  // is linked via aria-describedby, so screen readers announce it) and bring
+  // it into view inside the scrolling panel body.
+  useEffect(() => {
+    if (!errorTick) return;
+    const el = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "center" });
+  }, [errorTick]);
+
+  // A failed submit: move focus to the message so it is read out and visible.
+  useEffect(() => {
+    if (!submitError) return;
+    submitErrorRef.current?.focus({ preventScroll: true });
+    submitErrorRef.current?.scrollIntoView({ block: "nearest" });
+  }, [submitError]);
 
   useEffect(() => {
     if (firstRender.current) {
@@ -153,7 +194,9 @@ export function VoorstelForm({
       errs.email = "Vul een e-mailadres of telefoonnummer in, zodat we je kunnen bereiken.";
     }
     setErrors(errs);
-    return Object.keys(errs).length === 0;
+    const ok = Object.keys(errs).length === 0;
+    if (!ok) setErrorTick((t) => t + 1);
+    return ok;
   }
 
   function next() {
@@ -303,6 +346,7 @@ export function VoorstelForm({
       {progress}
 
       <form
+        ref={formRef}
         className={drawer ? "flex min-h-0 flex-1 flex-col" : undefined}
         noValidate
         onSubmit={(e) => {
@@ -327,6 +371,8 @@ export function VoorstelForm({
                       name="wat"
                       checked={checked}
                       label={opt.label}
+                      invalid={!!errors.wat}
+                      describedBy={errors.wat ? `err-${fid("wat")}` : undefined}
                       onChange={() =>
                         set("wat", checked ? data.wat.filter((v) => v !== opt.value) : [...data.wat, opt.value])
                       }
@@ -346,27 +392,13 @@ export function VoorstelForm({
                     name="situatie"
                     checked={data.situatie === opt.value}
                     label={opt.label}
+                    invalid={!!errors.situatie}
+                    describedBy={errors.situatie ? `err-${fid("situatie")}` : undefined}
                     onChange={() => set("situatie", opt.value)}
                   />
                 ))}
               </div>
               <FieldError id={`err-${fid("situatie")}`} message={errors.situatie} />
-            </fieldset>
-            <fieldset className="mt-7">
-              <legend className="mb-3 text-sm font-medium text-ink">Welk materiaal heb je in gedachten?</legend>
-              <div className={drawer ? "grid grid-cols-2 gap-2.5" : "grid gap-3 sm:grid-cols-4"}>
-                {MATERIAAL_OPTIONS.map((opt) => (
-                  <ChoiceCard
-                    key={opt.value}
-                    type="radio"
-                    name="materiaal"
-                    checked={data.materiaal === opt.value}
-                    label={opt.label}
-                    onChange={() => set("materiaal", opt.value)}
-                  />
-                ))}
-              </div>
-              <FieldError id={`err-${fid("materiaal")}`} message={errors.materiaal} />
             </fieldset>
           </div>
         )}
@@ -378,6 +410,24 @@ export function VoorstelForm({
               title="Vertel iets over je woning"
               hint="Foto's en maten zijn niet verplicht, maar helpen ons om gericht te reageren."
             />
+            <fieldset className="mb-6">
+              <legend className="mb-3 text-sm font-medium text-ink">Welk materiaal heb je in gedachten?</legend>
+              <div className={drawer ? "grid grid-cols-2 gap-2.5" : "grid gap-3 sm:grid-cols-4"}>
+                {MATERIAAL_OPTIONS.map((opt) => (
+                  <ChoiceCard
+                    key={opt.value}
+                    type="radio"
+                    name="materiaal"
+                    checked={data.materiaal === opt.value}
+                    label={opt.label}
+                    invalid={!!errors.materiaal}
+                    describedBy={errors.materiaal ? `err-${fid("materiaal")}` : undefined}
+                    onChange={() => set("materiaal", opt.value)}
+                  />
+                ))}
+              </div>
+              <FieldError id={`err-${fid("materiaal")}`} message={errors.materiaal} />
+            </fieldset>
             <div className={drawer ? "grid gap-5" : "grid gap-5 sm:grid-cols-2"}>
               <Field label="Woonplaats of postcode" htmlFor={fid("locatie")} error={errors.locatie}>
                 <input
@@ -578,7 +628,12 @@ export function VoorstelForm({
         )}
 
         {submitError && (
-          <p role="alert" className="mt-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p
+            ref={submitErrorRef}
+            role="alert"
+            tabIndex={-1}
+            className="mt-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 outline-none focus-visible:outline-2"
+          >
             {submitError}
           </p>
         )}
@@ -686,12 +741,16 @@ function ChoiceCard({
   name,
   checked,
   label,
+  invalid,
+  describedBy,
   onChange,
 }: {
   type: "radio" | "checkbox";
   name: string;
   checked: boolean;
   label: string;
+  invalid?: boolean;
+  describedBy?: string;
   onChange: () => void;
 }) {
   return (
@@ -701,7 +760,15 @@ function ChoiceCard({
         checked ? "border-forest bg-forest/5" : "border-mist hover:bg-paper-soft",
       )}
     >
-      <input type={type} name={name} checked={checked} onChange={onChange} className="size-4 shrink-0 accent-forest" />
+      <input
+        type={type}
+        name={name}
+        checked={checked}
+        onChange={onChange}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
+        className="size-4 shrink-0 accent-forest"
+      />
       {label}
     </label>
   );

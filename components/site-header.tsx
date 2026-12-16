@@ -12,6 +12,7 @@ import { Logo } from "@/components/logo";
 import { company } from "@/data/company";
 import { MODULES } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 
 /**
  * Site header — same structure as mtbbouw.com, so visitors recognise the
@@ -122,10 +123,9 @@ export function SiteHeader() {
 
   // No page scroll behind the full-screen mobile menu.
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    if (!mobileOpen) return;
+    lockScroll();
+    return unlockScroll;
   }, [mobileOpen]);
 
   return (
