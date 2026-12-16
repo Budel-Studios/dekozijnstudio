@@ -18,7 +18,7 @@ import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 
 export const metadata = pageMetadata({
-  title: "Wat kost kozijnen vervangen? Prijs inclusief montage",
+  title: "Kosten kozijnen vervangen, inclusief montage",
   description:
     "Wat kost kozijnen vervangen, inclusief montage? Bekijk welke keuzes de prijs bepalen en hoe je offertes met dezelfde uitgangspunten vergelijkt.",
   path: "/kosten",

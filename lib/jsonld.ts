@@ -42,6 +42,13 @@ export function organizationSchema() {
     },
     telephone: company.telefoonHref,
     email: company.email,
+    // Same hours as the footer and /contact (company.openingstijden). Visits by appointment.
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "17:00",
+    },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
@@ -62,6 +69,21 @@ export function organizationSchema() {
       ...(MODULES.plaatspaginas ? PLAATS_PAGINAS.map((p) => ({ "@type": "City", name: p.naam })) : []),
       { "@type": "AdministrativeArea", name: "Twente" },
     ],
+  };
+}
+
+// ─── WebSite ──────────────────────────────────────────────────────────────────
+
+/** The site itself, published by the organisation (site name in search results). */
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: company.naam,
+    url: `${SITE_URL}/`,
+    inLanguage: "nl-NL",
+    publisher: { "@id": ORGANIZATION_ID },
   };
 }
 

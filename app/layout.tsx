@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { AanvraagDrawerProvider } from "@/components/offerte/aanvraag-drawer";
 import { MobieleActiebalk } from "@/components/mobiele-actiebalk";
-import { organizationSchema, jsonLd } from "@/lib/jsonld";
+import { organizationSchema, websiteSchema, jsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
@@ -48,7 +48,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema()) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema(), websiteSchema()) }}
         />
       </head>
       <body className="flex min-h-full flex-col bg-paper-soft text-ink">

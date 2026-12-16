@@ -9,6 +9,7 @@ import { FeatureList } from "@/components/ui/feature-list";
 import { CtaBlok } from "@/components/kozijnen/cta-blok";
 import { ArrowUpRightIcon } from "@/components/icons";
 import { company } from "@/data/company";
+import { zinEinde } from "@/lib/utils";
 import {
   MTB_URL,
   mtbFeaturedServices,
@@ -63,7 +64,7 @@ export default function MtbBouwPage() {
               {company.naam} is geen apart bedrijf, maar een handelsnaam van{" "}
               {company.entiteit} (KvK {company.kvk}). Vraag je bij ons een voorstel
               aan en ga je akkoord, dan sluit je de overeenkomst dus met{" "}
-              {company.entiteit}.
+              {zinEinde(company.entiteit)}
             </p>
             <p className="mt-4 leading-relaxed text-ink/70">
               Onder de naam MTB Bouw werkt hetzelfde bedrijf aan verbouwingen,

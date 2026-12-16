@@ -22,6 +22,8 @@ const redirects: Array<{ source: string; destination: string }> = [
   // 1-11-2026: focus on "kozijnen vervangen in Enschede" — the page is merged
   // into the homepage, which is now the landing page for that query.
   { source: "/kozijnen-vervangen", destination: "/" },
+  // Enschede is served by the homepage, never by a place page.
+  { source: "/werkgebied/enschede", destination: "/" },
 ];
 
 /**
@@ -35,6 +37,7 @@ const codespacesHosts =
     : [];
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   ...(codespacesHosts.length ? { allowedDevOrigins: codespacesHosts } : {}),
   // Server actions receive photos and the project PDF as attachments.
   experimental: {

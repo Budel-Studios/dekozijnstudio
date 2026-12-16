@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowUpRightIcon, WrenchIcon, HomeIcon } from "@/components/icons";
 import { MTB_URL, mtbFeaturedServices } from "@/data/mtb-bouw";
 import { company } from "@/data/company";
+import { zinEinde } from "@/lib/utils";
 
 type Tone = "paper" | "soft" | "ink";
 
@@ -28,7 +29,7 @@ export function MtbBouwBand({ tone = "soft" }: { tone?: Tone }) {
             Kozijnen en bouwkundig werk in één planning
           </h2>
           <p className={`mt-4 leading-relaxed ${dark ? "text-paper/70" : "text-muted"}`}>
-            {company.naam} is een handelsnaam van {company.entiteit}. MTB Bouw is
+            {company.naam} is een handelsnaam van {zinEinde(company.entiteit)} MTB Bouw is
             het bouwbedrijf voor verbouw, renovatie en aan- en uitbouw. Moet er
             voor je nieuwe kozijnen een opening groter, een latei vervangen of
             metselwerk aangepast worden? Dan doet MTB Bouw dat werk, afgestemd op

@@ -7,3 +7,11 @@ export function cn(
 ): string {
   return classes.filter(Boolean).join(" ");
 }
+
+/**
+ * Ends a sentence after a value that may already end in a period
+ * ("MTB Bouw B.V." → no second dot).
+ */
+export function zinEinde(value: string): string {
+  return value.endsWith(".") ? value : `${value}.`;
+}
