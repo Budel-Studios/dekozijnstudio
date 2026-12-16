@@ -32,7 +32,7 @@ import {
 } from "@/lib/project-cart";
 
 const inputClass =
-  "w-full border border-mist bg-paper px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-forest focus:ring-2 focus:ring-forest/15";
+  "w-full border border-mist bg-paper px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15";
 
 function lbl<T extends { value: string; label: string }>(list: readonly T[], v?: string) {
   return list.find((x) => x.value === v)?.label ?? "—";
@@ -240,7 +240,7 @@ export function Checkout() {
 
   if (!loaded) {
     return (
-      <div className="border border-mist bg-paper p-8 text-sm text-ink/50">
+      <div className="border border-mist bg-paper p-8 text-sm text-muted">
         Project laden…
       </div>
     );
@@ -253,7 +253,7 @@ export function Checkout() {
           <CheckIcon className="size-7 text-forest" />
         </div>
         <h2 className="font-display text-2xl font-semibold text-ink">Bedankt, je project is binnen</h2>
-        <p className="mx-auto mt-3 max-w-md leading-relaxed text-ink/65">
+        <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted">
           We hebben je project met alle kozijnen ontvangen en nemen contact met
           je op om de volgende stap en het inmeten te bespreken.
           {pdfUrl ? " Hieronder kun je een pdf van je aanvraag downloaden." : ""}
@@ -280,7 +280,7 @@ export function Checkout() {
     return (
       <div className="border border-mist bg-paper p-8 text-center sm:p-12">
         <p className="font-display text-xl font-semibold text-ink">Je project is nog leeg</p>
-        <p className="mx-auto mt-3 max-w-md leading-relaxed text-ink/65">
+        <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted">
           Stel je eerste kozijn samen in de configurator en voeg het toe aan je
           project. Je kunt zoveel kozijnen toevoegen als je wilt.
         </p>
@@ -322,9 +322,9 @@ export function Checkout() {
             <>
               {totals.isde.subsidie > 0 ? (
                 <div className="mt-4 border border-forest/20 bg-forest/5 p-5">
-                  <p className="text-sm text-ink/60">Indicatieve ISDE-subsidie (ontvang je van RVO)</p>
+                  <p className="text-sm text-muted">Indicatieve ISDE-subsidie (ontvang je van RVO)</p>
                   <p className="font-display text-2xl font-semibold text-forest">− {formatEuro(totals.isde.subsidie)}</p>
-                  <p className="mt-1 text-xs text-ink/55">o.b.v. ± {totals.isde.glasM2.toFixed(1)} m² HR++- of triple glas in dit project</p>
+                  <p className="mt-1 text-xs text-muted">o.b.v. ± {totals.isde.glasM2.toFixed(1)} m² HR++- of triple glas in dit project</p>
                 </div>
               ) : (
                 <p className="mt-3 text-sm leading-relaxed text-ink/70">
@@ -363,7 +363,7 @@ export function Checkout() {
         {/* Gegevens */}
         <section className="border border-mist bg-paper p-6 sm:p-8">
           <h2 className="font-display text-lg font-semibold text-ink">Je gegevens</h2>
-          <p className="mt-1.5 text-sm text-ink/55">
+          <p className="mt-1.5 text-sm text-muted">
             We gebruiken ze alleen om op je project te reageren.
           </p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -409,11 +409,11 @@ export function Checkout() {
       {/* ── Prijsoverzicht (sticky) ── */}
       <aside className="border border-mist bg-paper-soft p-6 lg:sticky lg:top-32">
         <p className="text-xs font-semibold uppercase tracking-widest text-wood">Projectoverzicht</p>
-        <p className="mt-1 text-sm text-ink/55">{items.length} kozijn{items.length === 1 ? "" : "en"}</p>
+        <p className="mt-1 text-sm text-muted">{items.length} kozijn{items.length === 1 ? "" : "en"}</p>
         <div className="mt-4">
           <PriceSummary totals={totals} />
         </div>
-        <p className="mt-4 text-xs leading-relaxed text-ink/45">
+        <p className="mt-4 text-xs leading-relaxed text-muted">
           Indicatie van de montagekosten op basis van je keuzes, niet bindend. De kozijnprijs en de definitieve prijs volgen na het inmeten.
         </p>
       </aside>
@@ -445,7 +445,7 @@ function ProjectCard({
     <section className="border border-mist bg-paper p-6 sm:p-8">
       <div className="flex items-start justify-between gap-4">
         <h3 className="font-display text-lg font-semibold text-ink">Kozijn {index + 1}</h3>
-        <button type="button" onClick={onRemove} className="text-sm font-medium text-ink/45 underline underline-offset-2 hover:text-red-600">
+        <button type="button" onClick={onRemove} className="text-sm font-medium text-muted underline underline-offset-2 hover:text-red-600">
           Verwijderen
         </button>
       </div>
@@ -486,7 +486,7 @@ function ProjectCard({
           className="flex w-full items-center justify-between text-sm font-medium text-ink"
         >
           <span>Montage &amp; werkzaamheden — {formatEuro(montagePrijs)}</span>
-          <span className="text-ink/40">{montageOpen ? "Verbergen" : "Aanpassen"}</span>
+          <span className="text-muted">{montageOpen ? "Verbergen" : "Aanpassen"}</span>
         </button>
         {montageOpen && (
           <div className="mt-4">
@@ -505,7 +505,7 @@ function ProjectCard({
 function Row({ k, v }: { k: string; v: string }) {
   return (
     <div className="flex justify-between gap-3">
-      <dt className="text-ink/55">{k}</dt>
+      <dt className="text-muted">{k}</dt>
       <dd className="text-right font-medium text-ink">{v}</dd>
     </div>
   );

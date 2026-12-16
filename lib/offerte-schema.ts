@@ -68,15 +68,35 @@ export const FOTO_LIMIETEN = {
 const valuesOf = <T extends readonly { value: string }[]>(opts: T) =>
   opts.map((o) => o.value) as [string, ...string[]];
 
+// ─── Prefill from a link (/offerte?wens=kozijnen&situatie=vervangen) ─────────
+
+export type VoorstelPrefill = { wat?: string[]; situatie?: string };
+
+/**
+ * Reads `wens` (comma-separated or repeated) and `situatie` from a link's query
+ * string. Unknown values are dropped, so a hand-edited URL cannot inject options.
+ */
+export function parsePrefill(params: URLSearchParams | Record<string, string | string[] | undefined>): VoorstelPrefill {
+  const get = (k: string): string[] => {
+    const raw = params instanceof URLSearchParams ? params.getAll(k) : ([] as string[]).concat(params[k] ?? []);
+    return raw.flatMap((v) => v.split(",")).map((v) => v.trim()).filter(Boolean);
+  };
+  const wat = get("wens").filter((v) => WAT_OPTIONS.some((o) => o.value === v));
+  const situatie = get("situatie").find((v) => SITUATIE_OPTIONS.some((o) => o.value === v));
+  return { ...(wat.length ? { wat: [...new Set(wat)] } : {}), ...(situatie ? { situatie } : {}) };
+}
+
 // ─── Per-step schemas ───────────────────────────────────────────────────────
 
 export const wensSchema = z.object({
   wat: z.array(z.enum(valuesOf(WAT_OPTIONS))).min(1, "Kies waar je vraag over gaat."),
   situatie: z.enum(valuesOf(SITUATIE_OPTIONS), { message: "Kies wat het beste past." }),
-  materiaal: z.enum(valuesOf(MATERIAAL_OPTIONS), { message: "Kies een materiaal of 'weet ik nog niet'." }),
 });
 
+// Material sits in step 2 (Dec 2026): step 1 stays one tap when the visitor
+// arrives with wens + situatie already filled in from the homepage.
 export const situatieSchema = z.object({
+  materiaal: z.enum(valuesOf(MATERIAAL_OPTIONS), { message: "Kies een materiaal of 'weet ik nog niet'." }),
   locatie: z
     .string()
     .trim()

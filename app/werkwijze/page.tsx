@@ -175,6 +175,13 @@ export default function WerkwijzePage() {
                 erbij, in dezelfde planning.
               </p>
             </Callout>
+            <p className="px-1 text-sm leading-relaxed text-muted">
+              Vervang je bestaande kozijnen? Lees dan ook hoe{" "}
+              <Link href="/" className={link}>
+                kozijnen vervangen in Enschede
+              </Link>{" "}
+              bij ons verloopt, van inmeten tot afwerking.
+            </p>
           </div>
         </Container>
       </Section>

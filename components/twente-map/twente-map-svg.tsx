@@ -14,11 +14,17 @@ export function TwenteMapSvg({
   places,
   activeSlug = null,
   currentHref,
+  linksFocusable = true,
 }: {
   places: MapPlace[];
   activeSlug?: string | null;
   /** Path of the current page: that municipality gets aria-current="page". */
   currentHref?: string;
+  /**
+   * false: the 14 regions stay clickable but leave the tab order, for places
+   * where a list next to the map already links to the same pages.
+   */
+  linksFocusable?: boolean;
 }) {
   const { viewBox, width, height, outline, municipalities } = twenteMap;
   const placeFor = (slug: string) => places.find((p) => p.slug === slug);
@@ -50,6 +56,7 @@ export function TwenteMapSvg({
               aria-label={label}
               aria-current={currentHref && href === currentHref ? "page" : undefined}
               data-slug={m.slug}
+              tabIndex={linksFocusable ? undefined : -1}
               className="map-link"
             >
               <use

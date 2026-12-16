@@ -30,7 +30,7 @@ export function HeroLayers({
             Glas, hout en aluminium.{" "}
             <span className="text-forest">Zonder ruis.</span>
           </h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink/65">
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
             Stel uw kozijn samen, zie direct de montagekosten incl. btw en
             laat alles — van montage tot bouwkundig werk — in één hand regelen.
           </p>
@@ -78,13 +78,13 @@ export function HeroLayers({
                 <LeafIcon className="size-5 text-forest" />
               </span>
               <div>
-                <p className="text-xs text-ink/55">HR++ · wit · incl. montage</p>
+                <p className="text-xs text-muted">HR++ · wit · incl. montage</p>
                 <p className="font-display text-xl font-semibold text-ink">
                   Prijs <span className="text-forest">op aanvraag</span>
                 </p>
               </div>
             </div>
-            <div className="mt-3 flex items-center gap-1.5 border-t border-mist pt-3 text-xs text-ink/55">
+            <div className="mt-3 flex items-center gap-1.5 border-t border-mist pt-3 text-xs text-muted">
               <span aria-hidden className="size-1.5 bg-lime" />
               Mogelijk ISDE-subsidie bij HR++ of triple glas
             </div>

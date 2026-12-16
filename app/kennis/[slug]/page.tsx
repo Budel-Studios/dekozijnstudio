@@ -131,10 +131,10 @@ export default async function KennisArtikelPage({
           <h1 className="mt-4 max-w-3xl text-display-sm text-ink sm:text-display">
             {article.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink/60">
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             {article.description}
           </p>
-          <p className="mt-5 text-sm text-ink/55">
+          <p className="mt-5 text-sm text-muted">
             {updated ? (
               <>
                 Bijgewerkt op <time dateTime={updated}>{formatDate(updated)}</time>
@@ -182,7 +182,7 @@ export default async function KennisArtikelPage({
                 <p className="font-display font-semibold text-ink">
                   Wat betekent dit voor jouw woning?
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-ink/65">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   Na het inmeten krijg je een voorstel waarin kozijn, glas en montage apart
                   staan, zodat je precies ziet wat je kiest.
                 </p>

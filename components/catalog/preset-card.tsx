@@ -33,14 +33,14 @@ export function PresetCard({ preset }: { preset: PresetItem }) {
           <div>
             {SHOW_PRODUCT_PRICES ? (
               <>
-                <p className="text-xs text-ink/45">vanaf (richtprijs, incl. btw)</p>
+                <p className="text-xs text-muted">vanaf (richtprijs, incl. btw)</p>
                 <p className="font-display text-xl font-semibold text-ink">
                   {formatEuro(prijs)}
                 </p>
               </>
             ) : (
               <>
-                <p className="text-xs text-ink/45">Volledig op maat</p>
+                <p className="text-xs text-muted">Volledig op maat</p>
                 <p className="font-display text-base font-semibold text-ink">
                   {PRICE_ON_REQUEST}
                 </p>

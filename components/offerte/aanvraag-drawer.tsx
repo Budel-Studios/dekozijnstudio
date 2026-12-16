@@ -11,6 +11,9 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import { VoorstelForm } from "@/components/offerte/voorstel-form";
+import { BevestigingDetails } from "@/components/offerte/bevestiging-details";
+import { parsePrefill, type VoorstelPrefill } from "@/lib/offerte-schema";
+import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 import { ContactLink } from "@/components/contact-link";
 import { Button } from "@/components/ui/button";
 import { CheckIcon, CloseIcon } from "@/components/icons";
@@ -24,6 +27,9 @@ import { company } from "@/data/company";
  * (progressive enhancement: crawlers and no-JS visitors still follow the real
  * link). Opt out per link with `data-no-drawer`. On /offerte itself the inline
  * form is used. Leads go to the MTB Bouw mailbox (lib/mail-transport.ts).
+ *
+ * A link may carry answers for step 1 (`/offerte?wens=kozijnen&situatie=vervangen`);
+ * they only fill empty answers. Closing returns focus to whatever opened it.
  */
 
 const DrawerContext = createContext<{ open: () => void } | null>(null);
@@ -39,8 +45,11 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false); // keep the form (and its input) after first open
   const [success, setSuccess] = useState(false);
   const [formKey, setFormKey] = useState(0);
+  const [prefill, setPrefill] = useState<VoorstelPrefill | undefined>(undefined);
   const opener = useRef<HTMLElement | null>(null);
+  const restoreFocus = useRef(false);
   const panel = useRef<HTMLDivElement>(null);
+  const successTitle = useRef<HTMLHeadingElement>(null);
   const pathname = usePathname();
 
   const open = useCallback(() => {
@@ -49,13 +58,29 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
     setIsOpen(true);
   }, []);
 
+  // Focus goes back to the opener in an effect (below), once the page is no
+  // longer inert — focusing it here would land on <body>.
   const close = useCallback(() => {
+    restoreFocus.current = true;
     setIsOpen(false);
     if (success) {
       setSuccess(false);
       setFormKey((k) => k + 1); // fresh form after a sent request
     }
-    opener.current?.focus?.();
+  }, [success]);
+
+  useEffect(() => {
+    if (isOpen || !restoreFocus.current) return;
+    restoreFocus.current = false;
+    const visible = (el: Element | null): el is HTMLElement => !!el && el.getClientRects().length > 0;
+    // The opener can be gone or hidden (a link in the mobile menu, which closed
+    // when the panel opened): fall back to the menu button, then to the content.
+    const target = [opener.current, document.querySelector('button[aria-controls="mobile-menu"]'), document.getElementById("inhoud")].find(visible);
+    target?.focus();
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (success) successTitle.current?.focus();
   }, [success]);
 
   // Intercept same-site links to /offerte (capture phase, before Next's Link handler).
@@ -69,6 +94,7 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
       if (window.location.pathname === "/offerte") return;
       e.preventDefault();
       opener.current = a as HTMLElement;
+      setPrefill(parsePrefill(url.searchParams));
       setMounted(true);
       setIsOpen(true);
     }
@@ -88,12 +114,11 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    lockScroll();
     panel.current?.focus();
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
     };
   }, [isOpen, close]);
 
@@ -119,20 +144,34 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
             className="flex h-full w-full max-w-lg animate-drawer-in flex-col bg-paper shadow-2xl outline-none"
           >
             {success ? (
-              <div className="flex flex-1 animate-pop-in flex-col items-center justify-center px-8 text-center">
-                <span className="mb-6 grid size-16 place-items-center bg-lime/30 text-ink">
-                  <CheckIcon className="size-8" />
-                </span>
-                <h2 id="aanvraag-titel" className="text-2xl font-bold text-ink">
-                  Dankjewel voor je aanvraag
-                </h2>
-                <p className="mt-3 max-w-sm leading-relaxed text-ink/70">
-                  We bekijken je wensen en nemen contact met je op om de volgende stap te bespreken.
-                </p>
-                <p className="mt-6 font-semibold text-ink">Groet, De Kozijnstudio</p>
-                <Button type="button" onClick={close} className="mt-8 w-full max-w-xs">
-                  Sluiten
-                </Button>
+              <div className="flex min-h-0 flex-1 animate-pop-in flex-col">
+                <div className="flex-1 overflow-y-auto px-6 py-8">
+                  <span className="mb-6 grid size-14 place-items-center bg-lime text-ink">
+                    <CheckIcon className="size-7" />
+                  </span>
+                  <h2 id="aanvraag-titel" ref={successTitle} tabIndex={-1} className="text-2xl font-bold text-ink outline-none">
+                    Dankjewel, je aanvraag is verstuurd
+                  </h2>
+                  <p className="mt-3 leading-relaxed text-muted">
+                    Heb je je e-mailadres ingevuld, dan krijg je ook een bevestiging per mail.
+                  </p>
+                  <h3 className="mt-8 text-base font-semibold text-ink">Zo gaat het verder</h3>
+                  <ol className="mt-3 space-y-3 text-sm leading-relaxed text-ink/80">
+                    {VOLGENDE_STAPPEN.map((stap, i) => (
+                      <li key={stap} className="flex gap-3">
+                        <span className="label-num text-forest">{String(i + 1).padStart(2, "0")}</span>
+                        <span>{stap}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <BevestigingDetails />
+                </div>
+                <div className="border-t border-mist bg-paper-soft px-6 py-5">
+                  <Button type="button" onClick={close} className="w-full">
+                    Sluiten
+                  </Button>
+                  <ContactChips />
+                </div>
               </div>
             ) : (
               <>
@@ -141,18 +180,19 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
                     type="button"
                     onClick={close}
                     aria-label="Sluiten"
-                    className="absolute right-4 top-4 grid size-10 place-items-center text-ink/60 transition-colors hover:bg-paper-soft hover:text-ink"
+                    className="absolute right-4 top-4 grid size-10 place-items-center text-muted transition-colors hover:bg-paper-soft hover:text-ink"
                   >
                     <CloseIcon className="size-6" />
                   </button>
                   <h2 id="aanvraag-titel" className="pr-10 text-2xl font-bold text-ink">
                     Vraag een voorstel
                   </h2>
-                  <p className="mt-1 text-sm text-ink/60">In drie korte stappen, vrijblijvend</p>
+                  <p className="mt-1 text-sm text-muted">In drie korte stappen, vrijblijvend</p>
                 </div>
                 <VoorstelForm
                   key={formKey}
                   variant="drawer"
+                  prefill={prefill}
                   onSuccess={() => setSuccess(true)}
                   footerExtra={<ContactChips />}
                 />
@@ -165,8 +205,15 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
   );
 }
 
+/** No response times here: those are not confirmed yet (data/feiten.ts). */
+const VOLGENDE_STAPPEN = [
+  "We bekijken je wensen en eventuele foto's.",
+  "We nemen contact met je op, op de manier die je koos.",
+  "We komen inmeten en bespreken de keuzes bij je thuis. Daarna krijg je je voorstel, met elk onderdeel apart.",
+];
+
 function ContactChips() {
-  const chip = "inline-flex items-center gap-1.5 text-xs text-ink/65 hover:text-ink";
+  const chip = "inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink";
   return (
     <div className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2">
       <ContactLink kind="phone" location="drawer" className={chip}>

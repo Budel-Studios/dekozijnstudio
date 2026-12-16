@@ -345,9 +345,17 @@ export default function FaqPage() {
             </div>
           ))}
 
+          <p className="mt-10 leading-relaxed text-ink/80">
+            Ga je je kozijnen vervangen? Op de pagina over{" "}
+            <Link href="/" className={link}>
+              kozijnen vervangen in Enschede
+            </Link>{" "}
+            staan de stappen, wat er in je voorstel komt en de vragen die daarover het meest gesteld worden.
+          </p>
+
           <div className="mt-10 border border-mist bg-paper-soft p-6 text-center">
             <p className="font-medium text-ink">Staat je vraag er niet bij?</p>
-            <p className="mt-2 text-sm text-ink/65">
+            <p className="mt-2 text-sm text-muted">
               Neem contact met ons op, dan helpen we je verder.
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-3">

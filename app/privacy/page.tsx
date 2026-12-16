@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LegalLayout } from "@/components/legal/legal-layout";
 import { company } from "@/data/company";
+import { zinEinde } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
 import { MODULES } from "@/lib/site";
 
@@ -33,7 +34,7 @@ export default function PrivacyPage() {
     >
       <h2>1. Wie zijn wij?</h2>
       <p>
-        {company.naam} is een handelsnaam van {company.entiteit}. {company.entiteit} is
+        {company.naam} is een handelsnaam van {zinEinde(company.entiteit)} {company.entiteit} is
         verantwoordelijk voor de verwerking van je persoonsgegevens zoals beschreven in deze
         privacyverklaring. MTB Bouw en De Kozijnstudio zijn dus hetzelfde bedrijf.
       </p>

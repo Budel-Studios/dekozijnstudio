@@ -34,7 +34,7 @@ export default function HeroOptiesPage() {
         <Container>
           <p className="text-xs font-semibold uppercase tracking-widest text-wood">Interne preview</p>
           <h1 className="mt-2 font-display text-2xl font-semibold text-ink">Hero-concepten vergelijken</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/60">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
             Twee richtingen voor de homepage-hero, met tijdelijke stockfoto&apos;s.
             Scroll en vergelijk. Laat me weten welke je wilt (eventueel met
             aanpassingen), dan zet ik &lsquo;m op de voorpagina. De echte homepage

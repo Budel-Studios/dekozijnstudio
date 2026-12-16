@@ -13,7 +13,7 @@ export function ScopeTabel({ ids }: { ids?: string[] }) {
       <table className="w-full min-w-[36rem] text-left text-sm">
         <caption className="sr-only">Onderdelen van het monteren van kozijnen</caption>
         <thead>
-          <tr className="border-b border-mist bg-paper-soft text-xs uppercase tracking-widest text-ink/60">
+          <tr className="border-b border-mist bg-paper-soft text-xs uppercase tracking-widest text-muted">
             <th scope="col" className="px-5 py-3 font-semibold">Onderdeel</th>
             <th scope="col" className="px-5 py-3 font-semibold">Wat het inhoudt</th>
             {metStatus && (

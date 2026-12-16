@@ -79,7 +79,7 @@ export default function KennisPage() {
                         <h2 className="mt-2 font-display text-base font-semibold leading-snug text-ink transition-colors group-hover:text-forest">
                           {article.title}
                         </h2>
-                        <p className="mt-2 text-sm leading-relaxed text-ink/60">
+                        <p className="mt-2 text-sm leading-relaxed text-muted">
                           {article.description}
                         </p>
                       </div>
@@ -103,7 +103,7 @@ export default function KennisPage() {
             <h2 className="mt-4 text-2xl text-ink sm:text-3xl">
               Wil je weten wat nieuwe kozijnen voor jouw woning betekenen?
             </h2>
-            <p className="mt-4 leading-relaxed text-ink/65">
+            <p className="mt-4 leading-relaxed text-muted">
               Vertel ons wat je wilt veranderen. Na het inmeten krijg je een voorstel waarin
               kozijn, glas en montage apart staan.
             </p>

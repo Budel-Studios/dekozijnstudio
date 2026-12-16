@@ -33,7 +33,7 @@ export function MontageEditor({
 
   if (regels.length === 0) {
     return (
-      <p className="border border-mist bg-paper-soft px-4 py-3 text-sm text-ink/55">
+      <p className="border border-mist bg-paper-soft px-4 py-3 text-sm text-muted">
         Geen montagewerkzaamheden van toepassing (zonder montage of nog geen
         configuratie).
       </p>
@@ -97,8 +97,8 @@ function MontageRow({
         className="size-4 shrink-0 accent-forest"
       />
       <div className="flex-1">
-        <p className={cn("text-sm font-medium", checked ? "text-ink" : "text-ink/55")}>{regel.label}</p>
-        <p className="text-xs text-ink/50">
+        <p className={cn("text-sm font-medium", checked ? "text-ink" : "text-muted")}>{regel.label}</p>
+        <p className="text-xs text-muted">
           {aantalLabel} · {formatEuro(regel.prijs * BTW)} / {EENHEID_LABEL[regel.eenheid]} (incl. btw)
           {regel.toelichting ? ` · ${regel.toelichting}` : ""}
         </p>

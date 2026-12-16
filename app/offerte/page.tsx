@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { FeatureList } from "@/components/ui/feature-list";
 import { Button } from "@/components/ui/button";
 import { VoorstelForm } from "@/components/offerte/voorstel-form";
+import { parsePrefill } from "@/lib/offerte-schema";
 import { ContactLink } from "@/components/contact-link";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
@@ -27,7 +28,12 @@ const naAanvraag = [
   "Je krijgt een voorstel waarin kozijn, glas, montage en eventueel bouwkundig werk apart staan.",
 ];
 
-export default function OffertePage() {
+export default async function OffertePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const prefill = parsePrefill(await searchParams);
   const inmeten = feit("inmeetservice");
   return (
     <>
@@ -47,7 +53,7 @@ export default function OffertePage() {
       <Section>
         <Container className="grid gap-12 lg:grid-cols-[1fr_360px] lg:items-start">
           <div>
-            <VoorstelForm />
+            <VoorstelForm prefill={prefill} />
           </div>
 
           <aside className="lg:sticky lg:top-32">
@@ -82,7 +88,7 @@ export default function OffertePage() {
               </div>
             )}
 
-            <p className="mt-4 text-xs leading-relaxed text-ink/55">
+            <p className="mt-4 text-xs leading-relaxed text-muted">
               Je gegevens en foto&apos;s gaan per e-mail naar ons en worden niet gepubliceerd. Lees de{" "}
               <Link href="/privacy" className="underline underline-offset-2">
                 privacyverklaring

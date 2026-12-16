@@ -27,7 +27,7 @@ export function ProcessSteps({ steps }: { steps: Step[] }) {
             </div>
             <div className={`pb-10 pt-1.5 ${isLast ? "" : ""}`}>
               <p className="font-semibold text-ink">{step.title}</p>
-              <div className="mt-1.5 text-sm leading-relaxed text-ink/65">
+              <div className="mt-1.5 text-sm leading-relaxed text-muted">
                 {step.description}
               </div>
             </div>

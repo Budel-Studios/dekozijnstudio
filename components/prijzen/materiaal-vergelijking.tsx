@@ -68,7 +68,7 @@ export function MateriaalVergelijking() {
                 <td className="px-4 py-3 text-ink/70">{rij.afmeting}</td>
                 {MATERIALEN.map((m) => (
                   <td key={m.value} className="whitespace-nowrap px-4 py-3 text-right text-ink">
-                    <span className="mr-1 text-xs uppercase tracking-wide text-ink/40">vanaf</span>
+                    <span className="mr-1 text-xs uppercase tracking-wide text-muted">vanaf</span>
                     {formatEuro(prijs(m.value, rij))}
                   </td>
                 ))}
@@ -77,7 +77,7 @@ export function MateriaalVergelijking() {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-ink/50">
+      <p className="mt-3 text-xs leading-relaxed text-muted">
         Indicatieve richtprijzen per stuk, inclusief btw en zonder montage, in
         de standaardkleur wit. Ze zijn alleen bedoeld om de materialen te
         vergelijken. Je definitieve prijs staat in je voorstel, nadat we bij je

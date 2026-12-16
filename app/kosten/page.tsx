@@ -18,7 +18,7 @@ import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 
 export const metadata = pageMetadata({
-  title: "Wat kost kozijnen vervangen? Prijs inclusief montage",
+  title: "Kosten kozijnen vervangen, inclusief montage",
   description:
     "Wat kost kozijnen vervangen, inclusief montage? Bekijk welke keuzes de prijs bepalen en hoe je offertes met dezelfde uitgangspunten vergelijkt.",
   path: "/kosten",
@@ -161,7 +161,7 @@ export default function KostenPage() {
             <table className="w-full min-w-[40rem] text-left text-sm">
               <caption className="sr-only">Onderdelen van de prijs van nieuwe kozijnen</caption>
               <thead>
-                <tr className="border-b border-mist bg-paper-soft text-xs uppercase tracking-widest text-ink/60">
+                <tr className="border-b border-mist bg-paper-soft text-xs uppercase tracking-widest text-muted">
                   <th scope="col" className="px-5 py-3 font-semibold">Onderdeel</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Wat het is</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Hangt af van</th>
@@ -226,7 +226,7 @@ export default function KostenPage() {
                       </tr>
                     </tbody>
                   </table>
-                  <p className="mt-3 text-xs leading-relaxed text-ink/60">
+                  <p className="mt-3 text-xs leading-relaxed text-muted">
                     {v.status === "indicatie" ? "Indicatie" : "Productspecificatie"} · prijspeil {v.peildatum}. {v.voorwaarden}
                   </p>
                 </article>

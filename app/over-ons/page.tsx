@@ -8,6 +8,7 @@ import { FeatureList } from "@/components/ui/feature-list";
 import { CtaBlok } from "@/components/kozijnen/cta-blok";
 import { ContactLink } from "@/components/contact-link";
 import { company } from "@/data/company";
+import { zinEinde } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { MODULES } from "@/lib/site";
@@ -88,7 +89,7 @@ export default function OverOnsPage() {
             <Eyebrow>MTB Bouw</Eyebrow>
             <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Hoe we samenhangen met MTB Bouw</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
-              De Kozijnstudio is een handelsnaam van {company.entiteit}. MTB Bouw is het bouwbedrijf voor verbouw, renovatie
+              De Kozijnstudio is een handelsnaam van {zinEinde(company.entiteit)} MTB Bouw is het bouwbedrijf voor verbouw, renovatie
               en aan- en uitbouw. Is er bij je nieuwe kozijnen bouwkundig werk nodig, zoals een grotere opening, een nieuwe
               latei of metselwerk, dan doet MTB Bouw dat werk, in dezelfde planning.
             </p>
@@ -110,7 +111,7 @@ export default function OverOnsPage() {
                   <ContactLink kind="phone" location="over-ons" className={link}>
                     {company.telefoon}
                   </ContactLink>{" "}
-                  <span className="text-ink/60">({company.openingstijden})</span>
+                  <span className="text-muted">({company.openingstijden})</span>
                 </dd>
               </div>
               <div>

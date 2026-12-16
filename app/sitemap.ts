@@ -13,15 +13,15 @@ import { PLAATS_PAGINAS, regioPad } from "@/data/regio";
 const CONTENT_UPDATED = "2026-10-29";
 /** Pages whose content changed with the Enschede/werkgebied update. */
 const ENSCHEDE_UPDATE = "2026-10-31";
-/** Homepage rebuilt as the "kozijnen vervangen in Enschede" landing page. */
-const VERVANGEN_FOCUS = "2026-11-01";
+/** Homepage sharpened (proposal example, new order) and links to it added. */
+const HOMEPAGE_SCHERPER = "2026-12-16";
 
 const staticPaths: Array<{ path: string; updated: string }> = [
-  { path: "/", updated: VERVANGEN_FOCUS },
+  { path: "/", updated: HOMEPAGE_SCHERPER },
   { path: "/kunststof-kozijnen", updated: ENSCHEDE_UPDATE },
-  { path: "/kosten", updated: CONTENT_UPDATED },
+  { path: "/kosten", updated: HOMEPAGE_SCHERPER },
   { path: "/montage", updated: CONTENT_UPDATED },
-  { path: "/werkwijze", updated: CONTENT_UPDATED },
+  { path: "/werkwijze", updated: HOMEPAGE_SCHERPER },
   { path: "/over-ons", updated: CONTENT_UPDATED },
   { path: "/contact", updated: CONTENT_UPDATED },
   { path: "/offerte", updated: CONTENT_UPDATED },
@@ -31,7 +31,7 @@ const staticPaths: Array<{ path: string; updated: string }> = [
   { path: "/bouwkundige-aanpassingen", updated: CONTENT_UPDATED },
   { path: "/subsidie", updated: CONTENT_UPDATED },
   { path: "/mtb-bouw", updated: CONTENT_UPDATED },
-  { path: "/faq", updated: CONTENT_UPDATED },
+  { path: "/faq", updated: HOMEPAGE_SCHERPER },
   { path: "/kennis", updated: CONTENT_UPDATED },
   { path: "/werkgebied", updated: ENSCHEDE_UPDATE },
   { path: "/privacy", updated: CONTENT_UPDATED },

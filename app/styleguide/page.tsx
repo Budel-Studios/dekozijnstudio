@@ -17,14 +17,15 @@ export const metadata: Metadata = {
 };
 
 const colors = [
-  { name: "lime — signatuur", value: "#ABE000", className: "bg-lime", text: "text-ink" },
-  { name: "ink — antraciet", value: "#23272A", className: "bg-ink", text: "text-paper" },
-  { name: "paper-soft — warm wit", value: "#F7F6F3", className: "bg-paper-soft border border-mist", text: "text-ink" },
-  { name: "paper", value: "#FFFFFF", className: "bg-paper border border-mist", text: "text-ink" },
-  { name: "forest — tekstgroen", value: "#4D7C0F", className: "bg-forest", text: "text-paper" },
-  { name: "mint — limoentint", value: "#F1F5E4", className: "bg-mint border border-mist", text: "text-ink" },
-  { name: "wood-soft — hout", value: "#C9A36B", className: "bg-wood-soft", text: "text-ink" },
-  { name: "mist — lijnen", value: "#E3DFD6", className: "bg-mist", text: "text-ink" },
+  { name: "lime — signatuur, primaire knop", value: "#ABE000", className: "bg-lime", text: "text-ink" },
+  { name: "ink — donkergroen", value: "#15302B", className: "bg-ink", text: "text-paper" },
+  { name: "paper-soft / mint — pagina-basis", value: "#E6F1E8", className: "bg-paper-soft border border-mist", text: "text-ink" },
+  { name: "paper — kaarten", value: "#FFFFFF", className: "bg-paper border border-mist", text: "text-ink" },
+  { name: "forest — links", value: "#1E4A3C", className: "bg-forest", text: "text-paper" },
+  { name: "muted — gedempte tekst", value: "#4A6159", className: "bg-muted", text: "text-paper" },
+  { name: "wood — salie, eyebrow-tekst", value: "#52675F", className: "bg-wood", text: "text-paper" },
+  { name: "wood-soft — salie vlak", value: "#AAC3B2", className: "bg-wood-soft", text: "text-ink" },
+  { name: "mist — lijnen", value: "#CBDDD0", className: "bg-mist", text: "text-ink" },
 ];
 
 const typeScale = [
@@ -62,7 +63,7 @@ export default function StyleguidePage() {
           <h1 className="text-display-sm sm:text-display mt-5 text-ink">
             Styleguide
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/55">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
             Tokens en componenten van De Kozijnstudio. Premium, minimal,
             toegankelijk.
           </p>
@@ -94,7 +95,7 @@ export default function StyleguidePage() {
                 key={t.label}
                 className="flex flex-wrap items-baseline gap-x-4 gap-y-1"
               >
-                <span className="w-28 shrink-0 text-xs uppercase tracking-widest text-ink/40">
+                <span className="w-28 shrink-0 text-xs uppercase tracking-widest text-muted">
                   {t.label}
                 </span>
                 <span className={`${t.className} text-ink`}>
@@ -104,16 +105,16 @@ export default function StyleguidePage() {
             ))}
             <div className="grid gap-4 pt-4 sm:grid-cols-2">
               <div className="border border-mist p-5">
-                <p className="text-xs uppercase tracking-widest text-ink/40">
-                  Display — Bricolage Grotesque
+                <p className="text-xs uppercase tracking-widest text-muted">
+                  Display — Hanken Grotesk
                 </p>
                 <p className="mt-2 font-display text-2xl text-ink">
-                  Koppen in Bricolage Grotesque
+                  Koppen in Hanken Grotesk
                 </p>
               </div>
               <div className="border border-mist p-5">
-                <p className="text-xs uppercase tracking-widest text-ink/40">
-                  Body — Sora
+                <p className="text-xs uppercase tracking-widest text-muted">
+                  Body — Hanken Grotesk
                 </p>
                 <p className="mt-2 leading-relaxed text-ink/70">
                   {LOREM_PARAGRAPH}
