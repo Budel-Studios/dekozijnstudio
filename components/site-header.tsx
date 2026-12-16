@@ -278,7 +278,8 @@ export function SiteHeader() {
               className="inline-flex h-10 items-center gap-1.5 pl-2 text-sm font-semibold text-ink"
             >
               {mobileOpen ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
-              Menu
+              {/* Very small phones (320px): icon only, the label stays for screen readers. */}
+              <span className="max-[359px]:sr-only">Menu</span>
             </button>
           </div>
         </div>

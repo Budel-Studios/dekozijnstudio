@@ -13,8 +13,6 @@ import { PLAATS_PAGINAS, regioPad } from "@/data/regio";
 const CONTENT_UPDATED = "2026-10-29";
 /** Pages whose content changed with the Enschede/werkgebied update. */
 const ENSCHEDE_UPDATE = "2026-10-31";
-/** Homepage rebuilt as the "kozijnen vervangen in Enschede" landing page. */
-const VERVANGEN_FOCUS = "2026-11-01";
 /** Homepage sharpened (proposal example, new order) and links to it added. */
 const HOMEPAGE_SCHERPER = "2026-12-16";
 

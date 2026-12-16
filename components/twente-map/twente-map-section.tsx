@@ -127,7 +127,7 @@ export function TwenteMapSection({
             </Link>
           </nav>
 
-          <div className="order-1 lg:order-2 lg:col-span-7">
+          <div className="order-1 min-w-0 lg:order-2 lg:col-span-7">
             <TwenteMapFigure svg={svg} places={places} activeSlug={active} onActiveChange={setActive} tone="ink" />
           </div>
         </div>

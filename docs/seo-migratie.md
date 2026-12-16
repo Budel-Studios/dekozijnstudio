@@ -18,6 +18,7 @@ Uitgevoerd op basis van de SEO-strategie (privé, in het claude.ai-project Kozij
 | /referral | /aanbrengbonus | Oude route bestond al niet meer; redirect voor eventuele oude links |
 | /offerte (projectmandje) | /project | Flowpagina, noindex. Geen redirect: /offerte is nu het formulier |
 | /kozijnen-vervangen | / | **1-11-2026, focus "kozijnen vervangen in Enschede":** inhoud samengevoegd in de homepage, die nu de landingspagina voor die zoekopdracht is. Interne links wijzen naar `/`, `/#zo-gaat-het` of `/#wanneer-vervangen` |
+| /werkgebied/enschede | / | **16-12-2026:** Enschede wordt bediend door de homepage, nooit door een plaatspagina |
 
 ## Nieuw
 - `/werkwijze` (P0)

@@ -145,7 +145,7 @@ export function TwenteMapFigure({
         className,
       )}
     >
-      <div className="label-mono flex items-center justify-between text-muted">
+      <div className="label-mono flex flex-wrap items-center justify-between gap-x-4 text-muted">
         <span>52.3° N — 6.8° O</span>
         <span>14 gemeenten</span>
       </div>
@@ -184,7 +184,7 @@ export function TwenteMapFigure({
           </div>
         </div>
       </div>
-      <figcaption className="mt-6 flex items-end justify-between gap-4">
+      <figcaption className="mt-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <span className="font-display text-3xl font-semibold uppercase tracking-[0.3em] sm:text-5xl">Twente</span>
         <span className="whitespace-nowrap text-right text-[0.625rem] leading-tight text-muted">
           Kaart: CBS/PDOK

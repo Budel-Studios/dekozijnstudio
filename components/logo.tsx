@@ -48,7 +48,7 @@ export function Logo({
         height={40}
         unoptimized
         loading={inverse ? "lazy" : "eager"}
-        className="h-8 w-auto sm:h-[2.125rem]"
+        className="h-7 w-auto min-[360px]:h-8 sm:h-[2.125rem]"
       />
     </Link>
   );
