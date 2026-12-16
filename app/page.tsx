@@ -8,15 +8,13 @@ import { FeatureList } from "@/components/ui/feature-list";
 import { ProcessSteps } from "@/components/ui/process-steps";
 import { Callout } from "@/components/ui/callout";
 import { FAQ, type FaqItem } from "@/components/ui/faq";
-import { FeaturedProducts } from "@/components/catalog/featured-products";
 import { MtbBouwBand } from "@/components/mtb-bouw-band";
-import { CtaBlok } from "@/components/kozijnen/cta-blok";
-import { ArrowRightIcon, EuroIcon, UsersIcon, WrenchIcon } from "@/components/icons";
+import { VoorstelVoorbeeld } from "@/components/home/voorstel-voorbeeld";
+import { ArrowRightIcon } from "@/components/icons";
 import { TwenteMapSection } from "@/components/twente-map/twente-map-section";
 import { TwenteMapSvg } from "@/components/twente-map/twente-map-svg";
 import { jsonLd, serviceSchema } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
-import { MODULES } from "@/lib/site";
 import { ENSCHEDE_ANCHOR, mapPlaces } from "@/lib/werkgebied-kaart";
 import { company } from "@/data/company";
 
@@ -25,6 +23,11 @@ import { company } from "@/data/company";
  * keyword since 1-11-2026). The former /kozijnen-vervangen page is merged in
  * here and redirects to "/" (next.config.ts). Every other page supports this
  * page: menu, footer and content link here with "kozijnen vervangen" anchors.
+ *
+ * Order (Dec 2026): hero → wanneer vervangen → Enschede → zo gaat het (with
+ * planning) → zo ziet je voorstel eruit → materialen → Twente map → MTB Bouw
+ * (building work around kozijnen) → vragen. The footer is the one ending.
+ * No product teaser while there are no confirmed prices.
  */
 export const metadata = pageMetadata({
   absoluteTitle: "Kozijnen vervangen in Enschede | De Kozijnstudio",
@@ -33,30 +36,15 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
+/** Request links on this page fill in step 1 of the panel ("kozijnen", "vervangen"). */
+const VOORSTEL_HREF = "/offerte?wens=kozijnen&situatie=vervangen";
+
 const link = "font-medium text-forest underline underline-offset-2";
 
 const kaartPlaatsen = mapPlaces({ onHome: true });
 
 /** Stadsdelen and villages of the municipality of Enschede. */
 const enschedeDelen = ["Centrum", "Noord", "Oost", "Zuid", "West", "Glanerbrug", "Boekelo", "Lonneker", "Usselo"];
-
-const redenen = [
-  {
-    icon: UsersIcon,
-    title: "Inzicht in je keuzes",
-    body: "Materiaal, glas, kleur en indeling: we leggen uit wat elke keuze betekent voor uitstraling, onderhoud en prijs. Daarna kies jij.",
-  },
-  {
-    icon: EuroIcon,
-    title: "Een duidelijke scope",
-    body: "In je voorstel staan kozijn, glas, montage en eventueel bouwkundig werk apart, inclusief btw. Zo zie je wat je krijgt en kun je eerlijk vergelijken.",
-  },
-  {
-    icon: WrenchIcon,
-    title: "Eén aanspreekpunt",
-    body: "Moet er een opening groter, een latei vervangen of metselwerk hersteld worden? Dat bouwkundige werk doet MTB Bouw, in dezelfde planning.",
-  },
-];
 
 const signalen = [
   "Het kozijn tocht, klemt of sluit niet meer goed",
@@ -80,16 +68,8 @@ const stappen = [
   },
   {
     title: "Voorstel en keuzes",
-    description: (
-      <>
-        Je krijgt een voorstel met kozijn, glas, montage en eventueel bouwkundig werk apart. Wat de prijs bepaalt, lees
-        je bij{" "}
-        <Link href="/kosten" className={link}>
-          de kosten van kozijnen vervangen
-        </Link>
-        .
-      </>
-    ),
+    description:
+      "Je krijgt een voorstel met kozijn, glas, montage en eventueel bouwkundig werk op aparte regels. We lopen de keuzes samen door, daarna beslis jij.",
   },
   {
     title: "Oude kozijnen verwijderen",
@@ -131,15 +111,6 @@ const materialen = [
   },
 ];
 
-const prijsfactoren = [
-  "Materiaal en profiel",
-  "Afmetingen en indeling: vast, draaikiep of deur",
-  "Glas: HR++ of triple",
-  "Kleur en afwerking",
-  "Demontage, montage en afwerking binnen en buiten",
-  "Eventueel bouwkundig werk",
-];
-
 const vragen: FaqItem[] = [
   {
     question: "Komen jullie eerst inmeten?",
@@ -168,7 +139,8 @@ const vragen: FaqItem[] = [
     question: "Wie haalt de oude kozijnen eruit?",
     answer: (
       <>
-        Het verwijderen van de oude kozijnen en het afvoeren van het materiaal hoort bij de montage. Bij{" "}
+        Dat doen wij, op de montagedag. Of ook het afvoeren van het oude materiaal in je voorstel zit, staat daar als
+        aparte regel in. Bij{" "}
         <Link href="/montage" className={link}>
           montage
         </Link>{" "}
@@ -230,7 +202,8 @@ export default function Home() {
           src="/images/home-hero.jpg"
           alt="Woning met grote kozijnen en houten geveldetails"
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover"
         />
@@ -238,9 +211,15 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/75 to-ink/35 sm:bg-gradient-to-r sm:from-ink/90 sm:via-ink/65 sm:to-ink/20" />
         <Container className="relative flex min-h-[34rem] items-end pb-16 pt-24 sm:min-h-[38rem] sm:pb-20">
           <div className="max-w-3xl">
-            <p className="mb-5 inline-flex items-center gap-2 border border-paper/30 bg-ink/30 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] backdrop-blur-md">
+            <p className="mb-5 inline-flex flex-wrap items-center gap-x-2 gap-y-1 border border-paper/30 bg-ink/30 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] backdrop-blur-md">
               <span aria-hidden className="size-2 bg-lime" />
-              Kozijnen vervangen · Enschede
+              <Link href="/mtb-bouw" className="underline-offset-4 hover:underline">
+                Een merk van MTB Bouw
+              </Link>
+              <span aria-hidden>·</span>
+              <span>
+                {company.adres}, {company.plaats}
+              </span>
             </p>
             <h1 id="hero-title" className="text-5xl font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">
               Kozijnen vervangen in Enschede
@@ -251,41 +230,16 @@ export default function Home() {
               btw.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/offerte" size="lg">
+              <Button href={VOORSTEL_HREF} size="lg">
                 Vraag een voorstel <ArrowRightIcon />
               </Button>
               <Button href="/kosten" size="lg" variant="light">
-                Bekijk wat het kost
+                Bekijk de prijsopbouw
               </Button>
             </div>
           </div>
         </Container>
       </section>
-
-      {/* Drie redenen */}
-      <Section tone="soft">
-        <Container>
-          <div className="max-w-2xl">
-            <Eyebrow>Waarom De Kozijnstudio</Eyebrow>
-            <h2 className="mt-4 text-3xl leading-tight text-ink sm:text-4xl">Je kozijnen vervangen zonder verrassingen</h2>
-            <p className="mt-4 text-lg leading-8 text-ink/70">
-              Geen verkooppraatje, wel uitleg. Je weet vooraf wat er gebeurt, wat het kost en wie wat doet, zodat je een
-              beslissing neemt die bij je woning en budget past.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-px overflow-hidden border border-mist bg-mist md:grid-cols-3">
-            {redenen.map(({ icon: Icon, title, body }) => (
-              <article key={title} className="bg-paper p-7 sm:p-9">
-                <span className="grid size-12 place-items-center border border-mist bg-paper-soft text-forest">
-                  <Icon className="size-5" />
-                </span>
-                <h3 className="mt-8 text-xl text-ink">{title}</h3>
-                <p className="mt-3 leading-7 text-ink/70">{body}</p>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </Section>
 
       {/* Wanneer vervangen */}
       <Section id="wanneer-vervangen" className="scroll-mt-20">
@@ -317,176 +271,6 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* Zo gaat het */}
-      <Section tone="soft" id="zo-gaat-het" className="scroll-mt-20">
-        <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <Eyebrow>Zo gaat het</Eyebrow>
-            <h2 className="mt-4 text-3xl text-ink sm:text-4xl">Zo gaat kozijnen vervangen, van inmeten tot oplevering</h2>
-            <p className="mt-4 leading-relaxed text-ink/70">
-              Nieuwe kozijnen betekenen werk aan je woning. Dit zijn de stappen, en wat er bij elke stap van jouw
-              situatie afhangt.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/werkwijze" variant="secondary" size="sm">
-                Bekijk de werkwijze
-              </Button>
-              <Button href="/montage" variant="secondary" size="sm">
-                Wat bij de montage hoort
-              </Button>
-            </div>
-          </div>
-          <div>
-            <ProcessSteps steps={stappen} />
-            <Callout variant="info" title="Je situatie bepaalt het werk">
-              <p>
-                Of er extra herstel of bouwkundig werk nodig is, hangt af van wat je woning laat zien bij het inmeten en
-                het verwijderen. Een grotere opening of een nieuwe latei is bouwkundig werk; dat doet{" "}
-                <Link href="/bouwkundige-aanpassingen" className={link}>
-                  MTB Bouw
-                </Link>
-                .
-              </p>
-            </Callout>
-            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-mist pt-8">
-              <Button href="/offerte?wens=kozijnen&situatie=vervangen">
-                Vraag een voorstel <ArrowRightIcon />
-              </Button>
-              <p className="text-sm text-muted">Vrijblijvend. Foto&apos;s helpen, maar zijn niet nodig.</p>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Materialen */}
-      <Section>
-        <Container>
-          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div>
-              <Eyebrow>Materialen</Eyebrow>
-              <h2 className="mt-4 max-w-2xl text-3xl text-ink sm:text-4xl">Waarmee vervang je je kozijnen?</h2>
-            </div>
-            <p className="max-w-md leading-7 text-ink/70">
-              Kunststof, hout of aluminium: elk materiaal heeft eigen sterke kanten. We kijken samen naar uitstraling,
-              onderhoud, isolatie en budget.
-            </p>
-          </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {materialen.map((m) => (
-              <Link
-                key={m.href}
-                href={m.href}
-                className="group flex flex-col justify-between border border-mist bg-paper-soft p-7 transition-colors hover:border-forest"
-              >
-                <div>
-                  <h3 className="text-2xl text-ink">{m.title}</h3>
-                  <p className="mt-3 leading-7 text-ink/70">{m.text}</p>
-                </div>
-                <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-forest">
-                  Lees meer <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-            ))}
-          </div>
-          <p className="mt-6 text-sm text-ink/70">
-            Twijfel je?{" "}
-            <Link href="/kozijnen" className={link}>
-              Zet de materialen naast elkaar
-            </Link>
-            .
-          </p>
-        </Container>
-      </Section>
-
-      {MODULES.configurator && <FeaturedProducts />}
-
-      {/* Kosten */}
-      <Section>
-        <Container className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div>
-            <Eyebrow>Kosten</Eyebrow>
-            <h2 className="mt-4 text-3xl text-ink sm:text-4xl">Wat kost kozijnen vervangen?</h2>
-            <p className="mt-4 leading-relaxed text-ink/70">
-              Een prijs per kozijn zegt weinig zonder de uitgangspunten erbij. Twee ramen van dezelfde maat kunnen in
-              prijs verschillen door het glas, de kleur of het werk eromheen. Daarom staat in je voorstel elk onderdeel
-              apart, inclusief btw.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/kosten">Bekijk de prijsopbouw</Button>
-              {MODULES.configurator && (
-                <Button href="/configurator" variant="secondary">
-                  Stel je kozijn samen
-                </Button>
-              )}
-            </div>
-          </div>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {prijsfactoren.map((f) => (
-              <li key={f} className="border border-mist bg-paper-soft px-5 py-4 text-sm font-medium text-ink">
-                {f}
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </Section>
-
-      {/* Planning en overlast */}
-      <Section tone="soft">
-        <Container className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <Eyebrow>Planning</Eyebrow>
-            <h2 className="mt-4 text-3xl text-ink sm:text-4xl">Planning en overlast</h2>
-            <p className="mt-4 leading-relaxed text-ink/70">
-              Hoe lang het werk duurt, hangt af van het aantal kozijnen, de bereikbaarheid en eventueel bouwkundig werk.
-              Kozijnen op de verdieping kunnen een steiger of hoogwerker vragen. De planning stemmen we vooraf met je af,
-              en de verwachte levertijd staat in je voorstel.
-            </p>
-            <p className="mt-4 leading-relaxed text-ink/70">
-              We houden de overlast zo beperkt mogelijk en spreken vooraf af welke ruimtes wanneer aan de beurt zijn,
-              zodat je weet waar je aan toe bent.
-            </p>
-          </div>
-          <div>
-            <Eyebrow>Verder lezen</Eyebrow>
-            <ul className="mt-4 space-y-3">
-              <li>
-                <Link href="/montage" className={link}>
-                  Wat er bij het monteren komt kijken
-                </Link>
-              </li>
-              <li>
-                <Link href="/kennis/montageproces" className={link}>
-                  Hoe verloopt het plaatsen van nieuwe kozijnen?
-                </Link>
-              </li>
-              <li>
-                <Link href="/kennis/hr-plus-plus-triple-glas" className={link}>
-                  HR++ of triple glas kiezen
-                </Link>
-              </li>
-              <li>
-                <Link href="/subsidie" className={link}>
-                  Subsidie voor isolatieglas
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Werkgebied — interactieve Twente-kaart, zoals op mtbbouw.com */}
-      <TwenteMapSection
-        svg={<TwenteMapSvg places={kaartPlaatsen} currentHref="/" linksFocusable={false} />}
-        places={kaartPlaatsen}
-        title="Vanuit Enschede, in heel Twente."
-        intro={
-          <p>
-            Enschede is onze thuisbasis. Van daaruit vervangen we ook kozijnen in de rest van Twente. Kies je plaats op
-            de kaart en lees waar we bij de woningen daar op letten.
-          </p>
-        }
-      />
-
       {/* Enschede — lokale context */}
       <Section tone="soft" id={ENSCHEDE_ANCHOR} className="scroll-mt-20">
         <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
@@ -496,14 +280,8 @@ export default function Home() {
             <p className="mt-4 leading-relaxed text-ink/70">
               We werken vanuit Enschede, aan de {company.adres}. In elke wijk, en in de dorpen eromheen.
             </p>
-            <p className="label-mono mt-8 text-muted">Stadsdelen en kernen</p>
-            <ul className="mt-3 flex flex-wrap gap-2" aria-label="Stadsdelen en kernen van Enschede">
-              {enschedeDelen.map((d) => (
-                <li key={d} className="border border-mist bg-paper px-3 py-1.5 text-sm text-ink/75">
-                  {d}
-                </li>
-              ))}
-            </ul>
+            <h3 className="label-mono mt-8 text-muted">Stadsdelen en kernen</h3>
+            <p className="mt-2 leading-relaxed text-ink/80">{enschedeDelen.join(" · ")}</p>
           </div>
           <div>
             <div className="space-y-4 leading-relaxed text-ink/70">
@@ -533,49 +311,170 @@ export default function Home() {
                 meestal niet nodig.
               </p>
             </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Zo gaat het — inclusief planning en overlast */}
+      <Section id="zo-gaat-het" className="scroll-mt-20">
+        <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <Eyebrow>Zo gaat het</Eyebrow>
+            <h2 className="mt-4 text-3xl text-ink sm:text-4xl">Zo gaat kozijnen vervangen, van inmeten tot oplevering</h2>
+            <p className="mt-4 leading-relaxed text-ink/70">
+              Nieuwe kozijnen betekenen werk aan je woning. Dit zijn de stappen, en wat er bij elke stap van jouw
+              situatie afhangt.
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/kunststof-kozijnen" variant="secondary" size="sm">
-                Kunststof kozijnen
+              <Button href="/werkwijze" variant="secondary" size="sm">
+                Bekijk de werkwijze
               </Button>
-              <Button href="/houten-kozijnen" variant="secondary" size="sm">
-                Houten kozijnen
+              <Button href="/montage" variant="secondary" size="sm">
+                Wat bij de montage hoort
               </Button>
-              <Button href="/kosten" variant="secondary" size="sm">
-                Wat het kost
+            </div>
+          </div>
+          <div>
+            <ProcessSteps steps={stappen} />
+            <Callout variant="info" title="Je situatie bepaalt het werk">
+              <p>
+                Of er extra herstel of bouwkundig werk nodig is, hangt af van wat je woning laat zien bij het inmeten en
+                het verwijderen. Een grotere opening of een nieuwe latei is bouwkundig werk; dat doet{" "}
+                <Link href="/bouwkundige-aanpassingen" className={link}>
+                  MTB Bouw
+                </Link>
+                .
+              </p>
+            </Callout>
+            <div className="mt-8 border border-mist bg-paper-soft p-6">
+              <h3 className="text-lg font-semibold text-ink">Planning en overlast</h3>
+              <p className="mt-2 leading-relaxed text-ink/70">
+                Hoe lang het werk duurt, hangt af van het aantal kozijnen, de bereikbaarheid en eventueel bouwkundig
+                werk. Kozijnen op de verdieping kunnen een steiger of hoogwerker vragen. De planning stemmen we vooraf
+                met je af, en de verwachte levertijd staat in je voorstel. We spreken af welke ruimtes wanneer aan de
+                beurt zijn, zodat je weet waar je aan toe bent.
+              </p>
+              <p className="mt-3 text-sm">
+                <Link href="/kennis/montageproces" className={link}>
+                  Hoe verloopt het plaatsen van nieuwe kozijnen?
+                </Link>
+              </p>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-mist pt-8">
+              <Button href={VOORSTEL_HREF}>
+                Vraag een voorstel <ArrowRightIcon />
               </Button>
+              <p className="text-sm text-muted">Vrijblijvend. Foto&apos;s helpen, maar zijn niet nodig.</p>
             </div>
           </div>
         </Container>
       </Section>
 
-      <MtbBouwBand tone="ink" />
+      {/* Zo ziet je voorstel eruit — de structuur, zonder verzonnen bedragen */}
+      <Section tone="soft" id="je-voorstel" className="scroll-mt-20">
+        <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
+          <div>
+            <Eyebrow>Je voorstel</Eyebrow>
+            <h2 className="mt-4 text-3xl text-ink sm:text-4xl">Zo ziet je voorstel eruit</h2>
+            <p className="mt-4 leading-relaxed text-ink/70">
+              Kozijnen vervangen zonder verrassingen begint bij een leesbaar voorstel. Geen totaalbedrag zonder uitleg:
+              elk onderdeel staat op een eigen regel, inclusief btw. Zo zie je wat je krijgt en kun je offertes eerlijk
+              naast elkaar leggen.
+            </p>
+            <p className="mt-4 leading-relaxed text-ink/70">
+              De bedragen hangen af van je woning en je keuzes. Je krijgt ze na het inmeten. Wat de prijs bepaalt, lees
+              je bij{" "}
+              <Link href="/kosten" className={link}>
+                wat kozijnen vervangen kost
+              </Link>
+              .
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href={VOORSTEL_HREF}>Vraag een voorstel</Button>
+              <Button href="/kosten" variant="secondary">
+                Bekijk de prijsopbouw
+              </Button>
+            </div>
+          </div>
+          <VoorstelVoorbeeld />
+        </Container>
+      </Section>
 
-      {/* Vragen */}
+      {/* Materialen */}
+      <Section>
+        <Container>
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <Eyebrow>Materialen</Eyebrow>
+              <h2 className="mt-4 max-w-2xl text-3xl text-ink sm:text-4xl">Waarmee vervang je je kozijnen?</h2>
+            </div>
+            <p className="max-w-md leading-7 text-ink/70">
+              Laat je kunststof kozijnen vervangen, of stap je over van hout naar kunststof of aluminium? We leggen uit
+              wat elke keuze betekent voor uitstraling, onderhoud, isolatie en prijs. Daarna kies jij.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {materialen.map((m) => (
+              <Link
+                key={m.href}
+                href={m.href}
+                className="group flex flex-col justify-between border border-mist bg-paper-soft p-7 transition-colors hover:border-forest"
+              >
+                <div>
+                  <h3 className="text-2xl text-ink">{m.title}</h3>
+                  <p className="mt-3 leading-7 text-ink/70">{m.text}</p>
+                </div>
+                <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-forest">
+                  Lees meer <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-ink/70">
+            Twijfel je?{" "}
+            <Link href="/kozijnen" className={link}>
+              Zet de materialen naast elkaar
+            </Link>{" "}
+            of lees over{" "}
+            <Link href="/kennis/hr-plus-plus-triple-glas" className={link}>
+              HR++ of triple glas
+            </Link>
+            .
+          </p>
+        </Container>
+      </Section>
+
+      {/* Werkgebied — interactieve Twente-kaart, zoals op mtbbouw.com */}
+      <TwenteMapSection
+        svg={<TwenteMapSvg places={kaartPlaatsen} currentHref="/" linksFocusable={false} />}
+        places={kaartPlaatsen}
+        title="Vanuit Enschede, in heel Twente."
+        intro={
+          <p>
+            Enschede is onze thuisbasis. Van daaruit vervangen we ook kozijnen in de rest van Twente. Kies je plaats op
+            de kaart en lees waar we bij de woningen daar op letten.
+          </p>
+        }
+      />
+
+      <MtbBouwBand tone="soft" variant="kozijnwerk" />
+
+      {/* Vragen — één afsluiter; de footer sluit de pagina af */}
       <Section>
         <Container width="narrow">
           <Eyebrow>Vragen</Eyebrow>
           <h2 className="mb-8 mt-4 text-3xl text-ink sm:text-4xl">Vragen over kozijnen vervangen</h2>
           <FAQ items={vragen} />
-          <div className="mt-8">
+          <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-mist pt-8">
+            <Button href={VOORSTEL_HREF}>
+              Vraag een voorstel <ArrowRightIcon />
+            </Button>
             <Button href="/faq" variant="ghost">
-              Meer vragen en antwoorden <ArrowRightIcon />
+              Meer vragen en antwoorden
             </Button>
           </div>
         </Container>
       </Section>
-
-      <CtaBlok
-        titel="Je kozijnen laten vervangen in Enschede?"
-        lead="Vertel ons wat je wilt vervangen. Foto's van je huidige kozijnen helpen, maar zijn niet nodig om te beginnen."
-        actions={
-          <>
-            <Button href="/offerte">Vraag een voorstel</Button>
-            <Button href="/contact" variant="light">
-              Neem contact op
-            </Button>
-          </>
-        }
-      />
     </>
   );
 }
