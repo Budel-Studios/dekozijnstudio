@@ -52,10 +52,10 @@ export default function DiyPage() {
         <Container className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <Eyebrow>Wat u krijgt</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">
+            <h2 className="mt-4 text-h2 text-ink">
               Levering inclusief begeleiding
             </h2>
-            <p className="mt-4 leading-relaxed text-ink/65">
+            <p className="mt-4 leading-relaxed text-muted">
               Maatwerk kozijnen leveren we niet zomaar voor de deur. Bij elke
               DIY-levering zit een complete instructieset en kunt u tijdens de
               montage bellen met onze technische medewerkers.
@@ -69,10 +69,10 @@ export default function DiyPage() {
       <Section tone="soft">
         <Container width="narrow">
           <Eyebrow>Is DIY iets voor u?</Eyebrow>
-          <h2 className="mt-4 mb-6 text-2xl text-ink sm:text-3xl">
+          <h2 className="mt-4 mb-6 text-h2 text-ink">
             Eerlijk advies over wanneer het werkt
           </h2>
-          <p className="leading-relaxed text-ink/65">
+          <p className="leading-relaxed text-muted">
             Zelf plaatsen werkt goed in de volgende situaties:
           </p>
           <FeatureList items={wasmogelijk} className="mt-5" />
@@ -88,10 +88,10 @@ export default function DiyPage() {
 
       <Section tone="ink">
         <Container className="text-center">
-          <h2 className="text-2xl text-paper sm:text-3xl">
+          <h2 className="text-h2 text-on-dark">
             Kozijnen laten leveren?
           </h2>
-          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-paper/65">
+          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-on-dark/65">
             Geef uw maten door en ontvang een offerte voor levering aan huis.
             Geen inmeetservice nodig bij DIY — u bent zelf verantwoordelijk voor
             de maatvoering.

@@ -34,7 +34,7 @@ export function ProjectLink({
     >
       Jouw project
       {count > 0 && (
-        <span className="inline-flex min-w-5 items-center justify-center bg-lime px-1.5 text-xs font-bold text-ink">
+        <span className="inline-flex min-w-5 items-center justify-center bg-accent px-1.5 text-xs font-semibold text-ink">
           {count}
         </span>
       )}

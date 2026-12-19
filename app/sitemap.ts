@@ -11,14 +11,21 @@ import { PLAATS_PAGINAS, regioPad } from "@/data/regio";
  * modules are left out on purpose.
  */
 const CONTENT_UPDATED = "2026-10-29";
+/** Pages whose content changed with the Enschede/werkgebied update. */
+const ENSCHEDE_UPDATE = "2026-10-31";
+/** Homepage sharpened (proposal example, new order) and links to it added. */
+const HOMEPAGE_SCHERPER = "2026-12-16";
+
+/** New brand style, new homepage order and /inspiratie. */
+const MERKSTIJL = "2026-12-17";
 
 const staticPaths: Array<{ path: string; updated: string }> = [
-  { path: "/", updated: CONTENT_UPDATED },
-  { path: "/kunststof-kozijnen", updated: CONTENT_UPDATED },
-  { path: "/kozijnen-vervangen", updated: CONTENT_UPDATED },
-  { path: "/kosten", updated: CONTENT_UPDATED },
+  { path: "/", updated: MERKSTIJL },
+  { path: "/inspiratie", updated: MERKSTIJL },
+  { path: "/kunststof-kozijnen", updated: ENSCHEDE_UPDATE },
+  { path: "/kosten", updated: HOMEPAGE_SCHERPER },
   { path: "/montage", updated: CONTENT_UPDATED },
-  { path: "/werkwijze", updated: CONTENT_UPDATED },
+  { path: "/werkwijze", updated: HOMEPAGE_SCHERPER },
   { path: "/over-ons", updated: CONTENT_UPDATED },
   { path: "/contact", updated: CONTENT_UPDATED },
   { path: "/offerte", updated: CONTENT_UPDATED },
@@ -28,9 +35,9 @@ const staticPaths: Array<{ path: string; updated: string }> = [
   { path: "/bouwkundige-aanpassingen", updated: CONTENT_UPDATED },
   { path: "/subsidie", updated: CONTENT_UPDATED },
   { path: "/mtb-bouw", updated: CONTENT_UPDATED },
-  { path: "/faq", updated: CONTENT_UPDATED },
+  { path: "/faq", updated: HOMEPAGE_SCHERPER },
   { path: "/kennis", updated: CONTENT_UPDATED },
-  { path: "/werkgebied", updated: CONTENT_UPDATED },
+  { path: "/werkgebied", updated: ENSCHEDE_UPDATE },
   { path: "/privacy", updated: CONTENT_UPDATED },
   { path: "/algemene-voorwaarden", updated: CONTENT_UPDATED },
   { path: "/cookiebeleid", updated: CONTENT_UPDATED },
@@ -50,7 +57,7 @@ const staticPaths: Array<{ path: string; updated: string }> = [
       ]
     : []),
   ...(MODULES.plaatspaginas
-    ? PLAATS_PAGINAS.map((r) => ({ path: regioPad(r), updated: CONTENT_UPDATED }))
+    ? PLAATS_PAGINAS.map((r) => ({ path: regioPad(r), updated: ENSCHEDE_UPDATE }))
     : []),
 ];
 

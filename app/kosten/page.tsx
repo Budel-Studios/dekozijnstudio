@@ -18,13 +18,13 @@ import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 
 export const metadata = pageMetadata({
-  title: "Wat kosten nieuwe kozijnen met montage?",
+  title: "Kosten kozijnen vervangen, inclusief montage",
   description:
-    "Wat kosten nieuwe kozijnen inclusief montage? Bekijk welke keuzes de prijs bepalen en hoe je offertes met dezelfde uitgangspunten vergelijkt.",
+    "Wat kost kozijnen vervangen, inclusief montage? Bekijk welke keuzes de prijs bepalen en hoe je offertes met dezelfde uitgangspunten vergelijkt.",
   path: "/kosten",
 });
 
-const link = "font-medium text-forest underline underline-offset-2";
+const link = "font-medium text-accent-ink underline underline-offset-2";
 
 /** The parts of a complete price, in the order they appear in a proposal. */
 const opbouw = [
@@ -87,7 +87,7 @@ const vragen: FaqItem[] = [
     answer: (
       <>
         <Link href="/offerte" className={link}>
-          Vraag een voorstel aan
+          Plan een adviesgesprek
         </Link>{" "}
         met je wensen en eventueel foto&apos;s. Na het inmeten krijg je een voorstel waarin elk onderdeel apart en inclusief
         btw staat.
@@ -136,12 +136,12 @@ export default function KostenPage() {
       />
       <PageHero
         eyebrow="Kosten"
-        title="Wat kosten nieuwe kozijnen inclusief montage?"
+        title="Wat kost kozijnen vervangen inclusief montage?"
         lead="Het eerlijke antwoord: dat hangt af van je woning en je keuzes. Hieronder zie je uit welke onderdelen een prijs bestaat, wat elk onderdeel duurder of goedkoper maakt, en hoe je offertes eerlijk naast elkaar legt."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Kosten" }]}
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/montage" variant="secondary">
               Wat bij montage hoort
             </Button>
@@ -152,16 +152,16 @@ export default function KostenPage() {
       <Section>
         <Container>
           <Eyebrow>Prijsopbouw</Eyebrow>
-          <h2 className="mt-4 max-w-2xl text-2xl text-ink sm:text-3xl">Waar een kozijnprijs uit bestaat</h2>
+          <h2 className="mt-4 max-w-2xl text-h2 text-ink">Waar een kozijnprijs uit bestaat</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-ink/70">
             In je voorstel staan deze onderdelen apart, inclusief btw. Zo zie je wat je krijgt en waar een verschil met een
             andere offerte vandaan komt.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-card border border-mist bg-paper">
+          <div tabIndex={0} role="region" aria-label="Tabel, scroll opzij voor meer" className="mt-8 overflow-x-auto border border-border bg-surface">
             <table className="w-full min-w-[40rem] text-left text-sm">
               <caption className="sr-only">Onderdelen van de prijs van nieuwe kozijnen</caption>
               <thead>
-                <tr className="border-b border-mist bg-paper-soft text-xs uppercase tracking-widest text-ink/60">
+                <tr className="border-b border-border bg-bg text-xs uppercase tracking-widest text-muted">
                   <th scope="col" className="px-5 py-3 font-semibold">Onderdeel</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Wat het is</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Hangt af van</th>
@@ -169,7 +169,7 @@ export default function KostenPage() {
               </thead>
               <tbody>
                 {opbouw.map((r) => (
-                  <tr key={r.post} className="border-b border-mist align-top last:border-0">
+                  <tr key={r.post} className="border-b border-border align-top last:border-0">
                     <th scope="row" className="px-5 py-3.5 font-medium text-ink">{r.post}</th>
                     <td className="px-5 py-3.5 leading-relaxed text-ink/75">{r.wat}</td>
                     <td className="px-5 py-3.5 leading-relaxed text-ink/75">{r.hangtAfVan}</td>
@@ -189,10 +189,10 @@ export default function KostenPage() {
         <Section tone="soft">
           <Container>
             <Eyebrow>Voorbeelden</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Prijsvoorbeelden uit echte calculaties</h2>
+            <h2 className="mt-4 text-h2 text-ink">Prijsvoorbeelden uit echte calculaties</h2>
             <div className="mt-8 grid gap-6 lg:grid-cols-3">
               {PRIJSVOORBEELDEN.map((v) => (
-                <article key={v.id} className="rounded-card border border-mist bg-paper p-6">
+                <article key={v.id} className="border border-border bg-surface p-6">
                   <h3 className="text-lg text-ink">{v.titel}</h3>
                   <dl className="mt-4 space-y-2 text-sm">
                     {(
@@ -215,7 +215,7 @@ export default function KostenPage() {
                   <table className="mt-5 w-full text-sm">
                     <tbody>
                       {v.regels.map((r) => (
-                        <tr key={r.omschrijving} className="border-t border-mist">
+                        <tr key={r.omschrijving} className="border-t border-border">
                           <td className="py-2 text-ink/75">{r.omschrijving}</td>
                           <td className="py-2 text-right font-medium text-ink">{formatEuro(r.bedragInclBtw)}</td>
                         </tr>
@@ -226,7 +226,7 @@ export default function KostenPage() {
                       </tr>
                     </tbody>
                   </table>
-                  <p className="mt-3 text-xs leading-relaxed text-ink/60">
+                  <p className="mt-3 text-xs leading-relaxed text-muted">
                     {v.status === "indicatie" ? "Indicatie" : "Productspecificatie"} · prijspeil {v.peildatum}. {v.voorwaarden}
                   </p>
                 </article>
@@ -240,7 +240,7 @@ export default function KostenPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Offertes vergelijken</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Vergelijk offertes met dezelfde uitgangspunten</h2>
+            <h2 className="mt-4 text-h2 text-ink">Vergelijk offertes met dezelfde uitgangspunten</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Een lagere prijs is pas goedkoper als hij voor hetzelfde werk is. Loop deze vragen langs voordat je twee
               offertes naast elkaar legt.
@@ -254,7 +254,7 @@ export default function KostenPage() {
         <Section>
           <Container width="narrow">
             <Eyebrow>Montagetarieven</Eyebrow>
-            <h2 className="mb-3 mt-4 text-2xl text-ink sm:text-3xl">Wat montage kost, inclusief btw</h2>
+            <h2 className="mb-3 mt-4 text-h2 text-ink">Wat montage kost, inclusief btw</h2>
             <p className="mb-8 leading-relaxed text-ink/70">
               Dit zijn onze tarieven per werkzaamheid. Welke regels voor jouw woning gelden, hangt af van de situatie.
             </p>
@@ -267,7 +267,7 @@ export default function KostenPage() {
         <Section tone="soft">
           <Container>
             <Eyebrow>Vergelijk materialen</Eyebrow>
-            <h2 className="mb-8 mt-4 text-2xl text-ink sm:text-3xl">Kunststof, hout of aluminium: het prijsverschil</h2>
+            <h2 className="mb-8 mt-4 text-h2 text-ink">Kunststof, hout of aluminium: het prijsverschil</h2>
             <MateriaalVergelijking />
           </Container>
         </Section>
@@ -277,7 +277,7 @@ export default function KostenPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Per materiaal</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Prijsfactoren per materiaal</h2>
+            <h2 className="mt-4 text-h2 text-ink">Prijsfactoren per materiaal</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Kunststof is bij vergelijkbare maten meestal de voordeligste keuze. Hout en aluminium zitten doorgaans hoger,
               door het materiaal, de bewerking en bij hout het schilderwerk. Wat dat voor jouw woning betekent, lees je per
@@ -317,7 +317,7 @@ export default function KostenPage() {
       <Section tone="soft">
         <Container width="narrow">
           <Eyebrow>Vragen</Eyebrow>
-          <h2 className="mb-8 mt-4 text-2xl text-ink sm:text-3xl">Vragen over de kosten</h2>
+          <h2 className="mb-8 mt-4 text-h2 text-ink">Vragen over de kosten</h2>
           <FAQ items={vragen} />
         </Container>
       </Section>
@@ -327,8 +327,8 @@ export default function KostenPage() {
         lead="Vertel ons welke kozijnen je wilt vervangen. Je krijgt een voorstel waarin elk onderdeel apart staat."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
-            <Button href="/kozijnen-vervangen" variant="light">
+            <Button href="/offerte">Plan een adviesgesprek</Button>
+            <Button href="/#zo-gaat-het" variant="light">
               Zo gaat vervangen
             </Button>
           </>

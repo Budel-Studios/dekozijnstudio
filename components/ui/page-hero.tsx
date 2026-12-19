@@ -26,9 +26,9 @@ export function PageHero({
   const hasMedia = media !== undefined;
 
   return (
-    <section className="border-b border-mist bg-paper-soft">
+    <section className="bg-bg">
       <Container
-        className={`py-14 sm:py-18 lg:py-20 ${hasMedia ? "grid items-center gap-10 lg:grid-cols-2 lg:gap-16" : ""}`}
+        className={`py-12 sm:py-16 lg:py-24 ${hasMedia ? "grid items-center gap-10 lg:grid-cols-2 lg:gap-16" : ""}`}
       >
         <div>
           {breadcrumbs && (
@@ -37,11 +37,11 @@ export function PageHero({
             </div>
           )}
           {eyebrow && <Eyebrow className="mb-5">{eyebrow}</Eyebrow>}
-          <h1 className="text-display-sm sm:text-display text-ink tracking-tight">
+          <h1 className="text-h1-page text-ink">
             {title}
           </h1>
           {lead && (
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/65">
+            <p className="mt-6 max-w-2xl text-lg text-muted">
               {lead}
             </p>
           )}

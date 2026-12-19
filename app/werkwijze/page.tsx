@@ -15,11 +15,11 @@ import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 export const metadata = pageMetadata({
   title: "Van eerste vraag tot nieuwe kozijnen",
   description:
-    "Van eerste foto's en wensen tot inmeten, een voorstel en uitvoering. Ontdek hoe een kozijntraject bij De Kozijnstudio wordt voorbereid.",
+    "Van eerste foto's en wensen tot inmeten, een voorstel en uitvoering. Ontdek hoe een kozijntraject bij Kozijnstudio wordt voorbereid.",
   path: "/werkwijze",
 });
 
-const link = "font-medium text-forest underline underline-offset-2";
+const link = "font-medium text-accent-ink underline underline-offset-2";
 
 function stappen(inmeetKosten: string | null): Step[] {
   return [
@@ -143,7 +143,7 @@ export default function WerkwijzePage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Werkwijze" }]}
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/montage" variant="secondary">
               Wat bij montage hoort
             </Button>
@@ -155,7 +155,7 @@ export default function WerkwijzePage() {
         <Container className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
             <Eyebrow>Het traject</Eyebrow>
-            <h2 className="mb-10 mt-4 text-2xl text-ink sm:text-3xl">Tien stappen, drie beslismomenten</h2>
+            <h2 className="mb-10 mt-4 text-h2 text-ink">Tien stappen, drie beslismomenten</h2>
             <ProcessSteps steps={stappen(inmeetKosten)} />
           </div>
           <div className="space-y-4 lg:sticky lg:top-32 lg:self-start">
@@ -175,6 +175,13 @@ export default function WerkwijzePage() {
                 erbij, in dezelfde planning.
               </p>
             </Callout>
+            <p className="px-1 text-sm leading-relaxed text-muted">
+              Vervang je bestaande kozijnen? Lees dan ook hoe{" "}
+              <Link href="/" className={link}>
+                kozijnen vervangen in Enschede
+              </Link>{" "}
+              bij ons verloopt, van inmeten tot afwerking.
+            </p>
           </div>
         </Container>
       </Section>
@@ -182,7 +189,7 @@ export default function WerkwijzePage() {
       <Section tone="soft">
         <Container width="narrow">
           <Eyebrow>Vragen</Eyebrow>
-          <h2 className="mb-8 mt-4 text-2xl text-ink sm:text-3xl">Vragen over de werkwijze</h2>
+          <h2 className="mb-8 mt-4 text-h2 text-ink">Vragen over de werkwijze</h2>
           <FAQ items={vragen} />
         </Container>
       </Section>
@@ -192,7 +199,7 @@ export default function WerkwijzePage() {
         lead="Vertel ons wat je wilt veranderen aan je kozijnen. Foto's helpen, maar zijn niet nodig."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/contact" variant="light">
               Neem contact op
             </Button>

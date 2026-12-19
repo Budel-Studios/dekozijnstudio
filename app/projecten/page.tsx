@@ -39,7 +39,7 @@ export default function ProjectenPage() {
               <Link
                 key={p.slug}
                 href={`/projecten/${p.slug}`}
-                className="group overflow-hidden rounded-card border border-mist bg-paper"
+                className="group overflow-hidden border border-border bg-surface"
               >
                 {foto && (
                   <Image
@@ -52,10 +52,10 @@ export default function ProjectenPage() {
                   />
                 )}
                 <div className="p-6">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-wood">
+                  <p className="label-caps text-muted">
                     {p.plaats} · {p.woningtype}
                   </p>
-                  <h2 className="mt-2 text-xl text-ink group-hover:text-forest">{p.titel}</h2>
+                  <h2 className="mt-2 text-h3 text-ink group-hover:text-accent-ink">{p.titel}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-ink/70">{p.klantvraag}</p>
                 </div>
               </Link>
@@ -66,7 +66,7 @@ export default function ProjectenPage() {
       <CtaBlok
         titel="Een vergelijkbare woning?"
         lead="Vertel ons wat je wilt veranderen. Foto's van je huidige kozijnen helpen al veel."
-        actions={<Button href="/offerte">Vraag een voorstel</Button>}
+        actions={<Button href="/offerte">Plan een adviesgesprek</Button>}
       />
     </>
   );

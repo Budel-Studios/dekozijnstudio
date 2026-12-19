@@ -1,9 +1,9 @@
-# CLAUDE.md — De Kozijnstudio
+# CLAUDE.md — Kozijnstudio
 
 > Projectgeheugen voor Claude Code. Lees dit aan het begin van elke sessie. Bevat bedrijf, merk, stack, conventies en harde regels.
 
 ## Bedrijf
-- **Naam:** De Kozijnstudio (onderdeel van **MTB Bouw**).
+- **Naam:** Kozijnstudio (onderdeel van **MTB Bouw**; handelsnaam tot nu toe "De Kozijnstudio").
 - **Tagline:** "De meest transparante kozijnleverancier van Nederland." *(merkclaim — onderbouwbaar houden of verdedigbaar herformuleren i.v.m. misleidende-reclameregels)*
 - **Missie:** de kozijnenmarkt is ondoorzichtig; wij maken prijzen en proces volledig transparant en ontzorgen compleet.
 - **Werkgebied:** start in Twente & Oost-Nederland, architectuur schaalbaar naar landelijk.
@@ -22,35 +22,33 @@
 - **Geen verzonnen content:** ontbrekende prijzen, foto's, cijfers en levertijden als duidelijke placeholder markeren.
 - **IP:** Kozijn.nl en concurrenten alleen als inspiratie/structuur gebruiken — originele teksten en eigen design, niets kopiëren.
 
-## Merk & design system (premium, minimal, vertrouwd)
-Stijl: modern, minimalistisch, premium, Scandinavisch, Apple-achtige eenvoud. Veel witruimte, grote beelden, glas-en-hout-esthetiek. Géén agressieve salestaal; heldere uitleg. **Let op: dit is een ánder, strakker merk dan MTB Bouw (heritage/workwear).**
+## Merk & design system (actief sinds 17-12-2026, keuze gebruiker)
+Richting: **slank hoeklogo, antraciet en fel koraaloranje**. Rustig, verfijnd, helder, persoonlijk, vakkundig. Veel witruimte en grote architectuurfoto's, dunne lijnen, weinig oranje. Vervangt de groene rebrand en het logo "hoekprofiel"; oudere notities verderop over mint, lime, forest, Hanken Grotesk, Sora of Bricolage gelden niet meer.
 
-Design-tokens (Tailwind/CSS — stem af op het echte logo):
-| Token | Hex (voorstel) | Gebruik |
-|---|---|---|
-| `ink` (antraciet) | `#23272A` | Tekst, donkere secties |
-| `paper` | `#FFFFFF` / `#F7F6F3` | Achtergronden |
-| `wood` (natuurlijk hout) | `#C9A36B` | Warme accenten, beeldkaders |
-| `forest` (donkergroen) | `#2F4A3C` | Accent, CTA's |
-| `mist` | `#E7E5E0` | Lijnen, vlakken |
-| `lime` (MTB Bouw) | `#ABE000` | Subtiele merksignatuur — alleen als vlak/streepje/punt of als tekst op donkere achtergrond (te laag contrast op wit) |
-
-> **REBRAND 2026 (actief — vervangt bovenstaande tabel):** donkergroen + lime + mint, Swiss grotesque, **volledig hoekig**, glasmorfisme-accenten. Tokennamen zijn behouden, alleen de waarden hermapt in `app/globals.css`:
-> | Token | Nieuw | Gebruik |
-> |---|---|---|
-> | `ink` | `#15302B` (donkergroen) | tekst & donkere secties |
-> | `paper` | `#FFFFFF` | kaarten / glas |
-> | `paper-soft` / `mint` | `#E6F1E8` | **pagina-basis** (body) & rustige secties |
-> | `lime` | `#ABE000` (MTB-lime) | accent + **primaire CTA** (tekst = `ink`); hover `lime-hover` `#9BCC00` |
-> | `forest` | `#1E4A3C` | links / secundaire accenten |
-> | `wood` | `#5C7568` (salie) | voorheen hout → gedempt groen accent (eyebrow-tekst) |
-> | `mist` | `#CBDDD0` | mint-grijze lijnen |
->
-> - **Font:** Hanken Grotesk via `next/font` (vrij alternatief voor Suisse Int'l; `--font-grotesk` → `--font-sans`/`--font-display`). Suisse Int'l kan later self-hosted.
-> - **Hoekig:** alle radius-tokens `0px` + globale regel `[class*="rounded"]{border-radius:0!important}`.
-> - **CTA:** primaire knop = lime met donkergroene tekst.
-
-Typografie: strakke, moderne sans (bv. `Inter` of `Geist` voor body; een verfijnde display-sans voor koppen). Ruime line-height, duidelijke type-schaal.
+- **Merknaam:** Kozijnstudio (logo: KOZIJNSTUDIO). `company.naam`. De eerdere naam "De Kozijnstudio" blijft alleen staan waar het om de handelsnaam gaat (`company.handelsnaam`, juridische teksten, schema.org `alternateName`).
+- **Designsysteem:** https://claude.ai/artifact/UX7UahC9Qd4tJhukbUeSCX (privé) en `/styleguide` (development en Vercel-previews).
+- **Tokens** in `app/globals.css` (`@theme`), als variabele én als Tailwind-klasse:
+  | Token | Hex | Gebruik |
+  |---|---|---|
+  | `bg` | `#F7F5F4` | hoofdachtergrond |
+  | `surface` | `#FFFFFF` | formulieren, enkel vlak |
+  | `ink` / `dark` | `#23272A` | tekst / donkere sectie |
+  | `muted` | `#646B6D` | toelichting |
+  | `accent` (`accent-hover` `#FF7A61`) | `#FF5738` | primaire knop met **ink**-tekst, hoekmotief. Nooit als tekst op licht (2,9:1) |
+  | `accent-soft` | `#FFF0EB` | gekozen optie, opmerking |
+  | `accent-ink` | `#B93522` | kleine oranje tekst, links, cijfers op licht |
+  | `border` / `border-strong` | `#DCDDD8` / `#7F8587` | lijnen / rand van velden (3:1) |
+  | `on-dark` | `#FFFFFF` | tekst op donker |
+  | `error` | `#B42318` | foutmelding, altijd met tekst |
+- **Typografie:** Manrope, zelf gehost (`app/fonts`, `next/font/local`). `text-h1` (homepage), `text-h1-page`, `text-h2`, `text-h3`, `text-base` (16–18 px) zijn fluid. Koppen 400, tussenkoppen 500, knoppen en navigatie 600. Ruime letterspatiëring alleen in het logo en `label-caps`.
+- **Vorm:** radius 0–4 px (`rounded-sm` alleen op knoppen en velden), geen pills, schaduwen, glaseffecten of kleurverlopen. Secties delen één achtergrond en worden gescheiden door een dunne lijn; `py-section` is de sectieruimte. Inhoud max. 1280 px, lopende tekst max. 65 tekens.
+- **Donker:** één keer per pagina: de contactsectie (`CtaBlok`) plus de footer.
+- **Hoekmotief:** `components/ui/corner-accent.tsx`, hooguit op één foto per scherm, nooit op kaarten.
+- **Logo:** `components/logo.tsx`, bestanden in `public/brand/` (echte paden, geen font nodig): `logo`, `logo-inverse`, `logo-mono`, `logo-mono-white`, `logo-mark`, `logo-mark-inverse`, `logo-mark-mono`, `favicon` (stevigere lijn). Vrije ruimte: een kwart van de beeldmerkhoogte.
+- **Hoofdactie:** overal "Plan een adviesgesprek" → `/offerte` (opent het aanvraagpaneel).
+- **Menu:** Kozijnen · Werkwijze · Inspiratie · Contact (`lib/navigation.ts`), vanaf `lg` als balk.
+- **Beelden:** `data/inspiratie.ts`. De woning- en materiaalbeelden zijn conceptrenders (uit de homepage-render geknipt en opgeschaald); altijd als conceptbeeld of sfeerbeeld benoemen. Vervangen zodra er losse originelen of eigen projectfoto's zijn.
+- **Homepage-H1:** "Meer licht. Meer thuis." met "Kozijnen vervangen in Enschede" als klein eerste deel van dezelfde H1 (SEO-focus blijft).
 
 ## Tech & conventies
 - **Next.js (App Router) + TypeScript + TailwindCSS.** Server Components voor content/SEO-pagina's.
@@ -199,19 +197,19 @@ Home · Over ons · Kunststof kozijnen · Houten kozijnen · Aluminium kozijnen 
 
 @AGENTS.md
 
-#### Logo "hoekprofiel" (okt 2026, keuze gebruiker: concept C)
+#### Logo "hoekprofiel" (okt 2026) — VERVALLEN, zie "Merk & design system" bovenaan
 - **Beeldmerk**: kozijnhoek met sponning — buitenste L in `currentColor` (ink / paper), binnenste L altijd `lime`. Geometrie (viewBox 40): `M5 38V5H38` + `M17 38V17H38`, stroke 6, rechte uiteinden.
-- **Woordmerk**: "de **kozijn**studio" in kleine letters, Bricolage Grotesque 500/800, tracking −0.03em. Component: `components/logo.tsx` (`Logo`, `LogoMark`; `WindowMark` = alias).
-- **Bestanden**: `public/brand/logo.svg`, `logo-inverse.svg`, `logo-mark.svg`, `logo-mark-inverse.svg` (tekst als paden, font-onafhankelijk). App-iconen: `app/icon.svg` + `app/favicon.ico` (ink tegel, wit/lime merk), `app/apple-icon.png`, sitebreed deelbeeld `public/og/default.png` (via `lib/seo.ts`), logo voor schema `public/brand/logo-512.png`.
+- **Woordmerk**: "de **kozijn**studio" in kleine letters, Bricolage Grotesque 500/800, tracking −0.03em, als paden in de SVG-bestanden. Component: `components/logo.tsx` toont `public/brand/logo.svg` / `logo-inverse.svg` (dus los van het sitefont); `LogoMark` = alleen het beeldmerk. Sinds de rebrand (15-12-2026) is de donkere kleur `#15302B`.
+- **Bestanden**: `public/brand/logo.svg`, `logo-inverse.svg`, `logo-mark.svg`, `logo-mark-inverse.svg` (tekst als paden, font-onafhankelijk). App-iconen: `app/icon.svg` + `app/favicon.ico` (ink tegel, wit/lime merk), `app/apple-icon.png`, sitebreed deelbeeld `public/og/default.jpg` (via `lib/seo.ts`), logo voor schema `public/brand/logo-512.png`.
 - **Header**: volledig desktopmenu vanaf `xl` (1280px); daaronder hamburgermenu (bij `lg` paste het menu niet meer).
 - **Opschoning**: interne `TODO:`-notities in `data/kozijnen-gids.ts` worden niet meer getoond (gestript in `product-specs.tsx`, rij verborgen als er niets overblijft — de data blijft de checklist). Footer-claim vervangen door "Kozijnen met transparante prijzen, van inmeten tot montage." `/styleguide` op noindex. Lint schoon.
 
 #### SEO-herbouw P0 (29-10-2026, op basis van de SEO-strategie (privé, in het claude.ai-project KozijnStudio: `claude/seo-strategie-2026-10.md`)) — gaat vóór eerdere afwijkende notities hierboven
-- **Strategie (intern, nooit publiceren):** de SEO-strategie (privé, in het claude.ai-project KozijnStudio: `claude/seo-strategie-2026-10.md`). **Schrijfwijzer (bindend):** `docs/schrijfwijzer.md` — **je-vorm**, merknaam "De Kozijnstudio", primaire actie overal **"Vraag een voorstel" → `/offerte`**.
+- **Strategie (intern, nooit publiceren):** de SEO-strategie (privé, in het claude.ai-project KozijnStudio: `claude/seo-strategie-2026-10.md`). **Schrijfwijzer (bindend):** `docs/schrijfwijzer.md` — **je-vorm**, merknaam "Kozijnstudio", primaire actie overal **"Plan een adviesgesprek" → `/offerte`**.
 - **Feitenregister:** `data/feiten.ts` (`verified` / `needs_confirmation`). Alleen `verified` claims mogen publiek. Gebruik `feit(key)` / `isVerified(key)` in componenten. Nu nog onbevestigd: inmeetservice € 49, levertijd, montageduur, montage door MTB Bouw, montageprijslijst, profielen/keurmerken, montagescope-status, reactie- en offertetermijnen.
 - **Modules:** `MODULES` in `lib/site.ts` (configurator, aanbrengbonus, plaatspagina's aan; DIY uit). Uitgeschakelde modules → `notFound()`, buiten menu en sitemap. `SHOW_INTERNAL_PAGES` → styleguide/hero-opties alleen in development.
 - **URL's:** zie `docs/seo-migratie.md` (redirects in `next.config.ts`). `/kosten`, `/subsidie`, `/kennis/<slug>`, `/werkgebied` + `/werkgebied/<plaats>` (data-driven via `data/regio.ts`, één dynamische route), `/offerte` = 3-staps formulier, `/project` = configurator-mandje (noindex), `/bedankt` (noindex). Homepage bedient "kozijnen Enschede" — géén aparte Enschede-pagina.
-- **Metadata:** altijd via `pageMetadata()` uit `lib/seo.ts` (title zonder merk; template voegt " | De Kozijnstudio" toe; complete OG/Twitter met `/og/default.png`; absolute self-canonical via metadataBase). Sitemap (`app/sitemap.ts`) bevat alleen publiceerbare 200-URL's, `lastModified` = echte inhoudsdatum.
+- **Metadata:** altijd via `pageMetadata()` uit `lib/seo.ts` (title zonder merk; template voegt " | Kozijnstudio" toe; complete OG/Twitter met `/og/default.jpg`; absolute self-canonical via metadataBase). Sitemap (`app/sitemap.ts`) bevat alleen publiceerbare 200-URL's, `lastModified` = echte inhoudsdatum.
 - **Structured data:** organisatie met vaste `@id` `${SITE_URL}/#organization` (`HomeAndConstructionBusiness`, handelsnaam + legalName MTB Bouw B.V.). Breadcrumbs per pagina, Article voor kennis. **Geen FAQPage-schema** (Google toont geen FAQ-resultaten meer) en geen eigen review/rating-schema.
 - **Header/footer:** klein menu (Kozijnen · Montage en werkwijze · Kosten · Over ons) via `lib/navigation.ts`; alle menulinks staan in de server-HTML (dropdowns met `hidden`, niet uit de DOM).
 - **Aanvraag:** `components/offerte/voorstel-form.tsx` (wens → situatie → contact, foto's optioneel, client-side verkleind, max 6) → server action `app/offerte/actions.ts` → `sendVoorstelEmail` (foto's als mailbijlage, niets opgeslagen). Succes pas na SMTP-acceptatie → `/bedankt`.
@@ -224,5 +222,19 @@ Home · Over ons · Kunststof kozijnen · Houten kozijnen · Aluminium kozijnen 
 - **Preview via GitHub Codespaces:** `.devcontainer/devcontainer.json` (Node 24, `npm ci`, start `npm run dev`, opent poort 3000). `next.config.ts` staat alleen binnen een codespace (`CODESPACES=true`) de `*.app.github.dev`-host toe voor dev-assets en server actions. Mail in de preview werkt alleen met `RESEND_API_KEY` + `MAIL_FROM` als Codespaces-secrets.
 - **Mail:** `lib/mail-transport.ts` — Resend (zelfde sleutel en afzenderdomein als de MTB Bouw-site: `RESEND_API_KEY`, `MAIL_FROM=website@mtbbouw.com`), SMTP als fallback. **Leads gaan voorlopig naar info@mtbbouw.com** (`company.email`; ander adres via `OFFERTE_TO_EMAIL`). Klant met e-mailadres krijgt een bevestigingsmail; mislukte bevestiging laat de aanvraag niet falen.
 - **MTB Bouw-opbouw (30-10-2026, keuze gebruiker: "zelfde opbouw als MTB Bouw", zodat herkenbaar is dat de site van MTB Bouw is):** header en footer volgen de structuur van mtbbouw.com. **Header** (`components/site-header.tsx`): één lichte balk (h-16, max-w 96rem, geen topbalk meer), logo + label "Een merk van MTB Bouw" (→ /mtb-bouw), menu direct naast het logo met lime onderstreep bij open groep, mega-menu met intro-kolom (`NavGroup.intro` in `lib/navigation.ts`) en genummerde links (01, 02 …), rechts "Vraag een voorstel" + telefoonknop; "Jouw project" pas vanaf 2xl. Mobiel: "Bel" (onder 380px alleen icoon) + "Menu" met schermvullend accordeonmenu. **Footer** (`components/site-footer.tsx`): ink met lime lijn, grote afsluiter "Klaar voor nieuwe kozijnen? ↗" (opent het aanvraagpaneel), kolommen met mono-koppen + contactkolom, werkgebied, onderbalk met WhatsApp/Instagram en juridische regel. Labelstijl als op mtbbouw.com: utilities `label-mono` en `label-num` onderaan `app/globals.css`. NB: na het toevoegen van een `@utility` de dev-cache (`.next/dev`) wissen als de klasse niet verschijnt. Lokaal bouwen zonder Google Fonts-toegang: `next build --webpack` met `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` (alleen ter controle).
+- **Hoekig ontwerp (31-10-2026, keuze gebruiker: "een kozijn is altijd vierkant", aansluiting op MTB Bouw):** geen ronde hoeken meer. In `app/globals.css` is de radius-schaal van Tailwind leeggemaakt (`--radius-*: initial`), dus `rounded-sm … rounded-4xl` bestaan niet; gebruik ook geen `rounded-full` of `rounded-[…]` (uitzondering: decoratieve blur-vlakken op de interne hero-optiespagina). Knoppen (`components/ui/button.tsx`) zijn vlak met een harde hover (geen zwevende schaduw of translate); kaarten worden gescheiden door `border-mist`, hover = `hover:border-ink/40`. Ook de HTML-mails zijn hoekig. Vervangt de oudere "REBRAND"-notitie over `[class*="rounded"]`.
+- **Twente-kaart (31-10-2026, keuze gebruiker: "zelfde idee als MTB Bouw"):** dezelfde kaart als mtbbouw.com — data `lib/twente-map-data.ts` + wegenlaag `public/images/twente-wegen.svg` (CBS/PDOK + OpenStreetMap, ODbL; bronvermelding staat zichtbaar onder de kaart; genereren in de MTB-repo met `scripts/simplify-twente-map.py`). Componenten in `components/twente-map/`: `TwenteMapSvg` (server, elke gemeente een echte `<a href>`), `TwenteMapFigure` (client: hover/focus/rondleiding, tooltip), `TwenteMapSection` (donkere homepagesectie met genummerde plaatslijst). Links via `lib/werkgebied-kaart.ts` (`mapPlaces`): Enschede → `/` (op de homepage `#kozijnen-enschede`), plaatsen met pagina → `/werkgebied/<plaats>` (tagline = `kaartRegel` in `data/regio.ts`), overige gemeenten → `/werkgebied`. Kaart staat op de homepage en in de hero van `/werkgebied` (rondleiding) en elke plaatspagina (eigen gemeente licht op, `aria-current`). Kaartstijl onderaan `app/globals.css` (land = ink, actief = lime, vierkante markers).
+- **Enschede-SEO (31-10-2026):** homepage blijft de Enschede-pagina (geen `/kozijnen-enschede`). Homepage-sectie `#kozijnen-enschede` met adres, stadsdelen/kernen en woningtypen per bouwperiode; `components/regio/lokaal-blok.tsx` (eigen tekst per pagina, gedeelde plaatslinks) op `/kunststof-kozijnen` (de versie voor vervangen is opgegaan in de homepage); footer-werkgebied begint met "Enschede" → `/`; `areaServed` = Enschede + plaatspagina's + Twente. Analyse en to-do's voor Robbert (Bedrijfsprofiel, foto's, projecten, link vanaf mtbbouw.com): `claude/seo-analyse-enschede-2026-10.md` in het claude.ai-project (intern, niet in de repo).
+- **SEO-focus "kozijnen vervangen in Enschede" (1-11-2026, keuze gebruiker: "volledig richten op kozijnen vervangen in Enschede, de rest komt later") — gaat vóór eerdere notities over de homepage:** de **homepage is de landingspagina** voor die zoekopdracht (title/H1 "Kozijnen vervangen in Enschede", `Service`-schema `serviceSchema()` in `lib/jsonld.ts`). De oude pagina `/kozijnen-vervangen` is samengevoegd in de homepage en stuurt door naar `/` (308, `next.config.ts`). Homepagesecties met ankers: `#wanneer-vervangen`, `#zo-gaat-het`, `#kozijnen-enschede`. Interne links over vervangen wijzen naar `/` of die ankers (nooit meer naar `/kozijnen-vervangen`). Menu: **Kozijnen vervangen** (eerste groep, eerste link = `/`) · Materialen · Kosten · Over ons; footer idem. `/kosten` heet "Kosten kozijnen vervangen, inclusief montage" (sinds 16-12-2026). Maak géén tweede pagina die op "kozijnen vervangen (in Enschede)" mikt; andere pagina's ondersteunen met links. Meetpunt: in Search Console moet `/` de pagina zijn die op "kozijnen vervangen enschede" verschijnt.
+- **Aanvragen, toegankelijkheid en homepage (16-12-2026, keuze gebruiker: "fase 1 + 2" uit de interne analyse, plus de rebrand uit dit bestand als leidend merk):**
+  - **Rebrand actief** (zie de REBRAND-tabel bovenaan): tokens in `app/globals.css`, Hanken Grotesk in `app/layout.tsx`, logo uit `public/brand/*.svg`, favicon/app-iconen/OG-beeld/mails in donkergroen en mint. Gedempte tekst = `text-muted` (nooit `text-ink/45…65`: haalt AA niet op mint).
+  - **Homepage** (`app/page.tsx`), 9 blokken: hero (vertrouwensregel "Een merk van MTB Bouw · adres", knoppen "Vraag een voorstel" + "Bekijk de prijsopbouw") → wanneer vervangen → `#kozijnen-enschede` → `#zo-gaat-het` (met planning) → `#je-voorstel` ("Zo ziet je voorstel eruit", `components/home/voorstel-voorbeeld.tsx`: alle regels, **geen bedragen**) → materialen → Twente-kaart → MTB Bouw (`MtbBouwBand variant="kozijnwerk"`, geen externe link) → vragen. Geen productblok zolang er geen bevestigde prijzen zijn; de footer is de enige afsluiter.
+  - **Voorinvullen:** een link `/offerte?wens=kozijnen&situatie=vervangen` vult stap 1 van het paneel (en het formulier op /offerte) in; alleen lege antwoorden (`parsePrefill` in `lib/offerte-schema.ts`). Materiaal staat in stap 2. Alle aanvraaglinks op de homepage gebruiken deze link.
+  - **Aanvraagpaneel:** focus naar het eerste ongeldige veld (met `aria-invalid` + gekoppelde melding), focus terug naar de opener na sluiten, focus naar de foutmelding bij mislukte verzending, bedankscherm met vervolgstappen (zonder termijnen). Scrollvergrendeling via `lib/scroll-lock.ts` (teller; paneel en mobiel menu delen hem).
+  - **Mobiele actiebalk** (`components/mobiele-actiebalk.tsx`): onder `xl` na 480 px scrollen "Bel" + "Vraag een voorstel"; niet op /offerte, /bedankt, /project, /configurator; pas na hydratie zichtbaar.
+  - **Toetsenbord:** skiplink "Naar de inhoud" (`<main id="inhoud">`), mobiel menu modaal (main/footer inert), megamenu focust met Enter de eerste link en Escape gaat terug naar de knop. Donkere vlakken krijgen `data-tone="dark"` (lime focusring).
+  - **Kaart:** rondleiding één ronde, alleen in beeld, niet bij minder beweging (`useMapTour` + `useInView`); `TwenteMapSvg linksFocusable={false}` waar een lijst ernaast dezelfde links heeft (homepage).
+  - **SEO-details:** `openingHoursSpecification` op het bedrijf, `websiteSchema()` sitebreed, `/werkgebied/enschede` → `/` (308), `poweredByHeader: false`. Zinnen die eindigen op de entiteit gebruiken `zinEinde()` (`lib/utils.ts`) tegen "B.V..". Het kennisartikel `/kennis/wat-kosten-kozijnen` gaat over offertes vergelijken; de prijsopbouw staat alleen op `/kosten`.
+  - **Bewust nog niet:** eigen projectfoto's in de hero (sfeerbeeld blijft tot er echte foto's zijn), bedragen of termijnen die in `data/feiten.ts` nog `needs_confirmation` zijn, `sameAs`/`hasMap` naar het eigen Google Bedrijfsprofiel (keuze gebruiker: eigen profiel; koppelen zodra het bestaat).
 - **Designskill Impeccable (14-12-2026, keuze gebruiker):** `.claude/skills/impeccable` plus de subagents `.claude/agents/impeccable-*.md` (versie 4.13.8, Apache-2.0; bron, commit en updatepad in `.claude/skills/impeccable/SOURCE.txt`). Bewust **zonder** de design-hook gekopieerd (hooks draaien buiten goedkeuring om en downloaden de engine); wie die wil, draait lokaal `npx impeccable install`. Gebruik: `/impeccable init` (legt PRODUCT.md vast), daarna bv. `/impeccable audit`, `critique`, `polish` of `layout`. De merk- en harde regels in dit bestand gaan vóór: hoekig, merkkleuren, je-vorm, geen verzonnen content of beelden. Bij de eerste nieuwe ontwerprichting vraagt de skill eenmalig om telemetrie (uit: `IMPECCABLE_OFFLINE=1` of `npx impeccable telemetry off`). ESLint negeert `.claude/**`.
 - **SEO-skills Claude SEO (14-12-2026, keuze gebruiker: "gebruik mijn GitHub repo"):** AgriciDaniel/claude-seo v2.7.1 (MIT) staat in de repo: `.claude/skills/seo` (orchestrator, met `scripts/`, `data/`, `schema/`), de sub-skills `.claude/skills/seo-*` en de subagents `.claude/agents/seo-*.md`. Paden zijn herschreven van `${CLAUDE_PLUGIN_ROOT}` naar `.claude/skills/` en `"$(git rev-parse --show-toplevel)/.claude/skills/seo/scripts/claude-seo"`; bron en commit in `.claude/skills/seo/SOURCE.txt`. **Niet** meegekopieerd: hooks en de betaalde extensies. De Python-runtime bouwt zichzelf bij de eerste run in `~/.local/share/claude-seo` (Python 3.11–3.14). Gebruik: `/seo page <url>`, `/seo local`, `/seo geo`, `/seo schema`, `/seo technical`, `/seo plan`. De harde regels in dit bestand gaan vóór de adviezen van de skill (geen FAQPage-schema, geen eigen reviews/ratings, geen verzonnen feiten; llms.txt heeft voor Google geen effect).

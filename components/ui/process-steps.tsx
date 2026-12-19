@@ -11,29 +11,18 @@ export type Step = {
  */
 export function ProcessSteps({ steps }: { steps: Step[] }) {
   return (
-    <ol className="space-y-0">
-      {steps.map((step, index) => {
-        const isLast = index === steps.length - 1;
-        return (
-          <li key={index} className="relative flex gap-5">
-            {/* Connector line */}
-            <div className="flex flex-col items-center">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-lime bg-lime/10 font-display text-sm font-semibold text-ink">
-                {index + 1}
-              </div>
-              {!isLast && (
-                <div className="mt-1 w-px flex-1 bg-mist" style={{ minHeight: "2rem" }} />
-              )}
-            </div>
-            <div className={`pb-10 pt-1.5 ${isLast ? "" : ""}`}>
-              <p className="font-semibold text-ink">{step.title}</p>
-              <div className="mt-1.5 text-sm leading-relaxed text-ink/65">
-                {step.description}
-              </div>
-            </div>
-          </li>
-        );
-      })}
+    <ol className="mb-8 border-t border-border last:mb-0">
+      {steps.map((step, index) => (
+        <li key={index} className="grid grid-cols-[2.5rem_1fr] gap-x-3 border-b border-border py-6 sm:grid-cols-[3.5rem_1fr]">
+          <span aria-hidden className="text-[1.25rem] leading-snug text-accent-ink tabular-nums">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <div>
+            <p className="text-[1.25rem] font-medium leading-snug tracking-[-0.01em] text-ink">{step.title}</p>
+            <div className="mt-2 max-w-[65ch] text-muted">{step.description}</div>
+          </div>
+        </li>
+      ))}
     </ol>
   );
 }

@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
   path: "/montage",
 });
 
-const link = "font-medium text-forest underline underline-offset-2";
+const link = "font-medium text-accent-ink underline underline-offset-2";
 
 const voorbereiding = [
   "Haal gordijnen, rails en jaloezieën weg bij de ramen die vervangen worden",
@@ -82,7 +82,7 @@ export default function MontagePage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Montage" }]}
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/werkwijze" variant="secondary">
               Bekijk onze werkwijze
             </Button>
@@ -93,7 +93,7 @@ export default function MontagePage() {
       <Section>
         <Container>
           <Eyebrow>Onderdelen</Eyebrow>
-          <h2 className="mt-4 max-w-2xl text-2xl text-ink sm:text-3xl">Wat er bij het monteren gebeurt</h2>
+          <h2 className="mt-4 max-w-2xl text-h2 text-ink">Wat er bij het monteren gebeurt</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-ink/70">
             Van inmeten tot oplevering. In je voorstel zie je per onderdeel terug wat er voor jouw woning gedaan wordt.
           </p>
@@ -107,7 +107,7 @@ export default function MontagePage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Aansluitingen</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Waarom de aansluiting zo belangrijk is</h2>
+            <h2 className="mt-4 text-h2 text-ink">Waarom de aansluiting zo belangrijk is</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Tussen het kozijn en de muur zit een naad. Die naad wordt geïsoleerd en aan de binnen- en buitenkant
               afgedicht. Gaat dat mis, dan kan een nieuw kozijn alsnog tochten, of kan er vocht in de muur komen. Daarom
@@ -123,7 +123,7 @@ export default function MontagePage() {
           </div>
           <div>
             <Eyebrow>Voorbereiding</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Wat je zelf kunt voorbereiden</h2>
+            <h2 className="mt-4 text-h2 text-ink">Wat je zelf kunt voorbereiden</h2>
             <FeatureList className="mt-6" items={voorbereiding} />
           </div>
         </Container>
@@ -133,7 +133,7 @@ export default function MontagePage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Oplevering</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Samen nalopen</h2>
+            <h2 className="mt-4 text-h2 text-ink">Samen nalopen</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Na het werk lopen we samen de kozijnen na: sluiten, draaien en kiepen, de afwerking binnen en buiten. Je krijgt
               uitleg over het onderhoud van het hang- en sluitwerk en de rubbers. Blijft er een punt open, dan spreken we af
@@ -145,11 +145,11 @@ export default function MontagePage() {
               </Link>
             </p>
           </div>
-          <div className="rounded-card border border-mist bg-paper-soft p-7">
-            <h2 className="text-xl text-ink">Meer weten over het hele traject?</h2>
+          <div className="border border-border bg-bg p-7">
+            <h2 className="text-h3 text-ink">Meer weten over het hele traject?</h2>
             <ul className="mt-4 space-y-3">
               <li>
-                <Link href="/kozijnen-vervangen" className={link}>
+                <Link href="/#zo-gaat-het" className={link}>
                   Kozijnen vervangen: van bestaande situatie tot oplevering
                 </Link>
               </li>
@@ -173,7 +173,7 @@ export default function MontagePage() {
       <Section tone="soft">
         <Container width="narrow">
           <Eyebrow>Vragen</Eyebrow>
-          <h2 className="mb-8 mt-4 text-2xl text-ink sm:text-3xl">Vragen over montage</h2>
+          <h2 className="mb-8 mt-4 text-h2 text-ink">Vragen over montage</h2>
           <FAQ items={vragen} />
         </Container>
       </Section>
@@ -183,7 +183,7 @@ export default function MontagePage() {
         lead="Vertel ons wat je wilt. Je krijgt een voorstel waarin de montage per onderdeel staat."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/kosten" variant="light">
               Bekijk de prijsopbouw
             </Button>

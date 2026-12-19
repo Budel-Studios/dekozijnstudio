@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 
 /**
- * Herbruikbaar CTA-blok op de donkere (ink) achtergrond.
+ * Contactsectie: donker, witte kop, oranje knop. Eén per pagina, vóór de footer.
  */
 export function CtaBlok({
   titel,
@@ -17,9 +17,9 @@ export function CtaBlok({
   return (
     <Section tone="ink">
       <Container className="text-center">
-        <h2 className="text-2xl text-paper sm:text-3xl">{titel}</h2>
+        <h2 className="text-h2 text-on-dark">{titel}</h2>
         {lead && (
-          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-paper/65">{lead}</p>
+          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-on-dark/75">{lead}</p>
         )}
         <div className="mt-8 flex flex-wrap justify-center gap-3">{actions}</div>
       </Container>

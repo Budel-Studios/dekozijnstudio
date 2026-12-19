@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { PageHero } from "@/components/ui/page-hero";
+import { MateriaalBeeld } from "@/components/materiaal-beeld";
+import { inspiratieBeelden } from "@/data/inspiratie";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { FeatureList } from "@/components/ui/feature-list";
@@ -17,7 +19,7 @@ export const metadata = pageMetadata({
   path: "/houten-kozijnen",
 });
 
-const link = "font-medium text-forest underline underline-offset-2";
+const link = "font-medium text-accent-ink underline underline-offset-2";
 
 const pastBij = [
   "Een oudere woning, bijvoorbeeld uit de jaren twintig of dertig, waar de kozijnen het karakter van de gevel bepalen",
@@ -120,9 +122,10 @@ export default function HoutenKozijnenPage() {
           { label: "Kozijnen", href: "/kozijnen" },
           { label: "Houten kozijnen" },
         ]}
+        media={<MateriaalBeeld beeld={inspiratieBeelden.hout} />}
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/kosten" variant="secondary">
               Bekijk de prijsopbouw
             </Button>
@@ -135,15 +138,15 @@ export default function HoutenKozijnenPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Toepassing</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Wanneer past hout bij je woning?</h2>
+            <h2 className="mt-4 text-h2 text-ink">Wanneer past hout bij je woning?</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Hout is het traditionele kozijnmateriaal in Nederland. Bij veel oudere woningen in Enschede en Twente horen
               houten kozijnen bij het karakter van de gevel. Hout past vooral bij:
             </p>
             <FeatureList items={pastBij} className="mt-6" />
           </div>
-          <div className="rounded-card border border-mist bg-paper-soft p-7">
-            <h2 className="text-xl text-ink">Wanneer een ander materiaal logischer is</h2>
+          <div className="border border-border bg-bg p-7">
+            <h2 className="text-h3 text-ink">Wanneer een ander materiaal logischer is</h2>
             <p className="mt-3 leading-relaxed text-ink/70">
               Wil je zo weinig mogelijk onderhoud, maar wel een houtachtige uitstraling? Dan is kunststof met een
               houtnerffolie een alternatief. Zoek je zo slank mogelijke profielen met veel glas, bijvoorbeeld voor een
@@ -175,7 +178,7 @@ export default function HoutenKozijnenPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Houtsoort</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Hardhout of naaldhout</h2>
+            <h2 className="mt-4 text-h2 text-ink">Hardhout of naaldhout</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               De houtsoort bepaalt mee hoe een kozijn eruitziet en hoe het zich door de jaren houdt. Hardhout, zoals
               mahonie, is dicht en blijft goed op maat. Het laat zich glad afwerken. Naaldhout is lichter en zachter. Het
@@ -191,7 +194,7 @@ export default function HoutenKozijnenPage() {
           </div>
           <div>
             <Eyebrow>Profilering</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Precies passend bij de gevel</h2>
+            <h2 className="mt-4 text-h2 text-ink">Precies passend bij de gevel</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Het grote voordeel van hout is dat het zich precies laat profileren. Rechte of afgeronde kanten, een
               bepaalde glaslat, roeden of een boogvorm: in hout kan een nieuw kozijn dicht bij het oude blijven. Dat is
@@ -210,7 +213,7 @@ export default function HoutenKozijnenPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Afwerking</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Dekkend of transparant</h2>
+            <h2 className="mt-4 text-h2 text-ink">Dekkend of transparant</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Een houten kozijn wordt dekkend geschilderd of transparant afgewerkt. Dekkende verf kan in vrijwel elke
               kleur en beschermt het hout het beste. Een transparante afwerking laat de nerf zien, maar vraagt vaker
@@ -223,7 +226,7 @@ export default function HoutenKozijnenPage() {
           </div>
           <div>
             <Eyebrow>Onderhoud</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Eerlijk over het onderhoud</h2>
+            <h2 className="mt-4 text-h2 text-ink">Eerlijk over het onderhoud</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Houten kozijnen vragen meer onderhoud dan kunststof of aluminium. Periodiek schilderwerk houdt het hout
               gezond. Hoe vaak, hangt af van de verf, de kleur en hoeveel zon en regen de gevel krijgt. Loop je kozijnen
@@ -245,7 +248,7 @@ export default function HoutenKozijnenPage() {
       <Section tone="soft">
         <Container width="narrow">
           <Eyebrow>Glas</Eyebrow>
-          <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Glas in een houten kozijn</h2>
+          <h2 className="mt-4 text-h2 text-ink">Glas in een houten kozijn</h2>
           <p className="mt-4 leading-relaxed text-ink/70">
             In een houten kozijn kan HR++ of triple glas. Triple glas isoleert beter, maar is dikker en zwaarder. Het
             profiel, de glaslatten en het hang- en sluitwerk moeten daarop berekend zijn. Bij een oud kozijn met smalle
@@ -271,7 +274,7 @@ export default function HoutenKozijnenPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Prijs</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Wat de prijs van een houten kozijn bepaalt</h2>
+            <h2 className="mt-4 text-h2 text-ink">Wat de prijs van een houten kozijn bepaalt</h2>
             <FeatureList items={prijsfactoren} className="mt-6" />
             <p className="mt-6 leading-relaxed text-ink/70">
               <Link href="/kosten" className={link}>
@@ -281,7 +284,7 @@ export default function HoutenKozijnenPage() {
           </div>
           <div>
             <Eyebrow>Montage</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Plaatsen en afwerken</h2>
+            <h2 className="mt-4 text-h2 text-ink">Plaatsen en afwerken</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Voordat er iets besteld wordt, meten we bij je thuis in. Daarna regelen we de montage: het oude kozijn
               eruit, het nieuwe kozijn erin, en de aansluitingen binnen en buiten dicht. In je voorstel staat per
@@ -294,7 +297,7 @@ export default function HoutenKozijnenPage() {
                 </Link>
               </li>
               <li>
-                <Link href="/kozijnen-vervangen" className={link}>
+                <Link href="/#zo-gaat-het" className={link}>
                   Hoe kozijnen vervangen in zijn werk gaat
                 </Link>
               </li>
@@ -307,7 +310,7 @@ export default function HoutenKozijnenPage() {
       <Section tone="soft">
         <Container width="narrow">
           <Eyebrow>Vragen</Eyebrow>
-          <h2 className="mb-8 mt-4 text-2xl text-ink sm:text-3xl">Vragen over houten kozijnen</h2>
+          <h2 className="mb-8 mt-4 text-h2 text-ink">Vragen over houten kozijnen</h2>
           <FAQ items={vragen} />
         </Container>
       </Section>
@@ -317,7 +320,7 @@ export default function HoutenKozijnenPage() {
         lead="Vertel ons wat je zoekt en stuur gerust foto's van je huidige kozijnen mee. Je krijgt een voorstel met houtsoort, afwerking, glas en montage per onderdeel."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/kozijnen" variant="light">
               Vergelijk de materialen
             </Button>

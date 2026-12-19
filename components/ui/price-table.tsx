@@ -27,11 +27,11 @@ export function PriceTable({
   className?: string;
 }) {
   return (
-    <div className={cn("overflow-hidden rounded-card border border-mist", className)}>
+    <div className={cn("overflow-hidden border border-border", className)}>
       <table className="w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="bg-paper-soft text-ink">
+          <tr className="bg-bg text-ink">
             <th scope="col" className="px-5 py-4 font-semibold">
               Onderdeel
             </th>
@@ -40,20 +40,20 @@ export function PriceTable({
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-mist">
+        <tbody className="divide-y divide-border">
           {rows.map((row, index) => (
             <tr key={index} className="align-top">
               <th scope="row" className="px-5 py-4 font-medium text-ink">
                 {row.label}
                 {row.note && (
-                  <span className="mt-1 block text-xs font-normal text-ink/50">
+                  <span className="mt-1 block text-xs font-normal text-muted">
                     {row.note}
                   </span>
                 )}
               </th>
               <td className="whitespace-nowrap px-5 py-4 text-right text-ink">
                 {row.from && (
-                  <span className="mr-1 text-xs uppercase tracking-wide text-ink/45">
+                  <span className="mr-1 text-xs uppercase tracking-wide text-muted">
                     vanaf
                   </span>
                 )}
@@ -64,7 +64,7 @@ export function PriceTable({
         </tbody>
       </table>
       {footnote && (
-        <p className="border-t border-mist bg-paper px-5 py-3 text-xs text-ink/55">
+        <p className="border-t border-border bg-surface px-5 py-3 text-xs text-muted">
           {footnote}
         </p>
       )}

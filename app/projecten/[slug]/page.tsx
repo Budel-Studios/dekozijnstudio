@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: Props) {
 
   const blok = (titel: string, tekst: string) => (
     <div>
-      <h2 className="text-xl text-ink">{titel}</h2>
+      <h2 className="text-h3 text-ink">{titel}</h2>
       <p className="mt-2 leading-relaxed text-ink/70">{tekst}</p>
     </div>
   );
@@ -67,7 +67,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="space-y-8">
             {blok("Uitgangssituatie", p.uitgangssituatie)}
             <div>
-              <h2 className="text-xl text-ink">Gemaakte keuzes</h2>
+              <h2 className="text-h3 text-ink">Gemaakte keuzes</h2>
               <FeatureList className="mt-3" items={p.keuzes} />
             </div>
             {blok("De lastigste keuze", p.lastigeKeuze)}
@@ -76,10 +76,10 @@ export default async function ProjectPage({ params }: Props) {
             {blok("Afwerking", p.afwerking)}
             {blok("Resultaat", p.resultaat)}
             {p.klantreactie && (
-              <blockquote className="border-l-4 border-lime pl-5 italic text-ink/75">{p.klantreactie}</blockquote>
+              <blockquote className="border-l-4 border-accent pl-5 italic text-ink/75">{p.klantreactie}</blockquote>
             )}
             {p.prijsToelichting && blok("Wat het kostte", p.prijsToelichting)}
-            <p className="text-xs text-ink/55">Uitgevoerd door {p.uitvoerendePartij}.</p>
+            <p className="text-xs text-muted">Uitgevoerd door {p.uitvoerendePartij}.</p>
           </div>
           <div className="grid content-start gap-4">
             {p.fotos.map((f) => (
@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: Props) {
                 width={1200}
                 height={900}
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className="w-full rounded-card object-cover"
+                className="w-full object-cover"
               />
             ))}
           </div>
@@ -100,7 +100,7 @@ export default async function ProjectPage({ params }: Props) {
         titel="Iets vergelijkbaars voor jouw woning?"
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/kosten" variant="light">
               Waar de prijs van afhangt
             </Button>

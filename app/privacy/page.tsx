@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LegalLayout } from "@/components/legal/legal-layout";
 import { company } from "@/data/company";
+import { zinEinde } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
 import { MODULES } from "@/lib/site";
 
@@ -33,7 +34,7 @@ export default function PrivacyPage() {
     >
       <h2>1. Wie zijn wij?</h2>
       <p>
-        {company.naam} is een handelsnaam van {company.entiteit}. {company.entiteit} is
+        {company.handelsnaam} is een handelsnaam van {zinEinde(company.entiteit)} {company.entiteit} is
         verantwoordelijk voor de verwerking van je persoonsgegevens zoals beschreven in deze
         privacyverklaring. MTB Bouw en De Kozijnstudio zijn dus hetzelfde bedrijf.
       </p>
@@ -52,7 +53,7 @@ export default function PrivacyPage() {
       <p>We verwerken alleen de gegevens die je zelf aan ons geeft.</p>
 
       <h3>Als je een voorstel aanvraagt</h3>
-      <p>Via het formulier &lsquo;Vraag een voorstel&rsquo; vragen we:</p>
+      <p>Via het formulier &lsquo;Plan een adviesgesprek&rsquo; vragen we:</p>
       <ul>
         <li>waar je vraag over gaat (kozijnen, een schuifpui of een deur), of het om vervangen of een nieuwe opening gaat, en welk materiaal je zoekt (&lsquo;weet ik nog niet&rsquo; kan ook);</li>
         <li>je woonplaats of postcode en een globaal aantal kozijnen;</li>

@@ -12,7 +12,7 @@
  *    Make that explicit in the hero lead.
  *  - No invented local projects, addresses or customer stories.
  *  - No Enschede page: the homepage serves "kozijnen Enschede".
- *  - metaTitle is the FULL title incl. " | De Kozijnstudio" (the route files
+ *  - metaTitle is the FULL title incl. " | Kozijnstudio" (the route files
  *    use `title: { absolute: metaTitle }`).
  *
  * Adding a place = one entry here (soort "plaats"). Route, sitemap and footer
@@ -33,12 +33,14 @@ export type RegioPagina = {
   slug: string;
   naam: string;
   soort: "regio" | "plaats";
-  /** Full title, ending in " | De Kozijnstudio". */
+  /** Full title, ending in " | Kozijnstudio". */
   metaTitle: string;
   /** ~140–160 characters, je-vorm, unique per page. */
   metaDescription: string;
   heroTitel: string;
   heroLead: string;
+  /** Short line under the place name on the Twente map and in the map list. */
+  kaartRegel: string;
   /**
    * Hub: what you can expect from us. Place: what we pay attention to in this
    * place. Short lines, unique per page.
@@ -57,12 +59,13 @@ export const REGIO_PAGINAS: RegioPagina[] = [
     slug: "twente",
     naam: "Twente",
     soort: "regio",
-    metaTitle: "Kozijnen in Twente en ons werkgebied | De Kozijnstudio",
+    metaTitle: "Kozijnen in Twente en ons werkgebied | Kozijnstudio",
     metaDescription:
-      "De Kozijnstudio werkt vanuit Enschede in Twente. Bekijk ons werkgebied en bespreek de mogelijkheden voor jouw adres en project.",
+      "Kozijnstudio werkt vanuit Enschede in Twente. Bekijk ons werkgebied en bespreek de mogelijkheden voor jouw adres en project.",
     heroTitel: "Vanuit Enschede aan het werk in Twente",
+    kaartRegel: "Heel Twente vanuit Enschede",
     heroLead:
-      "De Kozijnstudio werkt vanuit Enschede. Van daaruit leveren we kunststof, houten en aluminium kozijnen in Twente en regelen we de montage. Twijfel je of jouw adres bij ons werkgebied hoort? Vraag het ons gerust.",
+      "Kozijnstudio werkt vanuit Enschede. Van daaruit leveren we kunststof, houten en aluminium kozijnen in Twente en regelen we de montage. Twijfel je of jouw adres bij ons werkgebied hoort? Vraag het ons gerust.",
     lokaleUsps: [
       "We werken vanuit Enschede; ons werkgebied is Twente",
       "Voordat er iets besteld wordt, meten we bij je thuis in",
@@ -123,10 +126,11 @@ export const REGIO_PAGINAS: RegioPagina[] = [
     slug: "hengelo",
     naam: "Hengelo",
     soort: "plaats",
-    metaTitle: "Kozijnen in Hengelo | De Kozijnstudio",
+    metaTitle: "Kozijnen in Hengelo | Kozijnstudio",
     metaDescription:
-      "Nieuwe kozijnen in Hengelo? Lees waar je op let bij een wederopbouwpand, een huis in Tuindorp 't Lansink of een woning uit de jaren 70. Vraag een voorstel aan.",
+      "Nieuwe kozijnen in Hengelo? Lees waar je op let bij een wederopbouwpand, een huis in Tuindorp 't Lansink of een woning uit de jaren 70. Plan een adviesgesprek.",
     heroTitel: "Kozijnen in Hengelo, passend bij de bouwperiode van je woning",
+    kaartRegel: "Passend bij de bouwperiode",
     heroLead:
       "We werken vanuit Enschede; Hengelo hoort bij ons werkgebied. De stad is in lagen gebouwd, van tuindorp en wederopbouw tot grote uitbreidingswijken, en dat zie je terug in de gevels. Hier lees je waar je op let bij nieuwe kozijnen voor een woning in Hengelo.",
     lokaleUsps: [
@@ -180,10 +184,11 @@ export const REGIO_PAGINAS: RegioPagina[] = [
     slug: "almelo",
     naam: "Almelo",
     soort: "plaats",
-    metaTitle: "Kozijnen in Almelo en West-Twente | De Kozijnstudio",
+    metaTitle: "Kozijnen in Almelo en West-Twente | Kozijnstudio",
     metaDescription:
-      "Kozijnen vervangen in Almelo of West-Twente? Lees hoe je een oudere woning stap voor stap verduurzaamt met nieuwe kozijnen en glas, en vraag een voorstel aan.",
+      "Kozijnen vervangen in Almelo of West-Twente? Lees hoe je een oudere woning stap voor stap verduurzaamt met nieuwe kozijnen en glas, en plan een adviesgesprek.",
     heroTitel: "Kozijnen in Almelo: verduurzamen met een duidelijk plan",
+    kaartRegel: "Verduurzamen met een plan",
     heroLead:
       "We werken vanuit Enschede; Almelo en West-Twente horen bij ons werkgebied. Veel woningen hier stammen uit de textieltijd en de naoorlogse jaren. Nieuwe kozijnen zijn dan vaak een logische stap in het verduurzamen. We helpen je kiezen wat bij jouw woning past.",
     lokaleUsps: [
@@ -236,10 +241,11 @@ export const REGIO_PAGINAS: RegioPagina[] = [
     slug: "oldenzaal",
     naam: "Oldenzaal",
     soort: "plaats",
-    metaTitle: "Kozijnen in Oldenzaal en Noordoost-Twente | De Kozijnstudio",
+    metaTitle: "Kozijnen in Oldenzaal en Noordoost-Twente | Kozijnstudio",
     metaDescription:
-      "Kozijnen in Oldenzaal of Noordoost-Twente? Lees waar je op let bij een pand in de binnenstad, bij roeden en bij de bereikbaarheid, en vraag een voorstel aan.",
+      "Kozijnen in Oldenzaal of Noordoost-Twente? Lees waar je op let bij een pand in de binnenstad, bij roeden en bij de bereikbaarheid, en plan een adviesgesprek.",
     heroTitel: "Kozijnen in Oldenzaal, van binnenstad tot Noordoost-Twente",
+    kaartRegel: "Binnenstad en Noordoost-Twente",
     heroLead:
       "We werken vanuit Enschede; Oldenzaal en de dorpen in Noordoost-Twente horen bij ons werkgebied. Rond de Plechelmusbasiliek staan panden waar de detaillering telt, in de wijken daaromheen heb je meer vrijheid. Op deze pagina lees je waar je op let.",
     lokaleUsps: [
@@ -288,10 +294,11 @@ export const REGIO_PAGINAS: RegioPagina[] = [
     slug: "haaksbergen",
     naam: "Haaksbergen",
     soort: "plaats",
-    metaTitle: "Kozijnen in Haaksbergen | De Kozijnstudio",
+    metaTitle: "Kozijnen in Haaksbergen | Kozijnstudio",
     metaDescription:
-      "Kozijnen of een schuifpui in Haaksbergen, Buurse of Sint Isidorushoeve? Lees waar je op let bij grote raampartijen en erven, en vraag een voorstel aan.",
+      "Kozijnen of een schuifpui in Haaksbergen, Buurse of Sint Isidorushoeve? Lees waar je op let bij grote raampartijen en erven, en plan een adviesgesprek.",
     heroTitel: "Kozijnen in Haaksbergen: ruim wonen, grote ramen",
+    kaartRegel: "Ruim wonen, grote ramen",
     heroLead:
       "We werken vanuit Enschede, en Haaksbergen ligt daar direct naast. Het hoort bij ons werkgebied, net als Buurse, Sint Isidorushoeve en het buitengebied. Hier staan veel vrijstaande woningen met grote raampartijen, en daar komt bij nieuwe kozijnen net wat meer bij kijken.",
     lokaleUsps: [

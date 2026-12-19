@@ -8,18 +8,19 @@ import { FeatureList } from "@/components/ui/feature-list";
 import { CtaBlok } from "@/components/kozijnen/cta-blok";
 import { ContactLink } from "@/components/contact-link";
 import { company } from "@/data/company";
+import { zinEinde } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { MODULES } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  absoluteTitle: "Over De Kozijnstudio in Enschede",
+  absoluteTitle: "Over Kozijnstudio in Enschede",
   description:
-    "Maak kennis met De Kozijnstudio. Lees wie je adviseert, hoe we werken, hoe we samenhangen met MTB Bouw en wie jouw aanspreekpunt is.",
+    "Maak kennis met Kozijnstudio. Lees wie je adviseert, hoe we werken, hoe we samenhangen met MTB Bouw en wie jouw aanspreekpunt is.",
   path: "/over-ons",
 });
 
-const link = "font-medium text-forest underline underline-offset-2";
+const link = "font-medium text-accent-ink underline underline-offset-2";
 
 const uitgangspunten = [
   "Uitleg vóór verkoop: je begrijpt wat je kiest en waarom",
@@ -39,23 +40,23 @@ export default function OverOnsPage() {
       />
       <PageHero
         eyebrow="Over ons"
-        title="De mensen achter De Kozijnstudio"
-        lead="De Kozijnstudio is ontstaan vanuit MTB Bouw, een bouwbedrijf uit Enschede. We richten ons op één ding: mensen helpen de juiste kozijnen te kiezen, met een voorstel dat ze begrijpen."
+        title="De mensen achter Kozijnstudio"
+        lead="Kozijnstudio is ontstaan vanuit MTB Bouw, een bouwbedrijf uit Enschede. We richten ons op één ding: mensen helpen de juiste kozijnen te kiezen, met een voorstel dat ze begrijpen."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Over ons" }]}
-        actions={<Button href="/offerte">Vraag een voorstel</Button>}
+        actions={<Button href="/offerte">Plan een adviesgesprek</Button>}
       />
 
       <Section>
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Ons verhaal</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Ontstaan op de bouwplaats</h2>
+            <h2 className="mt-4 text-h2 text-ink">Ontstaan op de bouwplaats</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Bij verbouwingen van MTB Bouw zagen we het vaak: mensen met een kozijnofferte waar ze weinig van begrepen.
               Posten zonder omschrijving, montage die er later bij kwam, en geen idee of de prijs redelijk was.
             </p>
             <p className="mt-4 leading-relaxed text-ink/70">
-              Daarom begonnen we De Kozijnstudio: kozijnen leveren en monteren met een voorstel waarin elk onderdeel apart
+              Daarom begonnen we Kozijnstudio: kozijnen leveren en monteren met een voorstel waarin elk onderdeel apart
               staat. Zo zie je wat je krijgt, en kun je ons eerlijk vergelijken met een andere aanbieder.
             </p>
             {MODULES.aanbrengbonus && (
@@ -71,7 +72,7 @@ export default function OverOnsPage() {
           </div>
           <div>
             <Eyebrow>Waar we voor staan</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Hoe we werken</h2>
+            <h2 className="mt-4 text-h2 text-ink">Hoe we werken</h2>
             <FeatureList className="mt-6" items={uitgangspunten} />
             <p className="mt-6 text-sm text-ink/70">
               <Link href="/werkwijze" className={link}>
@@ -86,9 +87,9 @@ export default function OverOnsPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>MTB Bouw</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Hoe we samenhangen met MTB Bouw</h2>
+            <h2 className="mt-4 text-h2 text-ink">Hoe we samenhangen met MTB Bouw</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
-              De Kozijnstudio is een handelsnaam van {company.entiteit}. MTB Bouw is het bouwbedrijf voor verbouw, renovatie
+              De Kozijnstudio is een handelsnaam van {zinEinde(company.entiteit)} MTB Bouw is het bouwbedrijf voor verbouw, renovatie
               en aan- en uitbouw. Is er bij je nieuwe kozijnen bouwkundig werk nodig, zoals een grotere opening, een nieuwe
               latei of metselwerk, dan doet MTB Bouw dat werk, in dezelfde planning.
             </p>
@@ -101,8 +102,8 @@ export default function OverOnsPage() {
               </Button>
             </div>
           </div>
-          <div className="rounded-card border border-mist bg-paper p-7">
-            <h2 className="text-xl text-ink">Je aanspreekpunt</h2>
+          <div className="border border-border bg-surface p-7">
+            <h2 className="text-h3 text-ink">Je aanspreekpunt</h2>
             <dl className="mt-4 space-y-3 text-sm">
               <div>
                 <dt className="font-medium text-ink">Telefoon</dt>
@@ -110,7 +111,7 @@ export default function OverOnsPage() {
                   <ContactLink kind="phone" location="over-ons" className={link}>
                     {company.telefoon}
                   </ContactLink>{" "}
-                  <span className="text-ink/60">({company.openingstijden})</span>
+                  <span className="text-muted">({company.openingstijden})</span>
                 </dd>
               </div>
               <div>
@@ -130,7 +131,7 @@ export default function OverOnsPage() {
               <div>
                 <dt className="font-medium text-ink">Bedrijfsgegevens</dt>
                 <dd className="text-ink/75">
-                  {company.naam} is een handelsnaam van {company.entiteit}, KvK {company.kvk}.
+                  {company.handelsnaam} is een handelsnaam van {company.entiteit}, KvK {company.kvk}.
                 </dd>
               </div>
             </dl>
@@ -141,7 +142,7 @@ export default function OverOnsPage() {
       <Section>
         <Container width="narrow">
           <Eyebrow>Werkgebied</Eyebrow>
-          <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Vanuit Enschede, in Twente</h2>
+          <h2 className="mt-4 text-h2 text-ink">Vanuit Enschede, in Twente</h2>
           <p className="mt-4 leading-relaxed text-ink/70">
             We werken vanuit Enschede, in de stad zelf en in de rest van Twente. Twijfel je of jouw adres erbij hoort?{" "}
             <Link href="/werkgebied" className={link}>
@@ -157,7 +158,7 @@ export default function OverOnsPage() {
         lead="Vertel ons over je woning en je plannen. We denken graag met je mee."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/contact" variant="light">
               Neem contact op
             </Button>

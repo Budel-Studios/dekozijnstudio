@@ -6,7 +6,10 @@ import { FeatureList } from "@/components/ui/feature-list";
 import { FAQ } from "@/components/ui/faq";
 import { MateriaalSectie } from "@/components/kozijnen/materiaal-sectie";
 import { CtaBlok } from "@/components/kozijnen/cta-blok";
+import { TwenteMapFigure } from "@/components/twente-map/twente-map-figure";
+import { TwenteMapSvg } from "@/components/twente-map/twente-map-svg";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
+import { mapPlaces } from "@/lib/werkgebied-kaart";
 import { REGIO_PAGINAS, regioPad, type RegioPagina } from "@/data/regio";
 
 /** Material cards: trade-offs, no brand promises or performance claims. */
@@ -34,7 +37,7 @@ const MATERIALEN = [
   },
 ];
 
-const chipClass = "border border-mist bg-paper px-3 py-1.5 text-sm text-ink/70";
+const chipClass = "border border-border bg-surface px-3 py-1.5 text-sm text-ink/70";
 
 /**
  * Shared template for the werkgebied pages: the regio hub (/werkgebied) and
@@ -62,8 +65,21 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
 
   // Chips that have their own page become internal links
   // (e.g. "Hengelo" on the hub → /werkgebied/hengelo).
-  const paginaPad = new Map(
-    REGIO_PAGINAS.filter((r) => r.slug !== data.slug).map((r) => [r.naam, regioPad(r)]),
+  const paginaPad = new Map<string, string>([
+    // Enschede is served by the homepage.
+    ...(data.slug === "enschede" ? [] : ([["Enschede", "/"]] as Array<[string, string]>)),
+    ...REGIO_PAGINAS.filter((r) => r.slug !== data.slug).map((r): [string, string] => [r.naam, regioPad(r)]),
+  ]);
+
+  // Twente map in the hero: the hub tours the places, a place page lights up its own municipality.
+  const places = mapPlaces();
+  const kaart = (
+    <TwenteMapFigure
+      svg={<TwenteMapSvg places={places} activeSlug={isHub ? null : data.slug} currentHref={pad} />}
+      places={places}
+      defaultActive={isHub ? null : data.slug}
+      tour={isHub}
+    />
   );
 
   return (
@@ -82,12 +98,13 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
         )}
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/kosten" variant="secondary">
               Bekijk wat het kost
             </Button>
           </>
         }
+        media={kaart}
       />
 
       {/* Points of attention + service area */}
@@ -102,7 +119,7 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
         <div className="grid gap-10 lg:grid-cols-2">
           <FeatureList items={data.lokaleUsps} />
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-wood">
+            <p className="label-caps text-muted">
               {isHub ? "Plaatsen in ons werkgebied" : "Wijken en plaatsen"}
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -113,7 +130,7 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
                     {href ? (
                       <Link
                         href={href}
-                        className={`${chipClass} inline-block underline decoration-mist underline-offset-4 transition-colors hover:border-forest hover:text-forest`}
+                        className={`${chipClass} inline-block underline decoration-border underline-offset-4 transition-colors hover:border-accent-ink hover:text-accent-ink`}
                       >
                         {plaats}
                       </Link>
@@ -125,11 +142,11 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
               })}
             </ul>
             {!isHub && (
-              <p className="mt-6 text-sm leading-relaxed text-ink/65">
+              <p className="mt-6 text-sm leading-relaxed text-muted">
                 {data.naam} is geen vestiging maar hoort bij ons werkgebied.{" "}
                 <Link
                   href={hubPad}
-                  className="font-medium text-forest underline underline-offset-2"
+                  className="font-medium text-accent-ink underline underline-offset-2"
                 >
                   Bekijk het hele werkgebied
                 </Link>
@@ -178,13 +195,13 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
       >
         <div className="max-w-3xl space-y-4">
           {data.lokaleContext.map((alinea, i) => (
-            <p key={i} className="leading-relaxed text-ink/65">
+            <p key={i} className="leading-relaxed text-muted">
               {alinea}
             </p>
           ))}
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button href="/kozijnen-vervangen" variant="secondary" size="sm">
+          <Button href="/#zo-gaat-het" variant="secondary" size="sm">
             Zo gaat kozijnen vervangen
           </Button>
           <Button href="/montage" variant="secondary" size="sm">
@@ -211,8 +228,8 @@ export function RegioPaginaTemplate({ data }: { data: RegioPagina }) {
         lead="Vertel ons over je woning en je wensen; foto's helpen, maar zijn niet verplicht. We nemen contact met je op om de volgende stap te bespreken."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
-            <Button href="/kosten" variant="secondary">
+            <Button href="/offerte">Plan een adviesgesprek</Button>
+            <Button href="/kosten" variant="light">
               Bekijk wat het kost
             </Button>
           </>

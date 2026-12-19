@@ -12,13 +12,13 @@ import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { MODULES } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  absoluteTitle: "Contact met De Kozijnstudio in Enschede",
+  absoluteTitle: "Contact met Kozijnstudio in Enschede",
   description:
-    "Een vraag over kozijnen in Enschede of Twente? Neem contact op met De Kozijnstudio of stuur informatie over jouw woning en wensen.",
+    "Een vraag over kozijnen in Enschede of Twente? Neem contact op met Kozijnstudio of stuur informatie over jouw woning en wensen.",
   path: "/contact",
 });
 
-const link = "font-medium text-forest underline underline-offset-2 hover:no-underline";
+const link = "font-medium text-accent-ink underline underline-offset-2 hover:no-underline";
 
 export default function ContactPage() {
   const reactietermijn = feit("reactietermijn");
@@ -32,7 +32,7 @@ export default function ContactPage() {
       />
       <PageHero
         eyebrow="Contact"
-        title="Neem contact op met De Kozijnstudio"
+        title="Neem contact op met Kozijnstudio"
         lead={`Een vraag over kozijnen, materialen, subsidie of ons werkgebied? Bel, mail of app ons.${reactietermijn ? ` ${reactietermijn}.` : ""}`}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
@@ -41,30 +41,30 @@ export default function ContactPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Direct contact</Eyebrow>
-            <h2 className="mb-6 mt-4 text-2xl text-ink">Bellen, mailen of appen</h2>
+            <h2 className="mb-6 mt-4 text-h3 text-ink">Bellen, mailen of appen</h2>
             <div className="space-y-4">
-              <div className="rounded-card border border-mist bg-paper-soft p-5">
-                <p className="text-xs font-semibold uppercase tracking-widest text-ink/60">Telefoon</p>
+              <div className="border border-border bg-bg p-5">
+                <p className="label-caps text-muted">Telefoon</p>
                 <p className="mt-1 font-medium text-ink">
-                  <ContactLink kind="phone" location="contact" className="hover:text-forest">
+                  <ContactLink kind="phone" location="contact" className="hover:text-accent-ink">
                     {company.telefoon}
                   </ContactLink>
                 </p>
-                <p className="mt-1 text-sm text-ink/65">Bereikbaar {company.openingstijden}</p>
+                <p className="mt-1 text-sm text-muted">Bereikbaar {company.openingstijden}</p>
               </div>
-              <div className="rounded-card border border-mist bg-paper-soft p-5">
-                <p className="text-xs font-semibold uppercase tracking-widest text-ink/60">WhatsApp</p>
+              <div className="border border-border bg-bg p-5">
+                <p className="label-caps text-muted">WhatsApp</p>
                 <p className="mt-1 font-medium text-ink">
-                  <ContactLink kind="whatsapp" location="contact" className="hover:text-forest">
+                  <ContactLink kind="whatsapp" location="contact" className="hover:text-accent-ink">
                     {company.whatsapp}
                   </ContactLink>
                 </p>
-                <p className="mt-1 text-sm text-ink/65">Handig om foto&apos;s van je huidige kozijnen te sturen</p>
+                <p className="mt-1 text-sm text-muted">Handig om foto&apos;s van je huidige kozijnen te sturen</p>
               </div>
-              <div className="rounded-card border border-mist bg-paper-soft p-5">
-                <p className="text-xs font-semibold uppercase tracking-widest text-ink/60">E-mail</p>
+              <div className="border border-border bg-bg p-5">
+                <p className="label-caps text-muted">E-mail</p>
                 <p className="mt-1 font-medium text-ink">
-                  <a href={`mailto:${company.email}`} className="hover:text-forest">
+                  <a href={`mailto:${company.email}`} className="hover:text-accent-ink">
                     {company.email}
                   </a>
                 </p>
@@ -74,13 +74,13 @@ export default function ContactPage() {
 
           <div>
             <Eyebrow>Een voorstel?</Eyebrow>
-            <h2 className="mb-6 mt-4 text-2xl text-ink">Stuur je wensen in één keer</h2>
+            <h2 className="mb-6 mt-4 text-h3 text-ink">Stuur je wensen in één keer</h2>
             <p className="leading-relaxed text-ink/70">
               Wil je een voorstel voor nieuwe kozijnen? Via het aanvraagformulier geef je in drie korte stappen je wensen,
               je situatie en je contactgegevens door. Foto&apos;s kun je meesturen.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/offerte">Vraag een voorstel</Button>
+              <Button href="/offerte">Plan een adviesgesprek</Button>
               {MODULES.configurator && (
                 <Button href="/configurator" variant="secondary">
                   Naar de configurator
@@ -88,8 +88,8 @@ export default function ContactPage() {
               )}
             </div>
 
-            <div className="mt-10 rounded-card border border-mist bg-paper p-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-ink/60">Adres</p>
+            <div className="mt-10 border border-border bg-surface p-6">
+              <p className="label-caps text-muted">Adres</p>
               <p className="mt-2 font-medium text-ink">
                 {company.naam}
                 <br />
@@ -102,7 +102,7 @@ export default function ContactPage() {
                 Bouw.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-ink/70">
-                {company.naam} is een handelsnaam van {company.entiteit} · KvK {company.kvk}
+                {company.handelsnaam} is een handelsnaam van {company.entiteit} · KvK {company.kvk}
               </p>
             </div>
 

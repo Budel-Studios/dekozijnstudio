@@ -26,9 +26,9 @@ export function MateriaalSectie({
     <Section id={id} tone={tone}>
       <Container>
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 className="mt-4 text-2xl text-ink sm:text-3xl">{titel}</h2>
+        <h2 className="mt-4 text-h2 text-ink">{titel}</h2>
         {intro && (
-          <p className="mt-4 max-w-3xl leading-relaxed text-ink/65">{intro}</p>
+          <p className="mt-4 max-w-3xl leading-relaxed text-muted">{intro}</p>
         )}
         {children && <div className="mt-8">{children}</div>}
       </Container>

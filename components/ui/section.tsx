@@ -4,14 +4,15 @@ import { cn } from "@/lib/utils";
 type Tone = "paper" | "soft" | "ink";
 
 const tones: Record<Tone, string> = {
-  paper: "bg-paper text-ink",
-  soft: "bg-paper-soft text-ink",
-  ink: "bg-ink text-paper",
+  paper: "border-t border-border bg-bg text-ink",
+  soft: "border-t border-border bg-bg text-ink",
+  ink: "bg-dark text-on-dark",
 };
 
 /**
  * Vertical rhythm wrapper for page sections.
- * `tone` switches the background; `as` allows semantic tags (section/header/...).
+ * Light sections share one off-white and are split by a thin line; "ink" is the dark
+ * closing section (one per page). `tone` switches the background; `as` allows semantic tags (section/header/...).
  */
 export function Section({
   children,
@@ -27,7 +28,11 @@ export function Section({
   id?: string;
 }) {
   return (
-    <Tag id={id} className={cn("py-16 sm:py-20 lg:py-24", tones[tone], className)}>
+    <Tag
+      id={id}
+      data-tone={tone === "ink" ? "dark" : undefined}
+      className={cn("py-section", tones[tone], className)}
+    >
       {children}
     </Tag>
   );

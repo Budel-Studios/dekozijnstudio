@@ -8,14 +8,14 @@ import type { Metadata } from "next";
  * each page must carry the full set.
  *
  * `title` is the page part only; the root layout template appends
- * " | De Kozijnstudio". Pass `absoluteTitle` to set the full title yourself.
+ * " | Kozijnstudio". Pass `absoluteTitle` to set the full title yourself.
  */
 
 export const DEFAULT_OG_IMAGE = {
-  url: "/og/default.png",
+  url: "/og/default.jpg",
   width: 1200,
   height: 630,
-  alt: "De Kozijnstudio — kozijnen in Enschede en Twente",
+  alt: "Kozijnstudio — kozijnen in Enschede en Twente",
 };
 
 export function pageMetadata({
@@ -34,7 +34,7 @@ export function pageMetadata({
   noindex?: boolean;
   type?: "website" | "article";
 }): Metadata {
-  const fullTitle = absoluteTitle ?? `${title} | De Kozijnstudio`;
+  const fullTitle = absoluteTitle ?? `${title} | Kozijnstudio`;
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
@@ -43,7 +43,7 @@ export function pageMetadata({
       title: fullTitle,
       description,
       url: path,
-      siteName: "De Kozijnstudio",
+      siteName: "Kozijnstudio",
       locale: "nl_NL",
       type,
       images: [DEFAULT_OG_IMAGE],

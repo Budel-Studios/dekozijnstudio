@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { PageHero } from "@/components/ui/page-hero";
+import { MateriaalBeeld } from "@/components/materiaal-beeld";
+import { inspiratieBeelden } from "@/data/inspiratie";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { FeatureList } from "@/components/ui/feature-list";
@@ -18,7 +20,7 @@ export const metadata = pageMetadata({
   path: "/aluminium-kozijnen",
 });
 
-const link = "font-medium text-forest underline underline-offset-2";
+const link = "font-medium text-accent-ink underline underline-offset-2";
 
 const pastBij = [
   "Een moderne woning of verbouwing met een strakke gevel",
@@ -113,9 +115,10 @@ export default function AluminiumKozijnenPage() {
           { label: "Kozijnen", href: "/kozijnen" },
           { label: "Aluminium kozijnen" },
         ]}
+        media={<MateriaalBeeld beeld={inspiratieBeelden.aluminium} />}
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/kosten" variant="secondary">
               Bekijk de prijsopbouw
             </Button>
@@ -128,15 +131,15 @@ export default function AluminiumKozijnenPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Toepassing</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Wanneer past aluminium bij je woning?</h2>
+            <h2 className="mt-4 text-h2 text-ink">Wanneer past aluminium bij je woning?</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Aluminium is sterk in verhouding tot het gewicht. Daardoor kunnen de profielen smaller blijven dan bij hout
               of kunststof, ook bij grote ramen en puien. Aluminium past vooral bij:
             </p>
             <FeatureList items={pastBij} className="mt-6" />
           </div>
-          <div className="rounded-card border border-mist bg-paper-soft p-7">
-            <h2 className="text-xl text-ink">Wanneer een ander materiaal logischer is</h2>
+          <div className="border border-border bg-bg p-7">
+            <h2 className="text-h3 text-ink">Wanneer een ander materiaal logischer is</h2>
             <p className="mt-3 leading-relaxed text-ink/70">
               Bij een klassieke woning met traditionele profilering past hout vaak beter. Weegt het budget zwaar en wil
               je weinig onderhoud, dan is kunststof een logische keuze. Bij gewone raamformaten is het verschil in
@@ -168,7 +171,7 @@ export default function AluminiumKozijnenPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Indeling</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Indeling en zichtlijnen</h2>
+            <h2 className="mt-4 text-h2 text-ink">Indeling en zichtlijnen</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Bij aluminium gaat het vaak om de zichtlijnen: hoe breed de stijlen en dorpels zijn, en hoe het glas
               verdeeld is. Een slank systeem laat meer glas over, maar elke tussenstijl blijft zichtbaar. Denk daarom
@@ -190,7 +193,7 @@ export default function AluminiumKozijnenPage() {
           </div>
           <div>
             <Eyebrow>Systeem</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Slank of zwaarder geïsoleerd</h2>
+            <h2 className="mt-4 text-h2 text-ink">Slank of zwaarder geïsoleerd</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Aluminium systemen verschillen in zichtbreedte en inbouwdiepte. Een smaller profiel geeft een lichtere
               uitstraling. Een dieper profiel biedt meer ruimte voor isolatie en voor zwaarder glas. Wat bij jouw woning
@@ -212,7 +215,7 @@ export default function AluminiumKozijnenPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Afwerking</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Coating en kleur</h2>
+            <h2 className="mt-4 text-h2 text-ink">Coating en kleur</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Aluminium wordt gecoat of geanodiseerd. Een poedercoating kan in veel kleuren, glad of met een structuur.
               Anodiseren geeft een metaalachtige uitstraling. Bij veel systemen kan de binnenkant een andere kleur krijgen
@@ -225,7 +228,7 @@ export default function AluminiumKozijnenPage() {
           </div>
           <div>
             <Eyebrow>Onderhoud</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Weinig onderhoud, wel aandacht</h2>
+            <h2 className="mt-4 text-h2 text-ink">Weinig onderhoud, wel aandacht</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Aluminium hoeft niet geschilderd te worden. Wel houd je de coating schoon, zodat vuil en zout er niet op
               blijven zitten. Het hang- en sluitwerk heeft af en toe wat smeermiddel nodig en de rubbers moeten soepel
@@ -244,7 +247,7 @@ export default function AluminiumKozijnenPage() {
       <Section tone="soft">
         <Container width="narrow">
           <Eyebrow>Glas</Eyebrow>
-          <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Glas in een aluminium kozijn</h2>
+          <h2 className="mt-4 text-h2 text-ink">Glas in een aluminium kozijn</h2>
           <p className="mt-4 leading-relaxed text-ink/70">
             Omdat aluminium kozijnen vaak grote glasvlakken hebben, telt het glas extra mee: voor de isolatie, het
             gewicht en de veiligheid. Bij grote of laag geplaatste ruiten kan veiligheidsglas nodig zijn. Triple glas
@@ -267,7 +270,7 @@ export default function AluminiumKozijnenPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Prijs</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Wat de prijs van een aluminium kozijn bepaalt</h2>
+            <h2 className="mt-4 text-h2 text-ink">Wat de prijs van een aluminium kozijn bepaalt</h2>
             <FeatureList items={prijsfactoren} className="mt-6" />
             <p className="mt-6 leading-relaxed text-ink/70">
               <Link href="/kosten" className={link}>
@@ -277,7 +280,7 @@ export default function AluminiumKozijnenPage() {
           </div>
           <div>
             <Eyebrow>Plaatsing</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Aandachtspunten bij het plaatsen</h2>
+            <h2 className="mt-4 text-h2 text-ink">Aandachtspunten bij het plaatsen</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               Grote aluminium elementen zijn zwaar en vragen een goede voorbereiding. Hoe bereikbaar is de gevel, past
               het element door de straat of de tuin, en is er een hulpmiddel nodig? Ook de aansluiting van de drempel op
@@ -294,7 +297,7 @@ export default function AluminiumKozijnenPage() {
                 </Link>
               </li>
               <li>
-                <Link href="/kozijnen-vervangen" className={link}>
+                <Link href="/#zo-gaat-het" className={link}>
                   Hoe kozijnen vervangen in zijn werk gaat
                 </Link>
               </li>
@@ -312,7 +315,7 @@ export default function AluminiumKozijnenPage() {
       <Section tone="soft">
         <Container width="narrow">
           <Eyebrow>Vragen</Eyebrow>
-          <h2 className="mb-8 mt-4 text-2xl text-ink sm:text-3xl">Vragen over aluminium kozijnen</h2>
+          <h2 className="mb-8 mt-4 text-h2 text-ink">Vragen over aluminium kozijnen</h2>
           <FAQ items={vragen} />
         </Container>
       </Section>
@@ -322,7 +325,7 @@ export default function AluminiumKozijnenPage() {
         lead="Vertel ons wat je wilt en stuur gerust foto's van de gevel mee. Je krijgt een voorstel met systeem, glas, afwerking en montage per onderdeel."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href="/kozijnen" variant="light">
               Vergelijk de materialen
             </Button>

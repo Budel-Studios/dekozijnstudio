@@ -19,6 +19,7 @@ import {
   situatieSchema,
   summarize,
   wensSchema,
+  type VoorstelPrefill,
 } from "@/lib/offerte-schema";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
@@ -63,7 +64,7 @@ const initial: FormState = {
 };
 
 const inputClass =
-  "w-full rounded-xl border border-mist bg-paper px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-ink/40 focus:border-forest focus:ring-2 focus:ring-forest/15 aria-[invalid=true]:border-red-500 sm:text-sm";
+  "min-h-12 w-full rounded-sm border border-border-strong bg-surface px-4 py-3 text-[1rem] leading-normal text-ink transition-colors placeholder:text-muted hover:border-ink aria-[invalid=true]:border-2 aria-[invalid=true]:border-error";
 
 /** Resize + re-encode a photo in the browser so uploads stay small. */
 async function compress(file: File): Promise<File> {
@@ -80,6 +81,16 @@ async function compress(file: File): Promise<File> {
   return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
 }
 
+/** Fills only empty answers, so a prefill link never overwrites a visitor's choice. */
+function applyPrefill(d: FormState, p?: VoorstelPrefill): FormState {
+  if (!p) return d;
+  return {
+    ...d,
+    wat: d.wat.length === 0 && p.wat?.length ? p.wat : d.wat,
+    situatie: !d.situatie && p.situatie ? p.situatie : d.situatie,
+  };
+}
+
 function issuesToErrors(issues: { path: PropertyKey[]; message: string }[]): Errors {
   const out: Errors = {};
   for (const issue of issues) {
@@ -90,17 +101,20 @@ function issuesToErrors(issues: { path: PropertyKey[]; message: string }[]): Err
 }
 
 /**
- * "Vraag een voorstel" — three short steps (wens, situatie, contact).
+ * "Plan een adviesgesprek" — three short steps (wens, situatie, contact).
  * variant "page": inline card on /offerte, success → /bedankt.
  * variant "drawer": fills the slide-over panel (AanvraagDrawer) with a fixed
  * progress header, scrolling body and a sticky footer; success → onSuccess().
  */
 export function VoorstelForm({
   variant = "page",
+  prefill,
   onSuccess,
   footerExtra,
 }: {
   variant?: "page" | "drawer";
+  /** Answers for step 1 from the link that opened the form; only fills empty fields. */
+  prefill?: VoorstelPrefill;
   onSuccess?: () => void;
   footerExtra?: ReactNode;
 } = {}) {
@@ -110,7 +124,13 @@ export function VoorstelForm({
   const uid = useId();
   const fid = (name: string) => `${uid}${name}`;
   const [step, setStep] = useState(0);
-  const [data, setData] = useState<FormState>(initial);
+  const [data, setData] = useState<FormState>(() => applyPrefill(initial, prefill));
+  // A new prefill (the panel was opened from another link) fills empty answers.
+  const [appliedPrefill, setAppliedPrefill] = useState(prefill);
+  if (prefill !== appliedPrefill) {
+    setAppliedPrefill(prefill);
+    setData((d) => applyPrefill(d, prefill));
+  }
   const [fotos, setFotos] = useState<Foto[]>([]);
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -118,7 +138,28 @@ export function VoorstelForm({
   const [processing, setProcessing] = useState(false);
   const started = useRef(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const submitErrorRef = useRef<HTMLParagraphElement>(null);
   const firstRender = useRef(true);
+  const [errorTick, setErrorTick] = useState(0);
+
+  // After a failed "Volgende"/submit: focus the first invalid field (its error
+  // is linked via aria-describedby, so screen readers announce it) and bring
+  // it into view inside the scrolling panel body.
+  useEffect(() => {
+    if (!errorTick) return;
+    const el = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "center" });
+  }, [errorTick]);
+
+  // A failed submit: move focus to the message so it is read out and visible.
+  useEffect(() => {
+    if (!submitError) return;
+    submitErrorRef.current?.focus({ preventScroll: true });
+    submitErrorRef.current?.scrollIntoView({ block: "nearest" });
+  }, [submitError]);
 
   useEffect(() => {
     if (firstRender.current) {
@@ -153,7 +194,9 @@ export function VoorstelForm({
       errs.email = "Vul een e-mailadres of telefoonnummer in, zodat we je kunnen bereiken.";
     }
     setErrors(errs);
-    return Object.keys(errs).length === 0;
+    const ok = Object.keys(errs).length === 0;
+    if (!ok) setErrorTick((t) => t + 1);
+    return ok;
   }
 
   function next() {
@@ -267,15 +310,15 @@ export function VoorstelForm({
   }
 
   const progress = drawer ? (
-    <div className="border-b border-mist px-6 pb-5">
+    <div className="border-b border-border px-6 pb-5">
       <p className="sr-only">
         Stap {step + 1} van {STEPS.length}: {STEPS[step]}
       </p>
       <ol className="flex gap-2" aria-hidden>
         {STEPS.map((label, i) => (
           <li key={label} className="flex-1">
-            <div className={cn("h-1.5 rounded-full transition-colors duration-300", i <= step ? "bg-lime" : "bg-mist")} />
-            <span className={cn("mt-1.5 block text-[11px] font-medium", i === step ? "text-ink" : "text-ink/50")}>
+            <div className={cn("h-1 transition-colors duration-300", i <= step ? "bg-accent" : "bg-border")} />
+            <span className={cn("mt-1.5 block text-sm", i === step ? "text-ink" : "text-muted")}>
               {label}
             </span>
           </li>
@@ -285,24 +328,25 @@ export function VoorstelForm({
   ) : (
     <div className="mb-8">
       <div className="flex items-center justify-between">
-        <p className="text-xs font-semibold uppercase tracking-widest text-wood">
+        <p className="label-caps text-muted">
           Stap {step + 1} van {STEPS.length}
         </p>
-        <p className="text-xs text-ink/55">{STEPS[step]}</p>
+        <p className="text-sm text-muted">{STEPS[step]}</p>
       </div>
       <div className="mt-2.5 flex gap-1.5" aria-hidden>
         {STEPS.map((_, i) => (
-          <div key={i} className={cn("h-1.5 flex-1 rounded-full", i <= step ? "bg-lime" : "bg-mist")} />
+          <div key={i} className={cn("h-1 flex-1", i <= step ? "bg-accent" : "bg-border")} />
         ))}
       </div>
     </div>
   );
 
   return (
-    <div className={drawer ? "flex min-h-0 flex-1 flex-col" : "rounded-card border border-mist bg-paper p-6 sm:p-8"}>
+    <div className={drawer ? "flex min-h-0 flex-1 flex-col" : "border border-border bg-surface p-6 sm:p-8"}>
       {progress}
 
       <form
+        ref={formRef}
         className={drawer ? "flex min-h-0 flex-1 flex-col" : undefined}
         noValidate
         onSubmit={(e) => {
@@ -316,7 +360,7 @@ export function VoorstelForm({
           <div>
             <StepHeading ref={headingRef} title="Waar gaat je vraag over?" hint="Twijfel je nog? Kies 'weet ik nog niet', dan denken we mee." />
             <fieldset>
-              <legend className="mb-3 text-sm font-medium text-ink">Waarover (meerdere mogelijk)</legend>
+              <legend className="mb-3 text-[1rem] font-semibold text-ink">Waarover (meerdere mogelijk)</legend>
               <div className={drawer ? "grid gap-2.5" : "grid gap-3 sm:grid-cols-3"}>
                 {WAT_OPTIONS.map((opt) => {
                   const checked = data.wat.includes(opt.value);
@@ -327,6 +371,8 @@ export function VoorstelForm({
                       name="wat"
                       checked={checked}
                       label={opt.label}
+                      invalid={!!errors.wat}
+                      describedBy={errors.wat ? `err-${fid("wat")}` : undefined}
                       onChange={() =>
                         set("wat", checked ? data.wat.filter((v) => v !== opt.value) : [...data.wat, opt.value])
                       }
@@ -337,7 +383,7 @@ export function VoorstelForm({
               <FieldError id={`err-${fid("wat")}`} message={errors.wat} />
             </fieldset>
             <fieldset className="mt-7">
-              <legend className="mb-3 text-sm font-medium text-ink">Wat is je situatie?</legend>
+              <legend className="mb-3 text-[1rem] font-semibold text-ink">Wat is je situatie?</legend>
               <div className={drawer ? "grid gap-2.5" : "grid gap-3 sm:grid-cols-3"}>
                 {SITUATIE_OPTIONS.map((opt) => (
                   <ChoiceCard
@@ -346,27 +392,13 @@ export function VoorstelForm({
                     name="situatie"
                     checked={data.situatie === opt.value}
                     label={opt.label}
+                    invalid={!!errors.situatie}
+                    describedBy={errors.situatie ? `err-${fid("situatie")}` : undefined}
                     onChange={() => set("situatie", opt.value)}
                   />
                 ))}
               </div>
               <FieldError id={`err-${fid("situatie")}`} message={errors.situatie} />
-            </fieldset>
-            <fieldset className="mt-7">
-              <legend className="mb-3 text-sm font-medium text-ink">Welk materiaal heb je in gedachten?</legend>
-              <div className={drawer ? "grid grid-cols-2 gap-2.5" : "grid gap-3 sm:grid-cols-4"}>
-                {MATERIAAL_OPTIONS.map((opt) => (
-                  <ChoiceCard
-                    key={opt.value}
-                    type="radio"
-                    name="materiaal"
-                    checked={data.materiaal === opt.value}
-                    label={opt.label}
-                    onChange={() => set("materiaal", opt.value)}
-                  />
-                ))}
-              </div>
-              <FieldError id={`err-${fid("materiaal")}`} message={errors.materiaal} />
             </fieldset>
           </div>
         )}
@@ -378,6 +410,24 @@ export function VoorstelForm({
               title="Vertel iets over je woning"
               hint="Foto's en maten zijn niet verplicht, maar helpen ons om gericht te reageren."
             />
+            <fieldset className="mb-6">
+              <legend className="mb-3 text-[1rem] font-semibold text-ink">Welk materiaal heb je in gedachten?</legend>
+              <div className={drawer ? "grid grid-cols-2 gap-2.5" : "grid gap-3 sm:grid-cols-4"}>
+                {MATERIAAL_OPTIONS.map((opt) => (
+                  <ChoiceCard
+                    key={opt.value}
+                    type="radio"
+                    name="materiaal"
+                    checked={data.materiaal === opt.value}
+                    label={opt.label}
+                    invalid={!!errors.materiaal}
+                    describedBy={errors.materiaal ? `err-${fid("materiaal")}` : undefined}
+                    onChange={() => set("materiaal", opt.value)}
+                  />
+                ))}
+              </div>
+              <FieldError id={`err-${fid("materiaal")}`} message={errors.materiaal} />
+            </fieldset>
             <div className={drawer ? "grid gap-5" : "grid gap-5 sm:grid-cols-2"}>
               <Field label="Woonplaats of postcode" htmlFor={fid("locatie")} error={errors.locatie}>
                 <input
@@ -411,29 +461,29 @@ export function VoorstelForm({
             </div>
 
             <div className="mt-6">
-              <p className="text-sm font-medium text-ink" id={fid("fotos-label")}>
+              <p className="text-[1rem] font-semibold text-ink" id={fid("fotos-label")}>
                 Foto&apos;s (optioneel)
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-ink/55">
+              <p className="mt-1 text-sm leading-relaxed text-muted">
                 {`Bijvoorbeeld de gevel en de kozijnen van binnen. Maximaal ${FOTO_LIMIETEN.maxAantal} foto's. We gebruiken ze alleen om je aanvraag te beoordelen; ze worden niet gepubliceerd.`}
               </p>
               <div className="mt-3 flex flex-wrap gap-3">
                 {fotos.map((f) => (
-                  <div key={f.id} className="relative size-24 overflow-hidden rounded-xl border border-mist">
+                  <div key={f.id} className="relative size-24 overflow-hidden border border-border">
                     {/* eslint-disable-next-line @next/next/no-img-element -- local preview of a user file */}
                     <img src={f.url} alt="Gekozen foto" className="size-full object-cover" />
                     <button
                       type="button"
                       onClick={() => removeFoto(f.id)}
                       aria-label="Foto verwijderen"
-                      className="absolute right-1 top-1 grid size-7 place-items-center rounded-full bg-ink/80 text-paper hover:bg-ink"
+                      className="absolute right-1 top-1 grid size-7 place-items-center bg-dark/80 text-on-dark hover:bg-dark"
                     >
                       <CloseIcon className="size-3.5" />
                     </button>
                   </div>
                 ))}
                 {fotos.length < FOTO_LIMIETEN.maxAantal && (
-                  <label className="grid size-24 cursor-pointer place-items-center rounded-xl border border-dashed border-ink/25 text-center text-xs text-ink/60 hover:border-forest hover:text-forest focus-within:ring-2 focus-within:ring-forest/30">
+                  <label className="grid size-24 cursor-pointer place-items-center rounded-sm border border-dashed border-border-strong bg-surface text-center text-sm text-ink hover:border-ink has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-ink">
                     <span>{processing ? "Bezig…" : "+ Foto toevoegen"}</span>
                     <input
                       type="file"
@@ -464,7 +514,7 @@ export function VoorstelForm({
                   placeholder="Bijvoorbeeld: drie ramen aan de voorkant, ongeveer 120 bij 150 cm, en een achterdeur."
                 />
               </Field>
-              <p className="mt-1.5 text-xs text-ink/55">
+              <p className="mt-1.5 text-sm text-muted">
                 Globale maten zijn nog geen productiematen. Voordat er iets besteld wordt, meten we bij je thuis in.
               </p>
             </div>
@@ -475,7 +525,7 @@ export function VoorstelForm({
           <div>
             <StepHeading ref={headingRef} title="Hoe kunnen we je bereiken?" hint="Een e-mailadres of telefoonnummer is genoeg." />
             <div className={drawer ? "grid gap-5" : "grid gap-5 sm:grid-cols-2"}>
-              <Field label="Naam" htmlFor={fid("naam")} error={errors.naam} className="sm:col-span-2">
+              <Field label="Naam" htmlFor={fid("naam")} error={errors.naam} className={drawer ? undefined : "sm:col-span-2"}>
                 <input
                   id={fid("naam")}
                   className={inputClass}
@@ -555,10 +605,10 @@ export function VoorstelForm({
             </div>
 
             <div className="mt-6">
-              <label className="flex items-start gap-3 text-sm text-ink/75">
+              <label className="flex items-start gap-3 text-[1rem] leading-normal text-ink">
                 <input
                   type="checkbox"
-                  className="mt-0.5 size-4 accent-forest"
+                  className="mt-0.5 size-5 shrink-0 accent-accent-ink"
                   checked={data.privacyAkkoord}
                   onChange={(e) => set("privacyAkkoord", e.target.checked)}
                   aria-invalid={!!errors.privacyAkkoord}
@@ -566,7 +616,7 @@ export function VoorstelForm({
                 />
                 <span>
                   Ik ga akkoord met de{" "}
-                  <Link href="/privacy" className="underline underline-offset-2 hover:text-forest">
+                  <Link href="/privacy" className="underline underline-offset-2 hover:text-accent-ink">
                     privacyverklaring
                   </Link>
                   . We gebruiken je gegevens alleen om op je aanvraag te reageren.
@@ -578,14 +628,19 @@ export function VoorstelForm({
         )}
 
         {submitError && (
-          <p role="alert" className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p
+            ref={submitErrorRef}
+            role="alert"
+            tabIndex={-1}
+            className="mt-6 rounded-sm border-2 border-error bg-surface px-4 py-3 text-[1rem] font-semibold text-error"
+          >
             {submitError}
           </p>
         )}
         </div>
 
         {drawer ? (
-          <div className="border-t border-mist bg-paper-soft px-6 py-5">
+          <div className="border-t border-border bg-bg px-6 py-5">
             <div className="flex gap-3">
               {step > 0 && (
                 <Button
@@ -597,14 +652,14 @@ export function VoorstelForm({
                   ← Vorige
                 </Button>
               )}
-              <Button type="submit" disabled={submitting || processing} className="flex-[2]">
+              <Button type="submit" disabled={processing} loading={submitting} className="flex-[2]">
                 {step < STEPS.length - 1 ? "Volgende →" : submitting ? "Versturen…" : "Verstuur je aanvraag"}
               </Button>
             </div>
             {footerExtra}
           </div>
         ) : (
-          <div className="mt-8 flex items-center justify-between gap-3 border-t border-mist pt-6">
+          <div className="mt-8 flex items-center justify-between gap-3 border-t border-border pt-6">
             <Button
               type="button"
               variant="ghost"
@@ -618,7 +673,7 @@ export function VoorstelForm({
                 Volgende →
               </Button>
             ) : (
-              <Button type="submit" disabled={submitting || processing}>
+              <Button type="submit" disabled={processing} loading={submitting}>
                 {submitting ? "Versturen…" : "Verstuur je aanvraag"}
               </Button>
             )}
@@ -640,10 +695,10 @@ function StepHeading({
 }) {
   return (
     <div className="mb-6">
-      <h2 ref={ref} tabIndex={-1} className="font-display text-xl font-semibold text-ink outline-none">
+      <h2 ref={ref} tabIndex={-1} className="font-display text-h3 text-ink outline-none">
         {title}
       </h2>
-      {hint && <p className="mt-1.5 text-sm text-ink/60">{hint}</p>}
+      {hint && <p className="mt-1.5 text-sm text-muted">{hint}</p>}
     </div>
   );
 }
@@ -651,7 +706,7 @@ function StepHeading({
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="mt-1.5 text-sm text-red-700">
+    <p id={id} className="mt-2 text-sm font-semibold text-error">
       {message}
     </p>
   );
@@ -672,7 +727,7 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-ink">
+      <label htmlFor={htmlFor} className="mb-2 block text-[1rem] font-semibold text-ink">
         {label}
       </label>
       {children}
@@ -686,22 +741,34 @@ function ChoiceCard({
   name,
   checked,
   label,
+  invalid,
+  describedBy,
   onChange,
 }: {
   type: "radio" | "checkbox";
   name: string;
   checked: boolean;
   label: string;
+  invalid?: boolean;
+  describedBy?: string;
   onChange: () => void;
 }) {
   return (
     <label
       className={cn(
-        "flex cursor-pointer items-center gap-3 rounded-xl border p-4 text-sm font-medium text-ink transition-colors focus-within:ring-2 focus-within:ring-forest/25",
-        checked ? "border-forest bg-forest/5" : "border-mist hover:bg-paper-soft",
+        "flex min-h-12 cursor-pointer items-center gap-3 rounded-sm border px-4 py-3 text-[1rem] leading-snug text-ink transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-ink",
+        checked ? "border-accent-ink bg-accent-soft" : "border-border-strong bg-surface hover:border-ink",
       )}
     >
-      <input type={type} name={name} checked={checked} onChange={onChange} className="size-4 shrink-0 accent-forest" />
+      <input
+        type={type}
+        name={name}
+        checked={checked}
+        onChange={onChange}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
+        className="size-5 shrink-0 accent-accent-ink focus-visible:outline-none"
+      />
       {label}
     </label>
   );

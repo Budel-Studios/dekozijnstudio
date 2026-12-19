@@ -7,7 +7,7 @@ import { MODULES } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Cookiebeleid",
   description:
-    "De Kozijnstudio plaatst geen tracking- of analysecookies. Lees welke opslag in je browser de website wel gebruikt, waarvoor, en hoe je die zelf wist.",
+    "Kozijnstudio plaatst geen tracking- of analysecookies. Lees welke opslag in je browser de website wel gebruikt, waarvoor, en hoe je die zelf wist.",
   path: "/cookiebeleid",
 });
 

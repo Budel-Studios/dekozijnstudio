@@ -9,11 +9,11 @@ export function ScopeTabel({ ids }: { ids?: string[] }) {
   const rows = ids ? MONTAGE_SCOPE.filter((r) => ids.includes(r.id)) : MONTAGE_SCOPE;
   const metStatus = isVerified("montagescope");
   return (
-    <div className="overflow-x-auto rounded-card border border-mist bg-paper">
+    <div tabIndex={0} role="region" aria-label="Tabel, scroll opzij voor meer" className="overflow-x-auto border border-border bg-surface">
       <table className="w-full min-w-[36rem] text-left text-sm">
         <caption className="sr-only">Onderdelen van het monteren van kozijnen</caption>
         <thead>
-          <tr className="border-b border-mist bg-paper-soft text-xs uppercase tracking-widest text-ink/60">
+          <tr className="border-b border-border bg-bg text-xs uppercase tracking-widest text-muted">
             <th scope="col" className="px-5 py-3 font-semibold">Onderdeel</th>
             <th scope="col" className="px-5 py-3 font-semibold">Wat het inhoudt</th>
             {metStatus && (
@@ -23,7 +23,7 @@ export function ScopeTabel({ ids }: { ids?: string[] }) {
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.id} className="border-b border-mist align-top last:border-0">
+            <tr key={r.id} className="border-b border-border align-top last:border-0">
               <th scope="row" className="px-5 py-3.5 font-medium text-ink">{r.onderdeel}</th>
               <td className="px-5 py-3.5 leading-relaxed text-ink/75">{r.uitleg}</td>
               {metStatus && (

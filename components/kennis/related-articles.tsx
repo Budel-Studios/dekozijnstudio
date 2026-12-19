@@ -7,7 +7,7 @@ export function RelatedArticles({ articles }: { articles: ArticleMeta[] }) {
 
   return (
     <aside aria-label="Gerelateerde artikelen">
-      <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-ink/40">
+      <p className="mb-4 label-caps text-muted">
         Gerelateerde artikelen
       </p>
       <ul className="space-y-2">
@@ -15,17 +15,17 @@ export function RelatedArticles({ articles }: { articles: ArticleMeta[] }) {
           <li key={a.slug}>
             <Link
               href={`/kennis/${a.slug}`}
-              className="group flex items-start gap-3 rounded-xl border border-mist bg-paper p-4 transition-shadow hover:shadow-soft"
+              className="group flex items-start gap-3 border border-border bg-surface p-4 transition-colors hover:border-ink/40"
             >
               <div className="flex-1">
-                <p className="text-xs font-semibold uppercase tracking-widest text-wood">
+                <p className="label-caps text-muted">
                   {a.category}
                 </p>
-                <p className="mt-1 text-sm font-medium leading-snug text-ink group-hover:text-forest transition-colors">
+                <p className="mt-1 text-sm font-medium leading-snug text-ink group-hover:text-accent-ink transition-colors">
                   {a.title}
                 </p>
               </div>
-              <ArrowRightIcon className="mt-0.5 size-4 shrink-0 text-ink/30 transition-transform group-hover:translate-x-0.5 group-hover:text-forest" />
+              <ArrowRightIcon className="mt-0.5 size-4 shrink-0 text-ink/30 transition-transform group-hover:translate-x-0.5 group-hover:text-accent-ink" />
             </Link>
           </li>
         ))}

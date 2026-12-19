@@ -14,13 +14,13 @@ export function MontageTarieven() {
 
   return (
     <div>
-      <div className="overflow-hidden rounded-card border border-mist bg-paper">
+      <div className="overflow-hidden border border-border bg-surface">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">
             Montagetarieven per eenheid, inclusief btw
           </caption>
           <thead>
-            <tr className="border-b border-mist bg-paper-soft text-xs uppercase tracking-widest text-ink/55">
+            <tr className="border-b border-border bg-bg text-xs uppercase tracking-widest text-muted">
               <th scope="col" className="px-5 py-3 font-semibold">
                 Werkzaamheid
               </th>
@@ -34,16 +34,16 @@ export function MontageTarieven() {
           </thead>
           <tbody>
             {regels.map((regel) => (
-              <tr key={regel.id} className="border-b border-mist last:border-0">
+              <tr key={regel.id} className="border-b border-border last:border-0">
                 <td className="px-5 py-3 text-ink">
                   {regel.label}
                   {regel.toelichting && (
-                    <span className="mt-0.5 block text-xs leading-relaxed text-ink/50">
+                    <span className="mt-0.5 block text-xs leading-relaxed text-muted">
                       {regel.toelichting}
                     </span>
                   )}
                 </td>
-                <td className="px-5 py-3 whitespace-nowrap text-ink/60">
+                <td className="px-5 py-3 whitespace-nowrap text-muted">
                   per {EENHEID_LABEL[regel.eenheid]}
                 </td>
                 <td className="px-5 py-3 text-right font-semibold whitespace-nowrap text-ink">
@@ -55,7 +55,7 @@ export function MontageTarieven() {
         </table>
       </div>
 
-      <p className="mt-3 text-xs leading-relaxed text-ink/50">
+      <p className="mt-3 text-xs leading-relaxed text-muted">
         Tarieven incl. {MONTAGE.btwPercentage}% btw · prijslijst bijgewerkt{" "}
         {MONTAGE.laatstBijgewerkt}. Welke werkzaamheden nodig zijn, hangt af van
         je situatie. In de configurator worden de hoeveelheden automatisch

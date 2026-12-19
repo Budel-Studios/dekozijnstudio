@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { FeatureList } from "@/components/ui/feature-list";
 import { Button } from "@/components/ui/button";
 import { VoorstelForm } from "@/components/offerte/voorstel-form";
+import { parsePrefill } from "@/lib/offerte-schema";
 import { ContactLink } from "@/components/contact-link";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
@@ -16,7 +17,7 @@ import { MODULES } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Voorstel voor nieuwe kozijnen aanvragen",
   description:
-    "Vraag een voorstel aan voor jouw kozijnen. Deel je woonplaats, wensen en eventueel foto's, zodat we gericht naar je situatie kunnen kijken.",
+    "Plan een adviesgesprek voor jouw kozijnen. Deel je woonplaats, wensen en eventueel foto's, zodat we gericht naar je situatie kunnen kijken.",
   path: "/offerte",
 });
 
@@ -27,43 +28,48 @@ const naAanvraag = [
   "Je krijgt een voorstel waarin kozijn, glas, montage en eventueel bouwkundig werk apart staan.",
 ];
 
-export default function OffertePage() {
+export default async function OffertePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const prefill = parsePrefill(await searchParams);
   const inmeten = feit("inmeetservice");
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: jsonLd(breadcrumbSchema([{ label: "Home", href: "/" }, { label: "Vraag een voorstel", href: "/offerte" }])),
+          __html: jsonLd(breadcrumbSchema([{ label: "Home", href: "/" }, { label: "Plan een adviesgesprek", href: "/offerte" }])),
         }}
       />
       <PageHero
-        eyebrow="Vraag een voorstel"
+        eyebrow="Plan een adviesgesprek"
         title="Vertel ons over jouw kozijnen"
         lead="Drie korte stappen: je wens, je situatie en hoe we je kunnen bereiken. Foto's en maten zijn niet verplicht. Een aanvraag is vrijblijvend."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Vraag een voorstel" }]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Plan een adviesgesprek" }]}
       />
 
       <Section>
         <Container className="grid gap-12 lg:grid-cols-[1fr_360px] lg:items-start">
           <div>
-            <VoorstelForm />
+            <VoorstelForm prefill={prefill} />
           </div>
 
           <aside className="lg:sticky lg:top-32">
             <Eyebrow>Wat er daarna gebeurt</Eyebrow>
-            <h2 className="mb-6 mt-4 text-xl font-semibold text-ink">Na je aanvraag</h2>
+            <h2 className="mb-6 mt-4 text-h3 text-ink">Na je aanvraag</h2>
             <FeatureList items={inmeten ? [...naAanvraag, inmeten] : naAanvraag} />
 
-            <div className="mt-8 rounded-card border border-mist bg-paper-soft p-6">
+            <div className="mt-8 border border-border bg-bg p-6">
               <p className="font-semibold text-ink">Liever direct contact?</p>
               <p className="mt-2 text-sm leading-relaxed text-ink/70">
                 Bel{" "}
-                <ContactLink kind="phone" location="offerte" className="font-medium text-forest underline underline-offset-2">
+                <ContactLink kind="phone" location="offerte" className="font-medium text-accent-ink underline underline-offset-2">
                   {company.telefoon}
                 </ContactLink>{" "}
                 of stuur een{" "}
-                <ContactLink kind="whatsapp" location="offerte" className="font-medium text-forest underline underline-offset-2">
+                <ContactLink kind="whatsapp" location="offerte" className="font-medium text-accent-ink underline underline-offset-2">
                   WhatsApp-bericht
                 </ContactLink>
                 .
@@ -71,7 +77,7 @@ export default function OffertePage() {
             </div>
 
             {MODULES.configurator && (
-              <div className="mt-4 rounded-card border border-mist bg-paper-soft p-6">
+              <div className="mt-4 border border-border bg-bg p-6">
                 <p className="font-semibold text-ink">Weet je al precies wat je wilt?</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink/70">
                   Stel je kozijn zelf samen in de configurator en stuur je project in één keer door.
@@ -82,7 +88,7 @@ export default function OffertePage() {
               </div>
             )}
 
-            <p className="mt-4 text-xs leading-relaxed text-ink/55">
+            <p className="mt-4 text-xs leading-relaxed text-muted">
               Je gegevens en foto&apos;s gaan per e-mail naar ons en worden niet gepubliceerd. Lees de{" "}
               <Link href="/privacy" className="underline underline-offset-2">
                 privacyverklaring

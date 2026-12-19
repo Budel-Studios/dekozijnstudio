@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
   path: "/subsidie",
 });
 
-const link = "font-medium text-forest underline underline-offset-2";
+const link = "font-medium text-accent-ink underline underline-offset-2";
 
 const vragen: FaqItem[] = [
   {
@@ -77,7 +77,7 @@ export default function SubsidiePage() {
               Actuele voorwaarden bij RVO <ArrowUpRightIcon />
             </Button>
             <Button href="/offerte" variant="secondary">
-              Vraag een voorstel
+              Plan een adviesgesprek
             </Button>
           </>
         }
@@ -87,7 +87,7 @@ export default function SubsidiePage() {
         <Container className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
             <Eyebrow>Voorwaarden</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Waar de ISDE voor glas om vraagt</h2>
+            <h2 className="mt-4 text-h2 text-ink">Waar de ISDE voor glas om vraagt</h2>
             <p className="mt-4 leading-relaxed text-ink/70">{isdeInfo.mechanismDescription}</p>
             <FeatureList className="mt-6" items={[...isdeInfo.voorwaarden]} />
             <p className="mt-6 text-sm leading-relaxed text-ink/70">{isdeInfo.uitzondering}</p>
@@ -115,12 +115,12 @@ export default function SubsidiePage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Wat wij aanleveren</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Gegevens voor je aanvraag</h2>
+            <h2 className="mt-4 text-h2 text-ink">Gegevens voor je aanvraag</h2>
             <FeatureList className="mt-6" items={[...isdeAanvraag.watWijDoen]} />
           </div>
           <div>
             <Eyebrow>Wat jij doet</Eyebrow>
-            <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Zelf regelen</h2>
+            <h2 className="mt-4 text-h2 text-ink">Zelf regelen</h2>
             <FeatureList className="mt-6" items={[...isdeAanvraag.watJijDoet]} />
           </div>
         </Container>
@@ -129,10 +129,10 @@ export default function SubsidiePage() {
       <Section>
         <Container width="narrow">
           <Eyebrow>Checklist</Eyebrow>
-          <h2 className="mt-4 text-2xl text-ink sm:text-3xl">Documenten die je nodig hebt</h2>
+          <h2 className="mt-4 text-h2 text-ink">Documenten die je nodig hebt</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {isdeAanvraag.benodigdheden.map((b) => (
-              <li key={b} className="rounded-xl border border-mist bg-paper-soft px-5 py-4 text-sm font-medium text-ink">
+              <li key={b} className="border border-border bg-bg px-5 py-4 text-sm font-medium text-ink">
                 {b}
               </li>
             ))}
@@ -144,7 +144,7 @@ export default function SubsidiePage() {
               Lees de verschillen
             </Link>{" "}
             of bekijk{" "}
-            <Link href="/kozijnen-vervangen" className={link}>
+            <Link href="/#zo-gaat-het" className={link}>
               hoe het vervangen van kozijnen verloopt
             </Link>
             .
@@ -155,7 +155,7 @@ export default function SubsidiePage() {
       <Section tone="soft">
         <Container width="narrow">
           <Eyebrow>Vragen</Eyebrow>
-          <h2 className="mb-8 mt-4 text-2xl text-ink sm:text-3xl">Vragen over subsidie</h2>
+          <h2 className="mb-8 mt-4 text-h2 text-ink">Vragen over subsidie</h2>
           <FAQ items={vragen} />
         </Container>
       </Section>
@@ -165,7 +165,7 @@ export default function SubsidiePage() {
         lead="We vermelden glastype, oppervlak en uitvoeringsdatum op de factuur, zodat je de gegevens voor je aanvraag bij elkaar hebt."
         actions={
           <>
-            <Button href="/offerte">Vraag een voorstel</Button>
+            <Button href="/offerte">Plan een adviesgesprek</Button>
             <Button href={isdeInfo.rvoUrl} variant="light">
               Naar rvo.nl
             </Button>
