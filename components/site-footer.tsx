@@ -130,6 +130,15 @@ export function SiteFooter() {
             </nav>
             <p className="text-sm text-on-dark/75">
               © {new Date().getFullYear()} {company.naam} · {company.entiteit} · KvK {company.kvk}
+              {" · "}
+              <a
+                href="https://budelstudios.com"
+                target="_blank"
+                rel="noopener"
+                className="underline-offset-2 transition-colors hover:text-on-dark hover:underline"
+              >
+                Website door Budel Studios
+              </a>
             </p>
           </div>
         </div>
