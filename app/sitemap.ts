@@ -33,7 +33,7 @@ const staticPaths: Array<{ path: string; updated: string }> = [
   { path: "/aluminium-kozijnen", updated: CONTENT_UPDATED },
   { path: "/kozijnen", updated: CONTENT_UPDATED },
   { path: "/bouwkundige-aanpassingen", updated: CONTENT_UPDATED },
-  { path: "/subsidie", updated: CONTENT_UPDATED },
+  { path: "/subsidie", updated: "2026-12-27" },
   { path: "/mtb-bouw", updated: CONTENT_UPDATED },
   { path: "/faq", updated: HOMEPAGE_SCHERPER },
   { path: "/kennis", updated: CONTENT_UPDATED },

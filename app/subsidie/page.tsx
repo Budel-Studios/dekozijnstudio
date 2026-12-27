@@ -111,6 +111,21 @@ export default function SubsidiePage() {
         </Container>
       </Section>
 
+      <Section>
+        <Container width="narrow">
+          <Eyebrow>Vanaf 2027</Eyebrow>
+          <h2 className="mt-4 text-h2 text-ink">Wat er in 2027 verandert</h2>
+          <FeatureList className="mt-6" items={[...isdeInfo.wijzigingen2027]} />
+          <p className="mt-6 text-sm leading-relaxed text-ink/70">
+            Bron:{" "}
+            <a href={isdeInfo.wijzigingenUrl} target="_blank" rel="noopener noreferrer" className={link}>
+              {isdeInfo.wijzigingenLabel}
+            </a>
+            , gecontroleerd op {isdeInfo.gecontroleerd}.
+          </p>
+        </Container>
+      </Section>
+
       <Section tone="soft">
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
