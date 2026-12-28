@@ -9,7 +9,7 @@ import { Callout } from "@/components/ui/callout";
 import { FAQ, type FaqItem } from "@/components/ui/faq";
 import { CtaBlok } from "@/components/kozijnen/cta-blok";
 import { ArrowUpRightIcon } from "@/components/icons";
-import { isdeAanvraag, isdeInfo } from "@/data/subsidie";
+import { isdeAanvraag, isdeInfo, isdeTarieven } from "@/data/subsidie";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 
@@ -37,11 +37,16 @@ const vragen: FaqItem[] = [
     question: "Hoeveel subsidie krijg ik?",
     answer: (
       <>
-        Dat hangt af van het glastype, of er nieuwe kozijnen bij horen, en het oppervlak. De actuele bedragen staan op{" "}
+        Dat hangt af van het glastype, of er nieuwe kozijnen bij horen, het oppervlak en het jaar waarin het werk is
+        uitgevoerd. De bedragen per m² staan{" "}
+        <a href="#bedragen" className={link}>
+          op deze pagina
+        </a>
+        , met de datum waarop we ze hebben gecontroleerd. Kijk voor je aanvraag altijd op{" "}
         <a href={isdeInfo.rvoUrl} target="_blank" rel="noopener noreferrer" className={link}>
           rvo.nl
         </a>
-        . We noemen hier bewust geen bedragen, omdat ze regelmatig veranderen.
+        , want de bedragen veranderen regelmatig.
       </>
     ),
   },
@@ -101,12 +106,6 @@ export default function SubsidiePage() {
                 </a>
               </p>
             </Callout>
-            <Callout variant="disclaimer" title="Geen bedragen op deze pagina">
-              <p>
-                De subsidiebedragen verschillen per glastype en situatie en veranderen regelmatig. Je vindt ze altijd actueel
-                bij RVO.
-              </p>
-            </Callout>
           </div>
         </Container>
       </Section>
@@ -116,6 +115,45 @@ export default function SubsidiePage() {
           <Eyebrow>Vanaf 2027</Eyebrow>
           <h2 className="mt-4 text-h2 text-ink">Wat er in 2027 verandert</h2>
           <FeatureList className="mt-6" items={[...isdeInfo.wijzigingen2027]} />
+
+          <h3 id="bedragen" className="mt-12 scroll-mt-28 text-h3 text-ink">
+            Bedragen per m²
+          </h3>
+          <div className="mt-5 border border-border">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">
+                ISDE-bedragen per m² voor isolatieglas, per jaar waarin het werk is uitgevoerd
+              </caption>
+              <thead>
+                <tr className="border-b border-border text-ink">
+                  <th scope="col" className="px-4 py-4 font-semibold sm:px-5">
+                    Glas
+                  </th>
+                  {isdeTarieven.jaren.map((jaar) => (
+                    <th key={jaar} scope="col" className="px-4 py-4 text-right font-semibold sm:px-5">
+                      {jaar}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {isdeTarieven.rijen.map((rij) => (
+                  <tr key={rij.label} className="align-top">
+                    <th scope="row" className="px-4 py-4 font-medium text-ink sm:px-5">
+                      {rij.label}
+                    </th>
+                    {rij.bedragen.map((bedrag, i) => (
+                      <td key={isdeTarieven.jaren[i]} className="whitespace-nowrap px-4 py-4 text-right text-ink sm:px-5">
+                        € {bedrag}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-ink/70">{isdeTarieven.toelichting}</p>
+          <p className="mt-3 text-sm leading-relaxed text-ink/70">{isdeTarieven.voorbehoud}</p>
           <p className="mt-6 text-sm leading-relaxed text-ink/70">
             Bron:{" "}
             <a href={isdeInfo.wijzigingenUrl} target="_blank" rel="noopener noreferrer" className={link}>

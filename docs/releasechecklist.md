@@ -27,7 +27,7 @@ Elk feit hieronder is nu verborgen. Bevestigen = status op `verified` + `bron` +
 - [ ] **Eén tot drie gecontroleerde calculaties** (geanonimiseerd) → `data/prijsvoorbeelden.ts` (raam, gevel, schuifpui).
 - [ ] **Echte projectfoto voor de homepage-hero** (de huidige is een sfeerbeeld, geen eigen werk).
 - [ ] **Namen, rollen en foto's** voor /over-ons ("De mensen achter De Kozijnstudio").
-- [ ] **ISDE-bedragen**: de tarieven voor 2027 staan sinds 27-12-2026 in `data/subsidie.ts`, maar zijn nog verborgen. Tonen kan na akkoord van Robbert; pas dan eerst het minimum en maximum oppervlak toe in `computeIsde` en zet `isdeBerekening.tarievenGecontroleerd = true`.
+- [x] **ISDE-bedragen**: staan op `/subsidie` (keuze Robbert, 28-12-2026), niet in de configurator. Wil je ze daar later ook, pas dan eerst het minimum en maximum oppervlak toe in `computeIsde` en zet `isdeBerekening.tarievenGecontroleerd = true`.
 - [ ] **Werkgebied**: bevestig dat je in alle genoemde plaatsen en dorpen werkt (o.a. Goor, Diepenheim, Markelo, Bornerbroek, Losser, De Lutte) en controleer de wijknamen.
 - [ ] **Plaatspagina's** krijgen pas echt bewijs met een gedocumenteerd project per plaats (strategie h10).
 - [ ] **Glaswaarden** in de kennisartikelen (Ug HR++ ≈ 1,0–1,2, triple ≈ 0,5–0,7) laten controleren door de productverantwoordelijke.

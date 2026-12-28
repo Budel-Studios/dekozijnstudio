@@ -3,7 +3,9 @@
  * configurator.
  *
  * RULES (CLAUDE.md + SEO-strategie 2026-10 (privé projectdocument), h8 "Glas en subsidie"):
- *  - No amounts on the site until they are checked against rvo.nl.
+ *  - Amounts appear only on /subsidie (`isdeTarieven`, owner's choice
+ *    28-12-2026), always with the check date and a link to rvo.nl. The
+ *    configurator and project overview show no amounts.
  *  - Every statement below was checked on the date in `gecontroleerd`;
  *    re-check every quarter and before 1 January (`volgendeControle`).
  *  - Never promise that a new kozijn automatically qualifies, and never
@@ -63,6 +65,22 @@ export const isdeInfo = {
 } as const;
 
 /**
+ * Amounts per m² as published on rvo.nl (isdeInfo.wijzigingenUrl), shown on
+ * /subsidie only. Update together with `isdeInfo.gecontroleerd`.
+ */
+export const isdeTarieven = {
+  jaren: ["2026", "2027"],
+  rijen: [
+    { label: "HR++-glas", bedragen: [25, 30] },
+    { label: "Triple of vacuümglas in nieuwe kozijnen", bedragen: [111, 55] },
+  ],
+  toelichting:
+    "Het jaar waarin het werk is uitgevoerd, bepaalt het bedrag. Uitzondering: triple of vacuümglas met nieuwe kozijnen dat je aantoonbaar uiterlijk 31 december 2026 hebt gekocht en in 2027 laat plaatsen, valt nog onder het bedrag van 2026.",
+  voorbehoud:
+    "RVO beslist of je subsidie krijgt en hoeveel. Aan deze bedragen kun je geen rechten ontlenen.",
+} as const;
+
+/**
  * What the application involves (procedural, no amounts).
  * Checked on rvo.nl on 27-12-2026.
  */
@@ -97,7 +115,8 @@ export const isdeAanvraag = {
  *
  * `tarievenGecontroleerd: false` → no subsidy amount is calculated or shown.
  * The 2027 amounts below were copied from rvo.nl on 27-12-2026, but stay hidden
- * until the owner approves showing them. Before switching on: `computeIsde` in
+ * in the configurator (owner's choice 28-12-2026: amounts on /subsidie only).
+ * Before switching on: `computeIsde` in
  * lib/checkout.ts does not yet apply `minM2`/`maxM2` to the amount, and these
  * rates ignore the 2026 rate for orders placed before 1 January 2027.
  */
