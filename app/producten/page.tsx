@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 
 export const metadata = pageMetadata({
-  title: "Ramen, deuren en schuifpuien bekijken en samenstellen",
+  title: "Ramen, deuren en schuifpuien samenstellen",
   description:
     "Bekijk ramen, deuren en schuifpuien in verschillende indelingen en stel je kozijn zelf samen. Kies materiaal, glas en kleur en zie meteen wat de montage kost.",
   path: "/producten",

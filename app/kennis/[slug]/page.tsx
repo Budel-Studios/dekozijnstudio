@@ -48,7 +48,7 @@ export async function generateMetadata({
   if (!article) return { title: "Niet gevonden" };
 
   const base = pageMetadata({
-    title: article.title,
+    title: article.seoTitle ?? article.title,
     description: article.description,
     path: `/kennis/${slug}`,
     type: "article",

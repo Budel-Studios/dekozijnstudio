@@ -33,7 +33,7 @@ const CATEGORIE_TEKST: Record<
   { seoTitle: string; description: string; h1: string; lead: string; aandachtspunt: ReactNode }
 > = {
   ramen: {
-    seoTitle: "Ramen samenstellen: draaikiep, vast glas en valramen",
+    seoTitle: "Ramen samenstellen: draaikiep en vast glas",
     description:
       "Stel je raam zelf samen: vast glas, draaikiepramen, openslaande ramen of valramen, los of gecombineerd. Kies materiaal, glas en kleur in de configurator.",
     h1: "Ramen bekijken en samenstellen",
@@ -51,7 +51,7 @@ const CATEGORIE_TEKST: Record<
     ),
   },
   deuren: {
-    seoTitle: "Deuren samenstellen: voordeur, achterdeur en tuindeuren",
+    seoTitle: "Voor-, achter- en tuindeuren samenstellen",
     description:
       "Stel je nieuwe deur met kozijn zelf samen: een voordeur, achterdeur of openslaande tuindeuren, met of zonder zij- en bovenlicht. Bekijk de indelingen.",
     h1: "Deuren bekijken en samenstellen",

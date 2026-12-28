@@ -15,7 +15,7 @@ import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { MODULES } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Opening vergroten, latei en metselwerk bij kozijnen",
+  title: "Kozijnopening vergroten en latei vervangen",
   description:
     "Opening vergroten, latei vervangen of metselwerk herstellen bij nieuwe kozijnen? Lees wanneer bouwkundig werk nodig is en hoe MTB Bouw dat voor je uitvoert.",
   path: "/bouwkundige-aanpassingen",

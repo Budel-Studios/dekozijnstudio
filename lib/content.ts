@@ -20,6 +20,8 @@ const CONTENT_DIR = path.join(process.cwd(), "content", "kennis");
 export type ArticleMeta = {
   slug: string;
   title: string;
+  /** Shorter title for search results; the page heading stays `title`. */
+  seoTitle?: string;
   description: string;
   /** ISO date string, e.g. "2025-06-08" */
   date: string;
@@ -47,6 +49,7 @@ function parseFile(slug: string): Article | null {
   return {
     slug,
     title: data.title ?? slug,
+    seoTitle: data.seoTitle,
     description: data.description ?? "",
     date: data.date ?? new Date().toISOString().slice(0, 10),
     dateModified: data.dateModified,
