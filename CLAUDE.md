@@ -214,7 +214,7 @@ Home · Over ons · Kunststof kozijnen · Houten kozijnen · Aluminium kozijnen 
 - **Header/footer:** klein menu (Kozijnen · Montage en werkwijze · Kosten · Over ons) via `lib/navigation.ts`; alle menulinks staan in de server-HTML (dropdowns met `hidden`, niet uit de DOM).
 - **Aanvraag:** `components/offerte/voorstel-form.tsx` (wens → situatie → contact, foto's optioneel, client-side verkleind, max 6) → server action `app/offerte/actions.ts` → `sendVoorstelEmail` (foto's als mailbijlage, niets opgeslagen). Succes pas na SMTP-acceptatie → `/bedankt`.
 - **Meetplan:** `lib/track.ts` pusht alleen naar `window.dataLayer` (geen tool actief, geen cookies): `form_start`, `generate_lead` (na backendbevestiging), `click_phone`, `click_whatsapp` (via `components/contact-link.tsx`). Nooit persoonsgegevens meesturen.
-- **Subsidie:** `data/subsidie.ts` gecontroleerd op rvo.nl op 29-10-2026; **geen bedragen** zolang `isdeBerekening.tarievenGecontroleerd` false is (ook niet in configurator/project). Elk kwartaal en vóór 1 januari opnieuw controleren.
+- **Subsidie:** `data/subsidie.ts` gecontroleerd op rvo.nl op 27-12-2026. Bedragen staan **alleen op `/subsidie`** (`isdeTarieven`, keuze gebruiker 28-12-2026); in configurator/project **geen bedragen** zolang `isdeBerekening.tarievenGecontroleerd` false is (ook niet in configurator/project). Elk kwartaal en vóór 1 januari opnieuw controleren.
 - **Bewijs:** `data/projecten.ts` (alleen echte cases met toestemming; leeg = /projecten 404) en `data/prijsvoorbeelden.ts` (alleen gecontroleerde calculaties; leeg = sectie verborgen).
 - **Montage-scope:** `data/montage-scope.ts` + `components/montage/scope-tabel.tsx`; statuskolom pas zichtbaar na `montagescope` verified.
 - **Releasechecklist:** `docs/releasechecklist.md`.

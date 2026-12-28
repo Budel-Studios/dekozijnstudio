@@ -17,7 +17,7 @@ Het feitenregister staat in `data/feiten.ts`. Zolang een feit `needs_confirmatio
 - Montage door MTB Bouw / "eigen monteurs" → niet claimen. Wel: "We regelen de montage." Bouwkundig werk via MTB Bouw mag wél (MTB Bouw is een bouwbedrijf; De Kozijnstudio is een handelsnaam van MTB Bouw B.V.).
 - Reactietermijnen ("binnen één werkdag", "binnen vijf werkdagen") → niet noemen. Wel: "We nemen contact met je op."
 - Keurmerken en prestaties (KOMO, SKG**, Politiekeurmerk, Uf-/Ug-waarden, RC-klassen, "onderhoudsvrij", dealerstatus) → weglaten, tenzij het een algemeen begrip uitlegt zonder te claimen dat ons product het heeft.
-- Subsidie: geen bedragen, geen "wij rekenen je subsidie uit", geen garantie op toekenning. Verwijs naar RVO (`/subsidie` voor uitleg).
+- Subsidie: bedragen alleen op `/subsidie` (uit `data/subsidie.ts`, met controledatum en link naar RVO), nergens anders. Geen "wij rekenen je subsidie uit", geen garantie op toekenning. Verwijs naar RVO (`/subsidie` voor uitleg).
 - Geen verzonnen projecten, reviews, sterren, ervaringsjaren, vestigingen, showroom, garantietermijnen of klantaantallen.
 - Profielmerken (Schüco, Gealan, Aluprof, Reynaers, mahonie) staan in de configurator en kozijnengids omdat die actief blijven; in marketingtekst daarbuiten niet als belofte gebruiken ("we leveren altijd Schüco").
 
