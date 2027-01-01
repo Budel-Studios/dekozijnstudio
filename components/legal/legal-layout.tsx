@@ -37,7 +37,7 @@ export function LegalLayout({
           }}
         />
       )}
-      <div className="border-b border-border bg-bg py-12 sm:py-16">
+      <div className="bg-sky pb-12 pt-8 sm:pb-16 sm:pt-12">
         <Container width="narrow">
           <div className="mb-6">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: title }]} />

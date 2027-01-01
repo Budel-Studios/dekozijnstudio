@@ -105,7 +105,7 @@ const vragen: FaqItem[] = [
   {
     question: "Moet ik zelf een aannemer zoeken voor het bouwkundige werk?",
     answer:
-      "Nee. De Kozijnstudio is een handelsnaam van MTB Bouw B.V., een bouwbedrijf. MTB Bouw voert het bouwkundige werk uit, zodat je voor de kozijnen en de verbouwing één aanspreekpunt hebt.",
+      "Nee. Gewoon Puik is een handelsnaam van MTB Bouw B.V., een bouwbedrijf. MTB Bouw voert het bouwkundige werk uit, zodat je voor de kozijnen en de verbouwing één aanspreekpunt hebt.",
   },
   {
     question: "Wat kost een opening vergroten?",
@@ -176,7 +176,7 @@ export default function BouwkundigeAanpassingenPage() {
             </p>
             <FeatureList items={wanneerNodig} className="mt-6" />
           </div>
-          <div className="border border-border bg-bg p-7">
+          <div className="rounded-lg bg-peach p-7">
             <h2 className="text-h3 text-ink">De situatie bepaalt het werk</h2>
             <p className="mt-3 leading-relaxed text-ink/70">
               Twee woningen met dezelfde ramen kunnen een heel ander project zijn. Hoe de opening, de latei en het
@@ -200,7 +200,7 @@ export default function BouwkundigeAanpassingenPage() {
           <Eyebrow>Werkzaamheden</Eyebrow>
           <h2 className="mt-4 text-h2 text-ink">Wat MTB Bouw kan uitvoeren</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-ink/70">
-            De Kozijnstudio is een handelsnaam van MTB Bouw B.V. Het bouwkundige werk rond je kozijnen doet MTB Bouw.
+            Gewoon Puik is een handelsnaam van MTB Bouw B.V. Het bouwkundige werk rond je kozijnen doet MTB Bouw.
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {werkzaamheden.map((a) => (

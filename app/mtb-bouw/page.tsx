@@ -21,9 +21,9 @@ import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 
 export const metadata = pageMetadata({
-  title: "Kozijnstudio en MTB Bouw",
+  title: "Gewoon Puik en MTB Bouw",
   description:
-    "De Kozijnstudio is een handelsnaam van MTB Bouw B.V. Lees hoe dat zit en wanneer MTB Bouw het bouwkundige werk rond je nieuwe kozijnen uitvoert.",
+    "Gewoon Puik is een handelsnaam van MTB Bouw B.V. Lees hoe dat zit en wanneer MTB Bouw het bouwkundige werk rond je nieuwe kozijnen uitvoert.",
   path: "/mtb-bouw",
 });
 
@@ -40,8 +40,8 @@ export default function MtbBouwPage() {
       />
       <PageHero
         eyebrow="MTB Bouw"
-        title="Kozijnstudio en MTB Bouw"
-        lead={`${company.handelsnaam} is een handelsnaam van ${company.entiteit}, een bouwbedrijf uit Enschede. Bij Kozijnstudio draait het om je kozijnen. MTB Bouw doet het bouwkundige werk dat daar soms bij hoort.`}
+        title="Gewoon Puik en MTB Bouw"
+        lead={`${company.handelsnaam} is een handelsnaam van ${company.entiteit}, een bouwbedrijf uit Enschede. Bij Gewoon Puik draait het om je kozijnen. MTB Bouw doet het bouwkundige werk dat daar soms bij hoort.`}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "MTB Bouw" }]}
         actions={
           <>
@@ -68,7 +68,7 @@ export default function MtbBouwPage() {
             </p>
             <p className="mt-4 leading-relaxed text-ink/70">
               Onder de naam MTB Bouw werkt hetzelfde bedrijf aan verbouwingen,
-              renovaties en aan- en uitbouw. Kozijnstudio richt zich op één
+              renovaties en aan- en uitbouw. Gewoon Puik richt zich op één
               onderwerp: kozijnen kiezen, met een voorstel waarin je per onderdeel
               ziet wat je krijgt.
             </p>
@@ -111,13 +111,13 @@ export default function MtbBouwPage() {
             ))}
           </div>
 
-          <div className="mt-8 border border-border bg-surface p-6">
+          <div className="mt-8 rounded-lg border border-border bg-surface p-6">
             <p className="text-sm font-medium text-ink">Daarnaast werkt MTB Bouw onder meer aan:</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {mtbAllServices.map((service) => (
                 <span
                   key={service}
-                  className="border border-border bg-bg px-3 py-1.5 text-xs font-medium text-ink/70"
+                  className="rounded-full border border-border bg-bg px-3 py-1.5 text-xs font-medium text-ink/70"
                 >
                   {service}
                 </span>
@@ -155,6 +155,7 @@ export default function MtbBouwPage() {
 
       <CtaBlok
         titel="Kozijnen, verbouwing of allebei?"
+        antwoord="Zeg het maar."
         lead="Vertel ons over je woning en je plannen. We bekijken wat er nodig is en zetten het overzichtelijk in één voorstel."
         actions={
           <>

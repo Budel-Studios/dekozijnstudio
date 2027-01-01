@@ -14,9 +14,9 @@ import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { MODULES } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  absoluteTitle: "Over Kozijnstudio in Enschede",
+  absoluteTitle: "Over Gewoon Puik in Enschede",
   description:
-    "Maak kennis met Kozijnstudio. Lees wie je adviseert, hoe we werken, hoe we samenhangen met MTB Bouw en wie jouw aanspreekpunt is.",
+    "Maak kennis met Gewoon Puik. Lees wie je adviseert, hoe we werken, hoe we samenhangen met MTB Bouw en wie jouw aanspreekpunt is.",
   path: "/over-ons",
 });
 
@@ -40,8 +40,8 @@ export default function OverOnsPage() {
       />
       <PageHero
         eyebrow="Over ons"
-        title="De mensen achter Kozijnstudio"
-        lead="Kozijnstudio is ontstaan vanuit MTB Bouw, een bouwbedrijf uit Enschede. We richten ons op één ding: mensen helpen de juiste kozijnen te kiezen, met een voorstel dat ze begrijpen."
+        title="De mensen achter Gewoon Puik"
+        lead="Gewoon Puik is ontstaan vanuit MTB Bouw, een bouwbedrijf uit Enschede. We richten ons op één ding: mensen helpen de juiste kozijnen te kiezen, met een voorstel dat ze begrijpen."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Over ons" }]}
         actions={<Button href="/offerte">Plan een adviesgesprek</Button>}
       />
@@ -56,7 +56,7 @@ export default function OverOnsPage() {
               Posten zonder omschrijving, montage die er later bij kwam, en geen idee of de prijs redelijk was.
             </p>
             <p className="mt-4 leading-relaxed text-ink/70">
-              Daarom begonnen we Kozijnstudio: kozijnen leveren en monteren met een voorstel waarin elk onderdeel apart
+              Daarom begonnen we Gewoon Puik: kozijnen leveren en monteren met een voorstel waarin elk onderdeel apart
               staat. Zo zie je wat je krijgt, en kun je ons eerlijk vergelijken met een andere aanbieder.
             </p>
             {MODULES.aanbrengbonus && (
@@ -89,7 +89,7 @@ export default function OverOnsPage() {
             <Eyebrow>MTB Bouw</Eyebrow>
             <h2 className="mt-4 text-h2 text-ink">Hoe we samenhangen met MTB Bouw</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
-              De Kozijnstudio is een handelsnaam van {zinEinde(company.entiteit)} MTB Bouw is het bouwbedrijf voor verbouw, renovatie
+              Gewoon Puik is een handelsnaam van {zinEinde(company.entiteit)} MTB Bouw is het bouwbedrijf voor verbouw, renovatie
               en aan- en uitbouw. Is er bij je nieuwe kozijnen bouwkundig werk nodig, zoals een grotere opening, een nieuwe
               latei of metselwerk, dan doet MTB Bouw dat werk, in dezelfde planning.
             </p>
@@ -102,7 +102,7 @@ export default function OverOnsPage() {
               </Button>
             </div>
           </div>
-          <div className="border border-border bg-surface p-7">
+          <div className="rounded-lg border border-border bg-surface p-7">
             <h2 className="text-h3 text-ink">Je aanspreekpunt</h2>
             <dl className="mt-4 space-y-3 text-sm">
               <div>
@@ -155,6 +155,7 @@ export default function OverOnsPage() {
 
       <CtaBlok
         titel="Kennismaken?"
+        antwoord="Graag."
         lead="Vertel ons over je woning en je plannen. We denken graag met je mee."
         actions={
           <>

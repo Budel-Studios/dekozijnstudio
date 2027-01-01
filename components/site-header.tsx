@@ -30,18 +30,18 @@ function MegaPanel({ group, open, onClose }: { group: NavGroup; open: boolean; o
     <div
       id={panelId(group)}
       hidden={!open}
-      className="absolute inset-x-0 top-full z-40 border-b border-border bg-surface"
+      className="absolute inset-x-0 top-full z-40 bg-sky px-3 pb-6 lg:px-6"
     >
-      <div className="mx-auto grid w-full max-w-[88rem] gap-10 px-12 py-12 lg:grid-cols-[0.8fr_2fr] xl:px-16">
+      <div className="mx-auto grid w-full max-w-[86rem] gap-10 rounded-lg bg-surface p-10 lg:grid-cols-[0.8fr_2fr]">
         {group.intro && (
           <div>
             {/* p, not h2: menu panels are on every page and stay out of the outline. */}
-            <p className="text-h3 text-ink">{group.intro.title}</p>
+            <p className="text-h3 font-extrabold text-ink">{group.intro.title}</p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{group.intro.text}</p>
             <Link
               href={group.intro.href}
               onClick={onClose}
-              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-sm border border-ink px-5 text-[1rem] font-semibold text-ink transition-colors hover:bg-dark hover:text-on-dark"
+              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-ink px-5 text-[1rem] font-semibold text-ink transition-colors hover:bg-dark hover:text-on-dark"
             >
               {group.intro.button}
               <ArrowRightIcon className="size-4" />
@@ -57,7 +57,7 @@ function MegaPanel({ group, open, onClose }: { group: NavGroup; open: boolean; o
                 className="group flex border-b border-border pb-3"
               >
                 <span>
-                  <span className="block text-[1.125rem] font-medium tracking-[-0.01em] text-ink group-hover:text-accent-ink">{link.label}</span>
+                  <span className="block text-[1.125rem] font-bold tracking-[-0.01em] text-ink group-hover:text-accent-ink">{link.label}</span>
                   {link.description && (
                     <span className="mt-0.5 block text-sm leading-snug text-muted">{link.description}</span>
                   )}
@@ -175,12 +175,12 @@ export function SiteHeader() {
         if (openGroup && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenGroup(null);
       }}
     >
-      <header className="relative border-b border-border bg-bg">
-        <div className="mx-auto flex h-18 w-full max-w-[88rem] items-stretch gap-6 px-5 sm:px-6 lg:h-22 lg:px-12 xl:px-16">
+      <header className="relative bg-sky px-3 py-2 sm:px-4 lg:px-6 lg:py-3">
+        <div className="mx-auto flex h-14 w-full max-w-[86rem] items-center gap-4 rounded-full bg-surface pl-5 pr-3 lg:h-20 lg:gap-6 lg:pl-8 lg:pr-4">
           <Logo />
 
           {/* Desktop menu */}
-          <nav aria-label="Hoofdmenu" className="ml-auto hidden items-stretch gap-6 lg:flex xl:gap-9">
+          <nav aria-label="Hoofdmenu" className="ml-auto hidden items-center gap-1 lg:flex">
             {headerGroups.map((group) => {
               const open = openGroup === group.label;
               return (
@@ -202,8 +202,8 @@ export function SiteHeader() {
                     setOpenGroup(open && e.detail === 0 ? null : group.label);
                   }}
                   className={cn(
-                    "-mb-px focus-visible:-outline-offset-4 flex items-center gap-1.5 whitespace-nowrap border-b-2 pt-0.5 text-[1rem] font-semibold text-ink transition-colors",
-                    open ? "border-accent" : "border-transparent hover:border-border-strong",
+                    "flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[1rem] font-semibold text-ink transition-colors",
+                    open ? "bg-sky" : "hover:bg-sky",
                   )}
                 >
                   {group.label}
@@ -219,8 +219,8 @@ export function SiteHeader() {
                 onMouseEnter={() => setOpenGroup(null)}
                 aria-current={pathname === link.href ? "page" : undefined}
                 className={cn(
-                  "-mb-px focus-visible:-outline-offset-4 flex items-center whitespace-nowrap border-b-2 pt-0.5 text-[1rem] font-semibold text-ink transition-colors",
-                  pathname === link.href ? "border-accent" : "border-transparent hover:border-border-strong",
+                  "flex min-h-11 items-center whitespace-nowrap rounded-full px-4 text-[1rem] font-semibold text-ink transition-colors",
+                  pathname === link.href ? "bg-sky" : "hover:bg-sky",
                 )}
               >
                 {link.label}
@@ -245,7 +245,7 @@ export function SiteHeader() {
               }}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
-              className="-mr-2 inline-flex h-12 min-w-12 items-center justify-center gap-2 px-2 text-[1rem] font-semibold text-ink"
+              className="inline-flex h-12 min-w-12 items-center justify-center gap-2 px-2 text-[1rem] font-semibold text-ink"
             >
               {/* Very small phones: icon only, the label stays for screen readers. */}
               <span className="max-[359px]:sr-only">Menu</span>
@@ -286,7 +286,7 @@ export function SiteHeader() {
                     type="button"
                     aria-expanded={open}
                     onClick={() => setMobileSub(open ? null : group.label)}
-                    className="flex w-full items-center justify-between py-5 text-left text-2xl tracking-[-0.02em] text-ink"
+                    className="flex w-full items-center justify-between py-5 text-left text-2xl font-extrabold tracking-[-0.03em] text-ink"
                   >
                     {group.label}
                     <ChevronDownIcon
@@ -312,7 +312,7 @@ export function SiteHeader() {
             })}
             {headerDirectLinks.map((link) => (
               <li key={link.href} className="border-b border-border">
-                <Link href={link.href} className="block py-5 text-2xl tracking-[-0.02em] text-ink">
+                <Link href={link.href} className="block py-5 text-2xl font-extrabold tracking-[-0.03em] text-ink">
                   {link.label}
                 </Link>
               </li>
@@ -324,12 +324,12 @@ export function SiteHeader() {
               {primaryCta.label}
             </Button>
             {MODULES.configurator && (
-              <ProjectLink className="min-h-12 w-full items-center justify-center rounded-sm border border-border px-4 text-[1rem] font-semibold text-ink" />
+              <ProjectLink className="min-h-12 w-full items-center justify-center rounded-full border-2 border-border px-4 text-[1rem] font-semibold text-ink" />
             )}
             <ContactLink
               kind="phone"
               location="mobile-menu"
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-sm border border-ink px-4 text-[1rem] font-semibold text-ink"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-ink px-4 text-[1rem] font-semibold text-ink"
             >
               <PhoneIcon className="size-4" />
               {company.telefoon}

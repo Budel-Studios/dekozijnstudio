@@ -1,7 +1,7 @@
 import { LogoMark } from "@/components/logo";
 
 /**
- * Schematic example of a Kozijnstudio proposal: which lines it has and what
+ * Schematic example of a Gewoon Puik proposal: which lines it has and what
  * each line covers. Deliberately without amounts — prices depend on the house
  * and are only given after measuring (CLAUDE.md: no invented prices). When
  * checked price examples exist (data/prijsvoorbeelden.ts), they belong on
@@ -19,14 +19,13 @@ const REGELS: Array<{ onderdeel: string; inhoud: string }> = [
 
 export function VoorstelVoorbeeld() {
   return (
-    <figure className="border border-border bg-surface">
-      <div aria-hidden className="h-1 bg-accent" />
+    <figure className="rounded-lg border border-border bg-surface">
       <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">
         <div className="flex items-center gap-3">
           <LogoMark className="size-6 text-ink" />
-          <span className="font-display text-lg font-semibold text-ink">Voorstel</span>
+          <span className="font-display text-lg font-extrabold text-ink">Voorstel</span>
         </div>
-        <span className="label-caps text-muted">Voorbeeld, zonder bedragen</span>
+        <span className="text-sm font-semibold text-muted">Voorbeeld, zonder bedragen</span>
       </div>
       <ol className="divide-y divide-border">
         {REGELS.map((r, i) => (

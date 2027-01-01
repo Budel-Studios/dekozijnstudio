@@ -8,7 +8,7 @@ import { VERGELIJK_RIJEN } from "@/data/kozijnen-gids";
 export function KozijnVergelijkTabel() {
   return (
     <div>
-      <div tabIndex={0} role="region" aria-label="Tabel, scroll opzij voor meer" className="overflow-x-auto border border-border">
+      <div tabIndex={0} role="region" aria-label="Tabel, scroll opzij voor meer" className="overflow-x-auto rounded-lg border border-border">
         <table className="w-full min-w-[820px] text-left text-sm">
           <thead>
             <tr className="bg-bg text-ink">

@@ -70,7 +70,7 @@ export default function KennisPage() {
                     <Link
                       key={article.slug}
                       href={`/kennis/${article.slug}`}
-                      className="group flex flex-col justify-between border border-border bg-surface p-5 transition-colors hover:border-ink/40"
+                      className="group flex flex-col justify-between rounded-lg border border-border bg-surface p-5 transition-colors hover:border-ink/40"
                     >
                       <div>
                         <p className="label-caps text-muted">

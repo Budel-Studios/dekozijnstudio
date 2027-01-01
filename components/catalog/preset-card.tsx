@@ -16,7 +16,7 @@ export function PresetCard({ preset }: { preset: PresetItem }) {
   return (
     <Link
       href={`/configurator?type=${preset.configType}`}
-      className="group flex flex-col overflow-hidden border border-border bg-surface transition-colors hover:border-ink/40"
+      className="group flex flex-col overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:border-ink/40"
     >
       <div className="flex h-48 items-center justify-center bg-bg p-6">
         <div className="flex h-full w-full items-center justify-center">
@@ -25,7 +25,7 @@ export function PresetCard({ preset }: { preset: PresetItem }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display font-semibold text-ink transition-colors group-hover:text-accent-ink">
+        <h3 className="font-display font-extrabold text-ink transition-colors group-hover:text-accent-ink">
           {preset.naam}
         </h3>
 

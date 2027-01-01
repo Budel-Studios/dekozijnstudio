@@ -8,7 +8,7 @@ import { MODULES } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Voorwaarden aanbrengbonus",
   description:
-    "De voorwaarden van de aanbrengbonus van De Kozijnstudio: wie mee kan doen, het aanbrengjaar, hoe de bonus wordt berekend en uitgekeerd, en wat niet meetelt.",
+    "De voorwaarden van de aanbrengbonus van Gewoon Puik: wie mee kan doen, het aanbrengjaar, hoe de bonus wordt berekend en uitgekeerd, en wat niet meetelt.",
   path: "/aanbrengbonus-voorwaarden",
 });
 
@@ -18,7 +18,7 @@ export default function AanbrengbonusVoorwaardenPage() {
   return (
     <LegalLayout
       title="Voorwaarden aanbrengbonus"
-      intro="Deze voorwaarden gelden als je meedoet aan de aanbrengbonus van De Kozijnstudio."
+      intro="Deze voorwaarden gelden als je meedoet aan de aanbrengbonus van Gewoon Puik."
       path="/aanbrengbonus-voorwaarden"
       lastUpdated="oktober 2026"
     >

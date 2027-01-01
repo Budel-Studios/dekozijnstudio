@@ -140,7 +140,7 @@ export function TwenteMapFigure({
   return (
     <figure
       className={cn(
-        "relative mx-auto w-full max-w-2xl border px-5 pb-6 pt-6 sm:px-10 sm:pt-8",
+        "relative mx-auto w-full max-w-2xl rounded-lg border px-5 pb-6 pt-6 sm:px-10 sm:pt-8",
         dark ? "border-on-dark/15 bg-surface text-ink" : "border-border bg-surface text-ink",
         className,
       )}
@@ -173,10 +173,10 @@ export function TwenteMapFigure({
             transform: `translate(-50%, calc(-100% - ${activePlace ? 18 : 10}px))`,
           }}
         >
-          <div className="flex items-stretch whitespace-nowrap border border-border bg-surface text-ink">
+          <div className="flex items-stretch overflow-hidden whitespace-nowrap rounded-sm border border-border bg-surface text-ink">
             <div className="py-2 pl-3.5 pr-4 leading-tight">
               <div className="label-caps text-muted">{activePlace?.hasPage ? "Kozijnen in" : "Werkgebied"}</div>
-              <div className="mt-0.5 font-display text-base font-semibold tracking-[-0.01em]">{activePlace?.name}</div>
+              <div className="mt-0.5 font-display text-base font-extrabold tracking-[-0.01em]">{activePlace?.name}</div>
             </div>
             <span className="grid w-10 place-items-center bg-accent text-ink">
               <ArrowUpRightIcon className="size-4" />
@@ -185,7 +185,7 @@ export function TwenteMapFigure({
         </div>
       </div>
       <figcaption className="mt-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-        <span className="font-display text-2xl uppercase tracking-[0.3em] sm:text-4xl">Twente</span>
+        <span className="font-display text-3xl font-extrabold tracking-[-0.035em] sm:text-5xl">Twente</span>
         <span className="whitespace-nowrap text-right text-[0.625rem] leading-tight text-muted">
           Kaart: CBS/PDOK
           <br />© OpenStreetMap-bijdragers

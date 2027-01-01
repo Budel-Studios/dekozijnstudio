@@ -40,7 +40,6 @@ export default function InspiratiePage() {
             <div key={beeld.src} className="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
               <InspiratieBeeld
                 beeld={beeld}
-                corner={i === 0}
                 caption={false}
                 ratio={beeld.height > beeld.width ? "aspect-[4/5] sm:aspect-[4/3]" : "aspect-[4/3] lg:aspect-[3/2]"}
                 sizes="(min-width: 1408px) 840px, (min-width: 1024px) 62vw, 100vw"

@@ -146,7 +146,7 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
             {success ? (
               <div className="flex min-h-0 flex-1 animate-pop-in flex-col">
                 <div className="flex-1 overflow-y-auto px-6 py-8">
-                  <span className="mb-6 grid size-14 place-items-center bg-accent text-ink">
+                  <span className="mb-6 grid size-14 place-items-center rounded-full bg-accent text-ink">
                     <CheckIcon className="size-7" />
                   </span>
                   <h2 id="aanvraag-titel" ref={successTitle} tabIndex={-1} className="text-h3 text-ink outline-none">
@@ -180,7 +180,7 @@ export function AanvraagDrawerProvider({ children }: { children: ReactNode }) {
                     type="button"
                     onClick={close}
                     aria-label="Sluiten"
-                    className="absolute right-4 top-4 grid size-10 place-items-center text-muted transition-colors hover:bg-bg hover:text-ink"
+                    className="absolute right-4 top-4 grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-bg hover:text-ink"
                   >
                     <CloseIcon className="size-6" />
                   </button>

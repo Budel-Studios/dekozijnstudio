@@ -116,7 +116,7 @@ export default async function KennisArtikelPage({
       />
 
       {/* Hero */}
-      <div className="border-b border-border bg-bg py-12 sm:py-16">
+      <div className="bg-sky pb-12 pt-8 sm:pb-16 sm:pt-12">
         <Container>
           <div className="mb-6">
             <Breadcrumbs
@@ -178,8 +178,8 @@ export default async function KennisArtikelPage({
               </div>
 
               {/* In-article CTA */}
-              <div className="mt-12 border border-border bg-accent-soft p-6">
-                <p className="font-display font-semibold text-ink">
+              <div className="mt-12 rounded-md bg-accent-soft p-6">
+                <p className="font-display font-extrabold text-ink">
                   Wat betekent dit voor jouw woning?
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">

@@ -12,7 +12,7 @@
  *    Make that explicit in the hero lead.
  *  - No invented local projects, addresses or customer stories.
  *  - No Enschede page: the homepage serves "kozijnen Enschede".
- *  - metaTitle is the FULL title incl. " | Kozijnstudio" (the route files
+ *  - metaTitle is the FULL title incl. " | Gewoon Puik" (the route files
  *    use `title: { absolute: metaTitle }`).
  *
  * Adding a place = one entry here (soort "plaats"). Route, sitemap and footer
@@ -33,7 +33,7 @@ export type RegioPagina = {
   slug: string;
   naam: string;
   soort: "regio" | "plaats";
-  /** Full title, ending in " | Kozijnstudio". */
+  /** Full title, ending in " | Gewoon Puik". */
   metaTitle: string;
   /** ~140–160 characters, je-vorm, unique per page. */
   metaDescription: string;
@@ -59,13 +59,13 @@ export const REGIO_PAGINAS: RegioPagina[] = [
     slug: "twente",
     naam: "Twente",
     soort: "regio",
-    metaTitle: "Kozijnen in Twente en ons werkgebied | Kozijnstudio",
+    metaTitle: "Kozijnen in Twente en ons werkgebied | Gewoon Puik",
     metaDescription:
-      "Kozijnstudio werkt vanuit Enschede in Twente. Bekijk ons werkgebied en bespreek de mogelijkheden voor jouw adres en project.",
+      "Gewoon Puik werkt vanuit Enschede in Twente. Bekijk ons werkgebied en bespreek de mogelijkheden voor jouw adres en project.",
     heroTitel: "Vanuit Enschede aan het werk in Twente",
     kaartRegel: "Heel Twente vanuit Enschede",
     heroLead:
-      "Kozijnstudio werkt vanuit Enschede. Van daaruit leveren we kunststof, houten en aluminium kozijnen in Twente en regelen we de montage. Twijfel je of jouw adres bij ons werkgebied hoort? Vraag het ons gerust.",
+      "Gewoon Puik werkt vanuit Enschede. Van daaruit leveren we kunststof, houten en aluminium kozijnen in Twente en regelen we de montage. Twijfel je of jouw adres bij ons werkgebied hoort? Vraag het ons gerust.",
     lokaleUsps: [
       "We werken vanuit Enschede; ons werkgebied is Twente",
       "Voordat er iets besteld wordt, meten we bij je thuis in",
@@ -108,7 +108,7 @@ export const REGIO_PAGINAS: RegioPagina[] = [
       {
         question: "Doen jullie ook het bouwkundige werk?",
         answer:
-          "Ja, als je woning dat vraagt. De Kozijnstudio is een handelsnaam van MTB Bouw B.V., een bouwbedrijf. Een opening vergroten, een nieuwe latei plaatsen, metselwerk herstellen of de binnenafwerking: dat kan MTB Bouw uitvoeren. In je voorstel staat het bouwkundige werk apart, zodat je ziet wat waarvoor is.",
+          "Ja, als je woning dat vraagt. Gewoon Puik is een handelsnaam van MTB Bouw B.V., een bouwbedrijf. Een opening vergroten, een nieuwe latei plaatsen, metselwerk herstellen of de binnenafwerking: dat kan MTB Bouw uitvoeren. In je voorstel staat het bouwkundige werk apart, zodat je ziet wat waarvoor is.",
       },
       {
         question: "Hoe gaat het verder na mijn aanvraag?",
@@ -126,7 +126,7 @@ export const REGIO_PAGINAS: RegioPagina[] = [
     slug: "hengelo",
     naam: "Hengelo",
     soort: "plaats",
-    metaTitle: "Kozijnen in Hengelo | Kozijnstudio",
+    metaTitle: "Kozijnen in Hengelo | Gewoon Puik",
     metaDescription:
       "Nieuwe kozijnen in Hengelo? Lees waar je op let bij een wederopbouwpand, een huis in Tuindorp 't Lansink of een woning uit de jaren 70. Plan een adviesgesprek.",
     heroTitel: "Kozijnen in Hengelo, passend bij de bouwperiode van je woning",
@@ -184,7 +184,7 @@ export const REGIO_PAGINAS: RegioPagina[] = [
     slug: "almelo",
     naam: "Almelo",
     soort: "plaats",
-    metaTitle: "Kozijnen in Almelo en West-Twente | Kozijnstudio",
+    metaTitle: "Kozijnen in Almelo en West-Twente | Gewoon Puik",
     metaDescription:
       "Kozijnen vervangen in Almelo of West-Twente? Lees hoe je een oudere woning stap voor stap verduurzaamt met nieuwe kozijnen en glas, en plan een adviesgesprek.",
     heroTitel: "Kozijnen in Almelo: verduurzamen met een duidelijk plan",
@@ -241,7 +241,7 @@ export const REGIO_PAGINAS: RegioPagina[] = [
     slug: "oldenzaal",
     naam: "Oldenzaal",
     soort: "plaats",
-    metaTitle: "Kozijnen in Oldenzaal en Noordoost-Twente | Kozijnstudio",
+    metaTitle: "Kozijnen in Oldenzaal en Noordoost-Twente | Gewoon Puik",
     metaDescription:
       "Kozijnen in Oldenzaal of Noordoost-Twente? Lees waar je op let bij een pand in de binnenstad, bij roeden en bij de bereikbaarheid, en plan een adviesgesprek.",
     heroTitel: "Kozijnen in Oldenzaal, van binnenstad tot Noordoost-Twente",
@@ -294,7 +294,7 @@ export const REGIO_PAGINAS: RegioPagina[] = [
     slug: "haaksbergen",
     naam: "Haaksbergen",
     soort: "plaats",
-    metaTitle: "Kozijnen in Haaksbergen | Kozijnstudio",
+    metaTitle: "Kozijnen in Haaksbergen | Gewoon Puik",
     metaDescription:
       "Kozijnen of een schuifpui in Haaksbergen, Buurse of Sint Isidorushoeve? Lees waar je op let bij grote raampartijen en erven, en plan een adviesgesprek.",
     heroTitel: "Kozijnen in Haaksbergen: ruim wonen, grote ramen",

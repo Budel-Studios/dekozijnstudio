@@ -52,31 +52,31 @@ function voorstelHtml(fields: Array<[string, string]>, replyHint: string): strin
     .map(
       ([label, value]) => `
       <tr>
-        <td style="padding:10px 14px;border-bottom:1px solid #dcddd8;font-weight:600;color:#23272a;width:200px;vertical-align:top;">${escapeHtml(label)}</td>
-        <td style="padding:10px 14px;border-bottom:1px solid #dcddd8;color:#23272a;white-space:pre-wrap;">${escapeHtml(value)}</td>
+        <td style="padding:10px 14px;border-bottom:1px solid #d3daee;font-weight:600;color:#16205c;width:200px;vertical-align:top;">${escapeHtml(label)}</td>
+        <td style="padding:10px 14px;border-bottom:1px solid #d3daee;color:#16205c;white-space:pre-wrap;">${escapeHtml(value)}</td>
       </tr>`,
     )
     .join("");
   return `<!doctype html>
 <html lang="nl">
-<body style="margin:0;background:#f7f5f4;font-family:Arial,Helvetica,sans-serif;color:#23272a;">
+<body style="margin:0;background:#cde6fb;font-family:Arial,Helvetica,sans-serif;color:#16205c;">
   <div style="max-width:640px;margin:0 auto;padding:24px;">
-    <div style="background:#23272a;color:#fff;padding:20px 24px;">
+    <div style="background:#16205c;color:#fff;padding:20px 24px;">
       <p style="margin:0;font-size:18px;font-weight:700;">Nieuwe aanvraag: voorstel</p>
-      <p style="margin:6px 0 0;font-size:13px;color:#ff5738;">Kozijnstudio &middot; via website</p>
+      <p style="margin:6px 0 0;font-size:13px;color:#ff8a1f;">Gewoon Puik &middot; via website</p>
     </div>
-    <div style="background:#fff;border:1px solid #dcddd8;border-top:none;padding:8px 0;">
+    <div style="background:#fff;border:1px solid #d3daee;border-top:none;padding:8px 0;">
       <table style="width:100%;border-collapse:collapse;font-size:14px;">${rows}
       </table>
     </div>
-    <p style="font-size:12px;color:#646b6d;margin-top:16px;">${escapeHtml(replyHint)}</p>
+    <p style="font-size:12px;color:#4b5381;margin-top:16px;">${escapeHtml(replyHint)}</p>
   </div>
 </body>
 </html>`;
 }
 
 /**
- * Sends a "Plan een adviesgesprek" request to the Kozijnstudio mailbox.
+ * Sends a "Plan een adviesgesprek" request to the Gewoon Puik mailbox.
  * Photos travel as e-mail attachments only — they are never stored or
  * published by the website. Resolves ok only after the SMTP server accepted
  * the message, so the visitor never sees a false success.
@@ -94,10 +94,10 @@ export async function sendVoorstelEmail(
   // 1. The lead — this is what counts.
   const lead = await deliverMail({
     to: LEAD_MAILBOX,
-    fromName: "Kozijnstudio — website",
+    fromName: "Gewoon Puik — website",
     ...(c.email ? { replyTo: `"${c.naam}" <${c.email}>` } : {}),
-    subject: `Kozijnstudio-aanvraag — ${c.naam} (${data.locatie})`,
-    text: `Nieuwe aanvraag via Kozijnstudio\n\n${fields
+    subject: `Gewoon Puik-aanvraag — ${c.naam} (${data.locatie})`,
+    text: `Nieuwe aanvraag via Gewoon Puik\n\n${fields
       .map(([l, v]) => `${l}: ${v}`)
       .join("\n")}\n\n${replyHint}\n`,
     html: voorstelHtml(fields, replyHint),
@@ -111,9 +111,9 @@ export async function sendVoorstelEmail(
     const recap = summarize(data);
     const confirm = await deliverMail({
       to: c.email,
-      fromName: "Kozijnstudio",
+      fromName: "Gewoon Puik",
       replyTo: LEAD_MAILBOX,
-      subject: "Je aanvraag bij Kozijnstudio is binnen",
+      subject: "Je aanvraag bij Gewoon Puik is binnen",
       text: [
         `Hoi ${c.naam},`,
         "",
@@ -123,7 +123,7 @@ export async function sendVoorstelEmail(
         ...recap.map(([l, v]) => `- ${l}: ${v}`),
         "",
         "Groet,",
-        "Kozijnstudio",
+        "Gewoon Puik",
       ].join("\n"),
       html: confirmationHtml(c.naam, recap),
     });
@@ -136,21 +136,21 @@ function confirmationHtml(naam: string, recap: Array<[string, string]>): string 
   const rows = recap
     .map(
       ([l, v]) =>
-        `<tr><td style="padding:8px 12px;border-bottom:1px solid #dcddd8;color:#646b6d;width:180px;">${escapeHtml(l)}</td><td style="padding:8px 12px;border-bottom:1px solid #dcddd8;color:#23272a;">${escapeHtml(v)}</td></tr>`,
+        `<tr><td style="padding:8px 12px;border-bottom:1px solid #d3daee;color:#4b5381;width:180px;">${escapeHtml(l)}</td><td style="padding:8px 12px;border-bottom:1px solid #d3daee;color:#16205c;">${escapeHtml(v)}</td></tr>`,
     )
     .join("");
-  return `<!doctype html><html lang="nl"><body style="margin:0;background:#f7f5f4;font-family:Arial,Helvetica,sans-serif;color:#23272a;">
+  return `<!doctype html><html lang="nl"><body style="margin:0;background:#cde6fb;font-family:Arial,Helvetica,sans-serif;color:#16205c;">
   <div style="max-width:600px;margin:0 auto;padding:24px;">
-    <div style="background:#23272a;color:#fff;padding:20px 24px;">
+    <div style="background:#16205c;color:#fff;padding:20px 24px;">
       <p style="margin:0;font-size:18px;font-weight:700;">Je aanvraag is binnen</p>
-      <p style="margin:6px 0 0;font-size:13px;color:#ff5738;">Kozijnstudio</p>
+      <p style="margin:6px 0 0;font-size:13px;color:#ff8a1f;">Gewoon Puik</p>
     </div>
-    <div style="background:#fff;border:1px solid #dcddd8;border-top:none;padding:20px 24px;">
+    <div style="background:#fff;border:1px solid #d3daee;border-top:none;padding:20px 24px;">
       <p style="margin:0 0 12px;font-size:15px;line-height:1.6;">Hoi ${escapeHtml(naam)},</p>
       <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">Bedankt voor je aanvraag. We bekijken je wensen en nemen contact met je op om de volgende stap te bespreken.</p>
       <p style="margin:0 0 8px;font-size:13px;font-weight:700;">Dit heb je ons gestuurd</p>
       <table style="width:100%;border-collapse:collapse;font-size:14px;">${rows}</table>
-      <p style="margin:20px 0 0;font-size:15px;">Groet,<br><strong>Kozijnstudio</strong></p>
+      <p style="margin:20px 0 0;font-size:15px;">Groet,<br><strong>Gewoon Puik</strong></p>
     </div>
   </div>
 </body></html>`;
@@ -171,8 +171,8 @@ export async function sendProjectEmail(input: {
     .map((it, idx) => {
       const summary = buildHandoff(it.config, it.montageChecked).summary;
       const pi = project.perItem[idx];
-      return `<div style="margin:14px 0;border:1px solid #dcddd8;">
-        <p style="margin:0;padding:8px 12px;background:#23272a;color:#ff5738;font-weight:700;font-size:13px;">Kozijn ${idx + 1} — ${escapeHtml(formatEuro(pi.brutoInclBtw))} incl. btw</p>
+      return `<div style="margin:14px 0;border:1px solid #d3daee;">
+        <p style="margin:0;padding:8px 12px;background:#16205c;color:#ff8a1f;font-weight:700;font-size:13px;">Kozijn ${idx + 1} — ${escapeHtml(formatEuro(pi.brutoInclBtw))} incl. btw</p>
         <pre style="margin:0;padding:10px 12px;white-space:pre-wrap;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#333;">${escapeHtml(summary)}</pre>
       </div>`;
     })
@@ -180,17 +180,17 @@ export async function sendProjectEmail(input: {
 
   const isdeRow =
     t.isde.subsidie > 0
-      ? `<tr><td colspan="2" style="padding:6px 12px;">ISDE-subsidie (indicatief, via RVO)</td><td style="padding:6px 12px;text-align:right;color:#b93522;">− ${formatEuro(t.isde.subsidie)}</td></tr>
+      ? `<tr><td colspan="2" style="padding:6px 12px;">ISDE-subsidie (indicatief, via RVO)</td><td style="padding:6px 12px;text-align:right;color:#2b3fb0;">− ${formatEuro(t.isde.subsidie)}</td></tr>
          <tr><td colspan="2" style="padding:6px 12px;font-weight:600;">Netto investering (na ISDE)</td><td style="padding:6px 12px;text-align:right;font-weight:600;">${formatEuro(t.nettoInvestering)}</td></tr>`
       : "";
 
-  const html = `<!doctype html><html lang="nl"><body style="margin:0;background:#f7f5f4;font-family:Arial,Helvetica,sans-serif;color:#23272a;">
+  const html = `<!doctype html><html lang="nl"><body style="margin:0;background:#cde6fb;font-family:Arial,Helvetica,sans-serif;color:#16205c;">
   <div style="max-width:680px;margin:0 auto;padding:24px;">
-    <div style="background:#23272a;color:#fff;padding:20px 24px;">
+    <div style="background:#16205c;color:#fff;padding:20px 24px;">
       <p style="margin:0;font-size:18px;font-weight:700;">Nieuwe projectaanvraag — ${project.itemCount} kozijn(en)</p>
-      <p style="margin:6px 0 0;font-size:13px;color:#ff5738;">Kozijnstudio · via website</p>
+      <p style="margin:6px 0 0;font-size:13px;color:#ff8a1f;">Gewoon Puik · via website</p>
     </div>
-    <div style="background:#fff;border:1px solid #dcddd8;border-top:none;padding:16px 24px;">
+    <div style="background:#fff;border:1px solid #d3daee;border-top:none;padding:16px 24px;">
       <h3 style="margin:8px 0;font-size:15px;">Klant</h3>
       <p style="margin:0;font-size:14px;line-height:1.6;">
         ${escapeHtml(c.naam)}<br>${escapeHtml(c.email)} · ${escapeHtml(c.telefoon)}<br>
@@ -205,10 +205,10 @@ export async function sendProjectEmail(input: {
       <table style="width:100%;border-collapse:collapse;font-size:14px;">
         <tr><td colspan="2" style="padding:6px 12px;">Kozijnen (incl. btw)</td><td style="padding:6px 12px;text-align:right;">${formatEuro(t.productInclBtw)}</td></tr>
         <tr><td colspan="2" style="padding:6px 12px;">Montage & werk (incl. btw)</td><td style="padding:6px 12px;text-align:right;">${formatEuro(t.montage.subtotaalInclBtw)}</td></tr>
-        <tr><td colspan="2" style="padding:8px 12px;border-top:1px solid #dcddd8;font-weight:700;">Bruto (incl. btw)</td><td style="padding:8px 12px;text-align:right;border-top:1px solid #dcddd8;font-weight:700;">${formatEuro(t.brutoInclBtw)}</td></tr>
+        <tr><td colspan="2" style="padding:8px 12px;border-top:1px solid #d3daee;font-weight:700;">Bruto (incl. btw)</td><td style="padding:8px 12px;text-align:right;border-top:1px solid #d3daee;font-weight:700;">${formatEuro(t.brutoInclBtw)}</td></tr>
         <tr><td colspan="2" style="padding:2px 12px;font-size:12px;color:#777;">waarvan btw (${MONTAGE.btwPercentage}%)</td><td style="padding:2px 12px;text-align:right;font-size:12px;color:#777;">${formatEuro(t.btwBedrag)}</td></tr>
         ${isdeRow}
-        <tr><td colspan="3" style="padding:10px 12px 2px;font-size:12px;color:#ff5738;background:#23272a;">BETALING</td></tr>
+        <tr><td colspan="3" style="padding:10px 12px 2px;font-size:12px;color:#ff8a1f;background:#16205c;">BETALING</td></tr>
         <tr><td colspan="2" style="padding:6px 12px;">Aanbetaling bij opdracht</td><td style="padding:6px 12px;text-align:right;">${formatEuro(t.aanbetaling)}</td></tr>
         <tr><td colspan="2" style="padding:6px 12px;">Restant bij oplevering</td><td style="padding:6px 12px;text-align:right;">${formatEuro(t.restantBijOplevering)}</td></tr>
       </table>
@@ -218,7 +218,7 @@ export async function sendProjectEmail(input: {
 </body></html>`;
 
   const text = [
-    `Nieuwe projectaanvraag — ${project.itemCount} kozijn(en) — Kozijnstudio`,
+    `Nieuwe projectaanvraag — ${project.itemCount} kozijn(en) — Gewoon Puik`,
     ``,
     `Klant: ${c.naam} · ${c.email} · ${c.telefoon} · ${c.postcode.toUpperCase()} ${c.plaats}`,
     c.opmerkingen ? `Opmerkingen: ${c.opmerkingen}` : ``,
@@ -243,7 +243,7 @@ export async function sendProjectEmail(input: {
     input.pdfBase64 && input.pdfBase64.length > 0
       ? [
           {
-            filename: "projectaanvraag-dekozijnstudio.pdf",
+            filename: "projectaanvraag-gewoonpuik.pdf",
             content: Buffer.from(input.pdfBase64, "base64"),
             contentType: "application/pdf",
           },
@@ -252,9 +252,9 @@ export async function sendProjectEmail(input: {
 
   return deliverMail({
     to: LEAD_MAILBOX,
-    fromName: "Kozijnstudio — website",
+    fromName: "Gewoon Puik — website",
     replyTo: `"${c.naam}" <${c.email}>`,
-    subject: `Kozijnstudio-project — ${c.naam} (${c.plaats}) — ${project.itemCount} kozijn(en)`,
+    subject: `Gewoon Puik-project — ${c.naam} (${c.plaats}) — ${project.itemCount} kozijn(en)`,
     text,
     html,
     attachments,

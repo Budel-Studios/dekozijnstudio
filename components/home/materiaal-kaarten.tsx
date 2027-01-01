@@ -34,8 +34,8 @@ export function MateriaalKaarten() {
     <ul className="grid gap-12 md:grid-cols-3 md:gap-6 xl:gap-8">
       {MATERIALEN.map((m) => (
         <li key={m.href} className="flex">
-          <Link href={m.href} className="group flex w-full flex-col border-b border-border pb-5 hover:border-ink">
-            <div className="relative aspect-[4/3] overflow-hidden bg-border">
+          <Link href={m.href} className="group flex w-full flex-col">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-border">
               <Image
                 src={m.beeld.src}
                 alt={m.beeld.alt}

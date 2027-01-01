@@ -138,7 +138,7 @@ export default function KunststofKozijnenPage() {
         title="Kunststof kozijnen voor jouw woning in Twente"
         lead="Kunststof wordt veel gekozen bij het vervangen van kozijnen: weinig onderhoud, veel kleuren en goed te combineren met isolerend glas. Hieronder lees je welke keuzes je maakt en waar je op let."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Kunststof kozijnen" }]}
-        media={<MateriaalBeeld beeld={inspiratieBeelden.kunststof} />}
+        media={<MateriaalBeeld beeld={inspiratieBeelden.kunststof} opmerking="Wanneer ga je schilderen?" antwoord="Niet." />}
         actions={
           <>
             <Button href="/offerte">Plan een adviesgesprek</Button>
@@ -160,7 +160,7 @@ export default function KunststofKozijnenPage() {
             </p>
             <FeatureList className="mt-6" items={toepassingen} />
           </div>
-          <div className="border border-border bg-bg p-7">
+          <div className="rounded-lg bg-peach p-7">
             <h2 className="text-h3 text-ink">Wanneer een ander materiaal logischer is</h2>
             <p className="mt-3 leading-relaxed text-ink/70">
               Bij monumenten en beschermde gevels stelt de gemeente vaak eisen aan materiaal en detaillering; dan is hout
@@ -189,7 +189,7 @@ export default function KunststofKozijnenPage() {
           <h2 className="mt-4 text-h2 text-ink">Wat je kiest bij kunststof kozijnen</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {keuzes.map((k) => (
-              <article key={k.titel} className="border border-border bg-surface p-7">
+              <article key={k.titel} className="rounded-lg border border-border bg-surface p-7">
                 <h3 className="text-lg text-ink">{k.titel}</h3>
                 <p className="mt-2 leading-relaxed text-ink/70">{k.tekst}</p>
               </article>

@@ -2,51 +2,56 @@
 @plugin "@tailwindcss/typography";
 
 /*
-  Kozijnstudio — design tokens (Tailwind v4, CSS-based @theme).
-  MERKSTIJL DEC 2026 (keuze gebruiker 17-12-2026): slank hoeklogo, antraciet en
-  fel koraaloranje op gebroken wit, Manrope. Vervangt de groene rebrand.
+  Gewoon Puik — design tokens (Tailwind v4, CSS-based @theme).
+  MERKSTIJL JAN 2027 (keuze eigenaar 1-1-2027): dezelfde speelse stijl als Jimmik
+  (ook een merk van MTB Bouw), met een eigen logo en eigen kleuren: nachtblauw,
+  lucht, perzik, boter en één oranje lampje. Letter: Figtree.
   Elke kleur is een CSS-variabele (--color-…) en een Tailwind-klasse (bg-…, text-…).
 
-  Contrast (WCAG AA, gemeten):
-  - ink op bg 13,9:1 · ink op accent 4,8:1 · muted op bg 5,0:1, op wit 5,4:1
-  - accent-ink op bg 5,4:1 · accent op dark 4,8:1
-  - accent op bg 2,9:1: dus NOOIT als tekst op licht. Gebruik daar accent-ink.
+  Contrast (WCAG AA, gemeten op wit / lucht / perzik / boter):
+  - ink 15,1 / 11,7 / 11,4 / 12,3 · muted 7,4 / 5,7 / 5,6 / 6,0
+  - accent-ink 8,6 / 6,7 / 6,5 / 7,0 · border-strong 4,2 / 3,2 / 3,2 / 3,4
+  - ink op accent 6,4 · accent op dark 6,4
+  - accent op wit 2,4: dus NOOIT als tekst op licht. Gebruik daar ink of accent-ink.
 */
 @theme {
-  --color-bg: #f7f5f4; /* hoofdachtergrond */
-  --color-surface: #ffffff; /* enkele vlakken en formulieren */
-  --color-ink: #23272a; /* tekst, ook op accent */
-  --color-muted: #646b6d; /* toelichting */
-  --color-accent: #ff5738; /* primaire knop, hoekmotief, klein accent */
-  --color-accent-hover: #ff7a61; /* lichter: de tekst wordt leesbaarder (5,9:1) */
-  --color-accent-soft: #fff0eb; /* zacht vlak: gekozen optie, opmerking */
-  --color-accent-ink: #b93522; /* kleine oranje tekst en links op licht */
-  --color-border: #dcddd8; /* scheidingslijnen */
-  --color-border-strong: #7f8587; /* rand van velden (3,4:1) */
-  --color-dark: #23272a; /* donkere secties */
+  --color-bg: #ffffff; /* hoofdachtergrond */
+  --color-surface: #ffffff; /* formulieren, tekstwolkjes, kaarten */
+  --color-sky: #cde6fb; /* lucht: het vlak dat je het meest gebruikt */
+  --color-peach: #ffd8c6; /* perzik: warm vlak */
+  --color-butter: #ffe79e; /* boter: vrolijk vlak */
+  --color-ink: #16205c; /* nachtblauw: tekst, ook op accent */
+  --color-muted: #4b5381; /* toelichting */
+  --color-accent: #ff8a1f; /* het lampje: primaire knop en één ding per beeld */
+  --color-accent-hover: #ffa24d; /* lichter: de tekst wordt leesbaarder (7,5:1) */
+  --color-accent-soft: #fff3ce; /* zacht vlak: gekozen optie, opmerking */
+  --color-accent-ink: #2b3fb0; /* links, cijfers en icoontjes op licht */
+  --color-border: #d3daee; /* scheidingslijnen */
+  --color-border-strong: #6f7aa8; /* rand van velden */
+  --color-dark: #16205c; /* donkere secties */
   --color-on-dark: #ffffff;
   --color-error: #b42318; /* altijd samen met tekst */
 
-  /* Manrope, zelf gehost (app/fonts) via next/font/local in app/layout.tsx */
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system,
+  /* Figtree, zelf gehost (app/fonts) via next/font/local in app/layout.tsx */
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
-  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 
   /* Fluid type scale */
-  --text-h1: clamp(2.375rem, 1.7rem + 3.4vw, 5rem); /* 38–80 px, homepage */
-  --text-h1--line-height: 1.08;
-  --text-h1--letter-spacing: -0.03em;
-  --text-h1-page: clamp(2.375rem, 1.9rem + 2.4vw, 4rem); /* 38–64 px, vervolgpagina's */
-  --text-h1-page--line-height: 1.1;
-  --text-h1-page--letter-spacing: -0.03em;
-  --text-h2: clamp(1.75rem, 1.4rem + 1.7vw, 3rem); /* 28–48 px */
-  --text-h2--line-height: 1.15;
-  --text-h2--letter-spacing: -0.025em;
-  --text-h3: clamp(1.5rem, 1.4rem + 0.4vw, 1.75rem); /* 24–28 px */
-  --text-h3--line-height: 1.25;
-  --text-h3--letter-spacing: -0.015em;
+  --text-h1: clamp(3.125rem, 1.9rem + 5.2vw, 6.5rem); /* 50–104 px, slogan en grote antwoorden */
+  --text-h1--line-height: 0.98;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h1-page: clamp(2.5rem, 1.9rem + 2.8vw, 4.5rem); /* 40–72 px, vervolgpagina's */
+  --text-h1-page--line-height: 1.02;
+  --text-h1-page--letter-spacing: -0.035em;
+  --text-h2: clamp(1.875rem, 1.5rem + 1.7vw, 3.125rem); /* 30–50 px */
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: clamp(1.375rem, 1.3rem + 0.4vw, 1.625rem); /* 22–26 px */
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.02em;
   --text-lg: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); /* intro */
-  --text-lg--line-height: 1.6;
+  --text-lg--line-height: 1.5;
   --text-base: clamp(1rem, 0.96rem + 0.17vw, 1.125rem); /* lopende tekst 16–18 px */
   --text-base--line-height: 1.6;
   --text-xs: 0.8125rem; /* kleine labels 13 px */
@@ -54,10 +59,13 @@
   --text-sm: 0.9375rem; /* toelichting in tabellen, kaarten en formulieren */
   --text-sm--line-height: 1.55;
 
-  /* Radius 0–4 px: alleen knoppen en velden zijn licht afgerond */
+  /* Rond, zoals de wolkjes. Knoppen en menubalk: rounded-full. */
   --radius-*: initial;
-  --radius-xs: 2px;
-  --radius-sm: 4px;
+  --radius-xs: 6px;
+  --radius-sm: 12px; /* velden */
+  --radius-md: 20px; /* tekstwolkjes, kleine kaarten */
+  --radius-lg: 28px; /* kaarten */
+  --radius-xl: 40px; /* grote foto's */
 
   /* Ruimte tussen secties: 56–72 px mobiel, 96–120 px desktop */
   --spacing-section: clamp(3.5rem, 2.5rem + 4.2vw, 7.5rem);
@@ -114,8 +122,8 @@
   .prose h3,
   .prose h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    font-weight: 500;
+    letter-spacing: -0.025em;
+    font-weight: 800;
   }
 
   .prose a {
@@ -140,7 +148,9 @@
     font-style: normal;
     font-weight: 500;
     background-color: var(--color-accent-soft);
-    padding: 0.75rem 1.25rem;
+    border-left: 0;
+    border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 0;
+    padding: 1rem 1.5rem;
   }
 
   .prose table {
@@ -172,14 +182,13 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 400; /* grote koppen licht; tussenkoppen 500 */
-    letter-spacing: -0.025em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   h3,
   h4 {
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
   /* Lopende tekst: maximaal ca. 65 tekens. Elke max-w-klasse gaat voor. */
@@ -187,7 +196,7 @@
     max-width: 65ch;
   }
 
-  /* Zichtbare focus (WCAG AA): antraciet op licht, koraaloranje op donkere
+  /* Zichtbare focus (WCAG AA): nachtblauw op licht, oranje op donkere
      vlakken (contactsectie, footer: markeer die met data-tone="dark"). */
   :root {
     --focus-ring: var(--color-ink);
@@ -227,14 +236,37 @@
   }
 }
 
-/* Klein label in hoofdletters. Samen met het logo de enige plek met ruime
-   letterspatiëring. */
+/* Klein label boven een kop: gewone letters, vet. */
 @utility label-caps {
-  font-size: 0.8125rem;
+  font-size: 1rem;
   line-height: 1.4;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 600;
+  letter-spacing: -0.005em;
+  font-weight: 700;
+}
+
+/* Zachte secties wisselen vanzelf van kleur: boter, lucht, perzik. */
+[data-tone="soft"] {
+  background-color: var(--color-sky);
+}
+:nth-child(3n + 1 of [data-tone="soft"]) {
+  background-color: var(--color-butter);
+}
+:nth-child(3n of [data-tone="soft"]) {
+  background-color: var(--color-peach);
+}
+/* Twee witte secties onder elkaar: geen dubbele ruimte ertussen. */
+section[data-tone="paper"] + section[data-tone="paper"] {
+  padding-top: 0;
+}
+/* Lijnen op een kleurvlak: nachtblauw, anders vallen ze weg. */
+[data-tone="soft"],
+.bg-sky,
+.bg-peach,
+.bg-butter {
+  --color-border: color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+[data-tone="soft"] .bg-surface {
+  --color-border: #d3daee;
 }
 
 /* Nummering (01, 02 …) */
@@ -245,6 +277,18 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Koppen in artikelen: buiten de lagen, want de typography-plugin staat in
+   utilities en wint anders. */
+.prose :is(h2, h3, h4) {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.prose :is(h2, h3, h4) a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
 /* The mobile action bar stays out of sight and out of the tab order while
    the full-screen mobile menu is open (site-header sets data-menu-open). */
 html[data-menu-open] [data-actiebalk] {
@@ -253,12 +297,12 @@ html[data-menu-open] [data-actiebalk] {
 
 /* =====================================================================
  * Twente-kaart (werkgebied) — dezelfde kaart als op mtbbouw.com.
- * Land = antraciet, wegen wit, actieve gemeente = koraaloranje. Vierkante plaatsmarkers.
+ * Land = nachtblauw, wegen wit, actieve gemeente = oranje.
  * ===================================================================== */
 .twente-map {
   --map-land: var(--color-ink);
   --map-road: #ffffff;
-  --map-border: #7f8587;
+  --map-border: #6f7aa8;
   --map-accent: var(--color-accent);
   --map-bg: var(--color-surface);
 }
@@ -305,7 +349,7 @@ html[data-menu-open] [data-actiebalk] {
   pointer-events: none;
 }
 .twente-map .map-dot[data-page="true"] {
-  fill: var(--map-accent);
+  fill: var(--color-butter);
 }
 .twente-map .map-dot[data-active="true"] {
   fill: var(--map-land);

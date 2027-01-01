@@ -164,9 +164,9 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_340px] lg:items-start">
       {/* ── Wizard panel ── */}
-      <div className="order-2 border border-border bg-surface p-6 sm:p-8 lg:order-1">
+      <div className="order-2 rounded-lg border border-border bg-surface p-6 sm:p-8 lg:order-1">
         {preselectedLabel && (
-          <div className="mb-6 flex items-center gap-2.5 border border-accent/40 bg-accent-soft px-4 py-2.5 text-sm text-ink/75">
+          <div className="mb-6 flex items-center gap-2.5 rounded-sm border border-accent/40 bg-accent-soft px-4 py-2.5 text-sm text-ink/75">
             <span aria-hidden className="size-1.5 bg-accent" />
             Gekozen product: <strong className="font-semibold text-ink">{preselectedLabel}</strong>
           </div>
@@ -185,7 +185,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
               <div
                 key={i}
                 className={cn(
-                  "h-1.5 flex-1 transition-colors",
+                  "h-1.5 flex-1 rounded-full transition-colors",
                   i <= step ? "bg-accent" : "bg-border",
                 )}
               />
@@ -330,12 +330,12 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
                           aria-pressed={active}
                           title={k.ral ? `${k.label} (${k.ral})` : k.label}
                           className={cn(
-                            "flex items-center gap-2 border py-1.5 pl-1.5 pr-3 text-xs font-medium transition-colors",
+                            "flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3 text-xs font-medium transition-colors",
                             active ? "border-accent-ink bg-accent-soft text-ink" : "border-border text-ink/70 hover:bg-bg",
                           )}
                         >
                           <span
-                            className="size-6 border border-black/10"
+                            className="size-6 rounded-full border border-black/10"
                             style={{ backgroundColor: k.hex }}
                             aria-hidden
                           />
@@ -361,12 +361,12 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
                       aria-pressed={active}
                       title={hs.description}
                       className={cn(
-                        "flex items-center gap-2 border py-1.5 pl-1.5 pr-3 text-xs font-medium transition-colors",
+                        "flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3 text-xs font-medium transition-colors",
                         active ? "border-accent-ink bg-accent-soft text-ink" : "border-border text-ink/70 hover:bg-bg",
                       )}
                     >
                       <span
-                        className="size-6 border border-black/10"
+                        className="size-6 rounded-full border border-black/10"
                         style={{ backgroundColor: hs.value === "zwart" ? "#1c1c1c" : "#cfd2d4" }}
                         aria-hidden
                       />
@@ -386,7 +386,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
                     <label
                       key={o.value}
                       className={cn(
-                        "flex cursor-pointer flex-col border p-4 transition-colors",
+                        "flex cursor-pointer flex-col rounded-sm border p-4 transition-colors",
                         checked ? "border-accent-ink bg-accent-soft" : "border-border hover:bg-bg",
                       )}
                     >
@@ -406,7 +406,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
         {/* ── Step 6: Ventilatie ── */}
         {step === 5 && (
           <Step title="Ventilatierooster" hint="Optioneel, voor frisse lucht in huis. Je kiest zelf de positie en de kleur.">
-            <label className="flex cursor-pointer items-start gap-3 border border-border p-4 transition-colors hover:bg-bg">
+            <label className="flex cursor-pointer items-start gap-3 rounded-sm border border-border p-4 transition-colors hover:bg-bg">
               <input
                 type="checkbox"
                 checked={ventilatieAan}
@@ -447,11 +447,11 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
                           aria-pressed={active}
                           title={k.label}
                           className={cn(
-                            "flex items-center gap-2 border py-1.5 pl-1.5 pr-3 text-xs font-medium transition-colors",
+                            "flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3 text-xs font-medium transition-colors",
                             active ? "border-accent-ink bg-accent-soft text-ink" : "border-border text-ink/70 hover:bg-bg",
                           )}
                         >
-                          <span className="size-6 border border-black/10" style={{ backgroundColor: k.hex }} aria-hidden />
+                          <span className="size-6 rounded-full border border-black/10" style={{ backgroundColor: k.hex }} aria-hidden />
                           {k.label}
                         </button>
                       );
@@ -511,7 +511,7 @@ export function Configurator({ initialProducttype }: { initialProducttype?: stri
         {/* ── Step 9: Resultaat / projectoverzicht ── */}
         {step === 8 && (
           <Step title="Je projectoverzicht">
-            <div className="border border-border bg-accent-soft p-6 text-center">
+            <div className="rounded-md bg-accent-soft p-6 text-center">
               {SHOW_PRODUCT_PRICES ? (
                 <>
                   <p className="text-sm text-muted">
@@ -640,21 +640,21 @@ function LiveSummary({
   ];
 
   return (
-    <aside className="order-1 border border-border bg-bg p-6 lg:order-2 lg:sticky lg:top-32">
+    <aside className="order-1 rounded-lg border border-border bg-bg p-6 lg:order-2 lg:sticky lg:top-32">
       {/* Live tekening (buitenaanzicht) */}
-      <div className="mb-5 border border-border bg-surface p-4">
+      <div className="mb-5 rounded-sm border border-border bg-surface p-4">
         <KozijnPreview config={config} />
-        <p className="mt-2 text-center text-xs uppercase tracking-widest text-muted">
+        <p className="mt-2 text-center text-xs font-semibold text-muted">
           Buitenaanzicht
         </p>
         {profiel?.specs && (
           <dl className="mt-3 space-y-1 border-t border-border pt-3 text-xs">
             {profiel.afbeelding && (
               <div className="mb-2 flex items-center gap-2">
-                <span className="relative block size-10 shrink-0 overflow-hidden border border-border bg-surface">
+                <span className="relative block size-10 shrink-0 overflow-hidden rounded-sm border border-border bg-surface">
                   <Image src={profiel.afbeelding} alt={`Profiel ${profiel.label}`} fill sizes="40px" className="object-contain p-0.5" />
                 </span>
-                <span className="text-[11px] font-medium uppercase tracking-wide text-muted">{profiel.label}</span>
+                <span className="text-[11px] font-semibold text-muted">{profiel.label}</span>
               </div>
             )}
             <SpecRow label="Zichtbreedte" value={`${profiel.specs.kozijnMm[0]} mm`} />
@@ -727,7 +727,7 @@ function SelectCard({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "flex flex-col items-start gap-1 border p-4 text-left transition-colors",
+        "flex flex-col items-start gap-1 rounded-sm border p-4 text-left transition-colors",
         active ? "border-accent-ink bg-accent-soft ring-1 ring-ink/25" : "border-border hover:bg-bg",
       )}
     >
@@ -760,12 +760,12 @@ function ProfielCard({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "flex flex-col items-start gap-1 border p-4 text-left transition-colors",
+        "flex flex-col items-start gap-1 rounded-sm border p-4 text-left transition-colors",
         active ? "border-accent-ink bg-accent-soft ring-1 ring-ink/25" : "border-border hover:bg-bg",
       )}
     >
       {profiel.afbeelding && (
-        <span className="relative mb-2 block h-24 w-full overflow-hidden border border-border bg-surface">
+        <span className="relative mb-2 block h-24 w-full overflow-hidden rounded-sm border border-border bg-surface">
           <Image
             src={profiel.afbeelding}
             alt={`Profiel ${profiel.label}`}

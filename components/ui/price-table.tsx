@@ -27,7 +27,7 @@ export function PriceTable({
   className?: string;
 }) {
   return (
-    <div className={cn("overflow-hidden border border-border", className)}>
+    <div className={cn("overflow-hidden rounded-lg border border-border", className)}>
       <table className="w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>
@@ -53,7 +53,7 @@ export function PriceTable({
               </th>
               <td className="whitespace-nowrap px-5 py-4 text-right text-ink">
                 {row.from && (
-                  <span className="mr-1 text-xs uppercase tracking-wide text-muted">
+                  <span className="mr-1 text-xs font-semibold text-muted">
                     vanaf
                   </span>
                 )}

@@ -13,7 +13,7 @@ type Tone = "paper" | "soft" | "ink";
 const serviceIcons = [WrenchIcon, HomeIcon];
 
 /**
- * Reusable MTB Bouw block — explains in plain words that Kozijnstudio is a
+ * Reusable MTB Bouw block — explains in plain words that Gewoon Puik is a
  * trade name of MTB Bouw B.V. and that MTB Bouw does the building work around
  * kozijnen. Placed on home, montage and bouwkundige aanpassingen. `tone`
  * matches the page background.
@@ -76,7 +76,7 @@ export function MtbBouwBand({
                 >
                   <Icon className={`size-5 ${dark ? "text-accent" : "text-accent-ink"}`} />
                 </div>
-                <h3 className={`font-display font-semibold ${dark ? "text-on-dark" : "text-ink"}`}>
+                <h3 className={`font-display font-extrabold ${dark ? "text-on-dark" : "text-ink"}`}>
                   {service.title}
                 </h3>
                 <p className={`mt-2 text-sm leading-relaxed ${dark ? "text-on-dark/65" : "text-muted"}`}>
@@ -113,7 +113,7 @@ function KozijnwerkBand({ tone }: { tone: Tone }) {
             </Link>
           </div>
         </div>
-        <div className="grid gap-px self-start border border-border bg-border sm:grid-cols-2">
+        <div className="grid gap-px self-start overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
           <div className="bg-surface p-6">
             <h3 className="text-base font-semibold text-ink">Wat MTB Bouw doet</h3>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink/80">

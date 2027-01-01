@@ -39,7 +39,7 @@ export default function ProjectenPage() {
               <Link
                 key={p.slug}
                 href={`/projecten/${p.slug}`}
-                className="group overflow-hidden border border-border bg-surface"
+                className="group overflow-hidden rounded-lg border border-border bg-surface"
               >
                 {foto && (
                   <Image

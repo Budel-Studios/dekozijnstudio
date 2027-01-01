@@ -12,7 +12,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "border border-border bg-surface p-6 sm:p-8",
+        "rounded-lg border border-border bg-surface p-6 sm:p-8",
         className,
       )}
     >

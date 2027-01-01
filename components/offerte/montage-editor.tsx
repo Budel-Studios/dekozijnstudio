@@ -33,7 +33,7 @@ export function MontageEditor({
 
   if (regels.length === 0) {
     return (
-      <p className="border border-border bg-bg px-4 py-3 text-sm text-muted">
+      <p className="rounded-sm border border-border bg-bg px-4 py-3 text-sm text-muted">
         Geen montagewerkzaamheden van toepassing (zonder montage of nog geen
         configuratie).
       </p>
@@ -48,7 +48,7 @@ export function MontageEditor({
         return (
           <div key={categorie}>
             <p className="mb-2 label-caps text-muted">{categorie}</p>
-            <div className="divide-y divide-border border border-border">
+            <div className="divide-y divide-border rounded-sm border border-border">
               {inCat.map((regel) => (
                 <MontageRow
                   key={regel.id}
@@ -63,7 +63,7 @@ export function MontageEditor({
         );
       })}
 
-      <p className="border border-border bg-accent-soft px-4 py-3 text-xs leading-relaxed text-ink/70">
+      <p className="rounded-md bg-accent-soft px-4 py-3 text-xs leading-relaxed text-ink/70">
         <strong className="text-ink">Hoogwerker?</strong> {HOOGWERKER_NOTE}
       </p>
     </div>

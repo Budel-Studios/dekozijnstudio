@@ -15,7 +15,7 @@ export function RelatedArticles({ articles }: { articles: ArticleMeta[] }) {
           <li key={a.slug}>
             <Link
               href={`/kennis/${a.slug}`}
-              className="group flex items-start gap-3 border border-border bg-surface p-4 transition-colors hover:border-ink/40"
+              className="group flex items-start gap-3 rounded-sm border border-border bg-surface p-4 transition-colors hover:border-ink/40"
             >
               <div className="flex-1">
                 <p className="label-caps text-muted">

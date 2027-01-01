@@ -1,18 +1,20 @@
+const VLAK = ["bg-sky", "bg-butter", "bg-peach"];
+
 export type StepItem = { title: string; text: string };
 
-/** Numbered steps next to each other (stacked on mobile), split by thin lines. */
+/** Numbered steps next to each other (stacked on mobile), on flat colour cards. */
 export function StepsRow({ steps }: { steps: StepItem[] }) {
   return (
-    <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
+    <ol className="grid gap-5 md:grid-cols-3">
       {steps.map((step, i) => (
-        <li key={step.title}>
-          <div className="flex items-baseline gap-4 border-b border-border pb-4">
-            <span aria-hidden className="text-h3 text-accent-ink tabular-nums">
-              {String(i + 1).padStart(2, "0")}
+        <li key={step.title} className={`rounded-lg p-7 sm:p-8 ${VLAK[i % 3]}`}>
+          <div className="flex items-baseline gap-3">
+            <span aria-hidden className="text-h3 font-extrabold tabular-nums text-ink">
+              {`${i + 1}.`}
             </span>
             <h3 className="text-h3 text-ink">{step.title}</h3>
           </div>
-          <p className="mt-4 text-muted">{step.text}</p>
+          <p className="mt-3 text-ink">{step.text}</p>
         </li>
       ))}
     </ol>

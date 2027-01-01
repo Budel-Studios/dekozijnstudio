@@ -145,7 +145,7 @@ export default function MontagePage() {
               </Link>
             </p>
           </div>
-          <div className="border border-border bg-bg p-7">
+          <div className="rounded-lg bg-peach p-7">
             <h2 className="text-h3 text-ink">Meer weten over het hele traject?</h2>
             <ul className="mt-4 space-y-3">
               <li>
@@ -180,6 +180,7 @@ export default function MontagePage() {
 
       <CtaBlok
         titel="Je kozijnen laten monteren?"
+        antwoord="Regelen we."
         lead="Vertel ons wat je wilt. Je krijgt een voorstel waarin de montage per onderdeel staat."
         actions={
           <>

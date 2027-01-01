@@ -28,7 +28,7 @@ export function BevestigingDetails() {
     return null;
   }
   return (
-    <div className="mt-8 border border-border bg-surface p-6">
+    <div className="mt-8 rounded-lg border border-border bg-surface p-6">
       <p className="text-sm font-semibold text-ink">Dit heb je ons gestuurd</p>
       <dl className="mt-4 divide-y divide-border text-sm">
         {b.regels.map(([label, value]) => (

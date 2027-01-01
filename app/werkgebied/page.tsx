@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 const data = regioBySlug("twente");
 
 export const metadata = pageMetadata({
-  absoluteTitle: data?.metaTitle ?? "Werkgebied | Kozijnstudio",
+  absoluteTitle: data?.metaTitle ?? "Werkgebied | Gewoon Puik",
   description: data?.metaDescription ?? "",
   path: "/werkgebied",
 });
