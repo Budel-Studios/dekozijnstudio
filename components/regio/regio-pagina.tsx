@@ -37,7 +37,7 @@ const MATERIALEN = [
   },
 ];
 
-const chipClass = "border border-border bg-surface px-3 py-1.5 text-sm text-ink/70";
+const chipClass = "rounded-full border border-border bg-surface px-3 py-1.5 text-sm text-ink/70";
 
 /**
  * Shared template for the werkgebied pages: the regio hub (/werkgebied) and

@@ -106,7 +106,7 @@ export const FEITEN = {
     gecontroleerd: "2026-07-01",
   },
   handelsnaam: {
-    tekst: "De Kozijnstudio is een handelsnaam van MTB Bouw B.V.",
+    tekst: "Gewoon Puik is een handelsnaam van MTB Bouw B.V.",
     status: "verified",
     bron: "data/company.ts (keuze eigenaar)",
     eigenaar: "Robbert",

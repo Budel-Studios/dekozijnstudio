@@ -9,12 +9,12 @@ import { organizationSchema, websiteSchema, jsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
-// Manrope (SIL OFL), self-hosted: no request to Google, and the build needs no
+// Figtree (SIL OFL), self-hosted: no request to Google, and the build needs no
 // network. The logo is an SVG with outlined letters and does not use this font.
-const manrope = localFont({
-  src: "./fonts/manrope-variable.woff2",
-  variable: "--font-manrope",
-  weight: "200 800",
+const figtree = localFont({
+  src: "./fonts/figtree-variable.woff2",
+  variable: "--font-figtree",
+  weight: "300 900",
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
@@ -22,14 +22,14 @@ const manrope = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Kozijnen in Enschede en Twente | Kozijnstudio",
-    template: "%s | Kozijnstudio",
+    default: "Kozijnen in Enschede en Twente | Gewoon Puik",
+    template: "%s | Gewoon Puik",
   },
   description:
     "Nieuwe kozijnen in Enschede of Twente? Vergelijk materialen, bekijk onze werkwijze en plan een adviesgesprek voor jouw woning.",
-  applicationName: "Kozijnstudio",
+  applicationName: "Gewoon Puik",
   openGraph: {
-    siteName: "Kozijnstudio",
+    siteName: "Gewoon Puik",
     locale: "nl_NL",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -44,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="nl"
-      className={`${manrope.variable} h-full antialiased`}
+      className={`${figtree.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -56,7 +56,7 @@ export default function RootLayout({
         <AanvraagDrawerProvider>
           <a
             href="#inhoud"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[70] focus:rounded-sm focus:bg-accent focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink"
           >
             Naar de inhoud
           </a>

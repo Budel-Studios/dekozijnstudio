@@ -115,7 +115,7 @@ export default function AluminiumKozijnenPage() {
           { label: "Kozijnen", href: "/kozijnen" },
           { label: "Aluminium kozijnen" },
         ]}
-        media={<MateriaalBeeld beeld={inspiratieBeelden.aluminium} />}
+        media={<MateriaalBeeld beeld={inspiratieBeelden.aluminium} opmerking="Waar is het kozijn?" antwoord="Goed kijken." />}
         actions={
           <>
             <Button href="/offerte">Plan een adviesgesprek</Button>
@@ -138,7 +138,7 @@ export default function AluminiumKozijnenPage() {
             </p>
             <FeatureList items={pastBij} className="mt-6" />
           </div>
-          <div className="border border-border bg-bg p-7">
+          <div className="rounded-lg bg-peach p-7">
             <h2 className="text-h3 text-ink">Wanneer een ander materiaal logischer is</h2>
             <p className="mt-3 leading-relaxed text-ink/70">
               Bij een klassieke woning met traditionele profilering past hout vaak beter. Weegt het budget zwaar en wil

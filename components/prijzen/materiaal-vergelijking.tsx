@@ -48,7 +48,7 @@ function prijs(materiaal: string, rij: Rij): number {
 export function MateriaalVergelijking() {
   return (
     <div>
-      <div tabIndex={0} role="region" aria-label="Tabel, scroll opzij voor meer" className="overflow-x-auto border border-border">
+      <div tabIndex={0} role="region" aria-label="Tabel, scroll opzij voor meer" className="overflow-x-auto rounded-lg border border-border">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
             <tr className="bg-bg text-ink">
@@ -68,7 +68,7 @@ export function MateriaalVergelijking() {
                 <td className="px-4 py-3 text-ink/70">{rij.afmeting}</td>
                 {MATERIALEN.map((m) => (
                   <td key={m.value} className="whitespace-nowrap px-4 py-3 text-right text-ink">
-                    <span className="mr-1 text-xs uppercase tracking-wide text-muted">vanaf</span>
+                    <span className="mr-1 text-xs font-semibold text-muted">vanaf</span>
                     {formatEuro(prijs(m.value, rij))}
                   </td>
                 ))}

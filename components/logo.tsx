@@ -3,15 +3,19 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 /**
- * Brand mark: two opposite corners that suggest an open square. The top-left
- * corner inherits currentColor, the bottom-right corner is always the accent.
- * Geometry is shared with public/brand/logo-mark.svg — keep in sync.
+ * Brand mark: a window with the light on. The frame inherits currentColor, the
+ * panes are always the accent. Same geometry as public/brand/logo-mark.svg.
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden focusable="false" className={cn("size-8 shrink-0", className)}>
-      <path fill="currentColor" d="M0 0H40V2.44H2.44V40H0Z" />
-      <path fill="var(--color-accent)" d="M64 64H24V61.56H61.56V24H64Z" />
+      <rect width="64" height="64" rx="16" fill="currentColor" />
+      <g fill="var(--color-accent)">
+        <rect x="13" y="13" width="17" height="17" rx="4" />
+        <rect x="34" y="13" width="17" height="17" rx="4" />
+        <rect x="13" y="34" width="17" height="17" rx="4" />
+        <rect x="34" y="34" width="17" height="17" rx="4" />
+      </g>
     </svg>
   );
 }
@@ -20,25 +24,33 @@ export function LogoMark({ className }: { className?: string }) {
 export const WindowMark = LogoMark;
 
 /**
- * Horizontal logo, from the brand SVG files (letters are outlines, so it does
- * not depend on a font). `inverse` for dark backgrounds. Keep a quarter of the
- * mark's height free around it.
+ * Logo from the brand SVG files (letters are outlines, so it does not depend on
+ * a font). One line for the header; `stacked` for the footer and larger spots.
+ * `inverse` for dark backgrounds.
  */
-export function Logo({ inverse = false, className }: { inverse?: boolean; className?: string }) {
+export function Logo({
+  inverse = false,
+  stacked = false,
+  className,
+}: {
+  inverse?: boolean;
+  stacked?: boolean;
+  className?: string;
+}) {
   return (
     <Link
       href="/"
-      aria-label="Kozijnstudio, naar de homepage"
-      className={cn("inline-flex min-h-12 shrink-0 items-center", className)}
+      aria-label="Gewoon Puik kozijnen, naar de homepage"
+      className={cn("inline-flex min-h-12 shrink-0 items-center rounded-xs", className)}
     >
       <Image
-        src={inverse ? "/brand/logo-inverse.svg" : "/brand/logo.svg"}
+        src={`/brand/logo${stacked ? "" : "-regel"}${inverse ? "-inverse" : ""}.svg`}
         alt=""
-        width={285}
-        height={40}
+        width={stacked ? 377 : 794}
+        height={stacked ? 169 : 108}
         unoptimized
         loading={inverse ? "lazy" : "eager"}
-        className="h-7 w-auto sm:h-8 xl:h-10"
+        className={stacked ? "h-24 w-auto" : "h-6 w-auto sm:h-7 xl:h-8"}
       />
     </Link>
   );

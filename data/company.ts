@@ -1,17 +1,19 @@
 /**
  * Bedrijfsgegevens — één bron voor juridische pagina's, footer en contact.
- * Kozijnstudio opereert voorlopig als handelsnaam van MTB Bouw B.V.;
+ * Gewoon Puik (tot januari 2027: Kozijnstudio) is een handelsnaam van MTB Bouw B.V.;
  * alle gegevens hieronder zijn de MTB Bouw-gegevens (keuze eigenaar).
  * Gegevens met [haken] nog te verifiëren/invullen.
  */
 export const company = {
-  /** Merknaam op de site en in het logo (keuze eigenaar, dec 2026) */
-  naam: "Kozijnstudio",
+  /** Merknaam op de site en in het logo (keuze eigenaar, jan 2027) */
+  naam: "Gewoon Puik",
   /**
    * Handelsnaam zoals die al in de juridische teksten stond; ook voor schema.org.
-   * NB: controleer bij de KvK of "Kozijnstudio" ook als handelsnaam is ingeschreven.
+   * NB: controleer bij de KvK of "Gewoon Puik" ook als handelsnaam is ingeschreven.
    */
-  handelsnaam: "De Kozijnstudio",
+  handelsnaam: "Gewoon Puik",
+  /** Vorige naam; blijft in schema.org en de privacyverklaring zolang het domein kozijnstudio.com is. */
+  vorigeNaam: "Kozijnstudio",
   /** Juridische entiteit (voorlopig MTB Bouw B.V. — eigen B.V. volgt mogelijk later) */
   entiteit: "MTB Bouw B.V.",
   moeder: "MTB Bouw",

@@ -51,7 +51,7 @@ export function ProfielTabs({
                 if (e.key === "ArrowLeft") setActive((active - 1 + tabs.length) % tabs.length);
               }}
               className={cn(
-                "flex shrink-0 flex-col items-start gap-1 border px-4 py-3 text-left transition-colors",
+                "flex shrink-0 flex-col items-start gap-1 rounded-sm border px-4 py-3 text-left transition-colors",
                 selected
                   ? "border-accent-ink bg-accent-soft ring-1 ring-ink/25"
                   : "border-border bg-surface hover:bg-bg",
@@ -60,7 +60,7 @@ export function ProfielTabs({
               <span className="text-sm font-medium text-ink">{tab.titel}</span>
               <span
                 className={cn(
-                  "text-[11px] font-semibold uppercase tracking-wide",
+                  "text-[11px] font-semibold",
                   selected ? "text-accent-ink" : "text-muted",
                 )}
               >

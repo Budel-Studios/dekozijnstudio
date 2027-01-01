@@ -49,7 +49,7 @@ export function TwenteMapSection({
       ref={sectionRef}
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-20 overflow-hidden border-t border-border bg-bg text-ink"
+      className="scroll-mt-20 overflow-hidden bg-bg text-ink"
     >
       <Container width="wide" className="py-section">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -93,7 +93,7 @@ export function TwenteMapSection({
                       <span className="min-w-0 flex-1">
                         <span
                           className={cn(
-                            "block text-lg font-medium leading-snug transition-colors",
+                            "block text-lg font-bold leading-snug transition-colors",
                             isActive ? "text-accent-ink" : "text-ink",
                           )}
                         >

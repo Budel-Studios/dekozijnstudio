@@ -54,7 +54,7 @@ export function PriceSummary({
       </dl>
 
       {/* Betaalsplitsing */}
-      <div className="mt-4 border border-border bg-surface p-4">
+      <div className="mt-4 rounded-sm border border-border bg-surface p-4">
         <p className="label-caps text-muted">Betaling</p>
         {SHOW_PRODUCT_PRICES ? (
           <>

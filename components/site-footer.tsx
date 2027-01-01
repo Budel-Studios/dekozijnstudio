@@ -16,14 +16,14 @@ export function SiteFooter() {
     <footer className="bg-dark pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-on-dark lg:pb-0" data-tone="dark">
       <div className="mx-auto w-full max-w-[88rem] px-5 sm:px-6 lg:px-12 xl:px-16">
         {/* Columns: brand, sitemap, contact */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 border-t border-on-dark/20 py-16 sm:grid-cols-3 lg:grid-cols-4 lg:py-20 xl:grid-cols-7">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 border-t-2 border-on-dark/20 py-16 sm:grid-cols-3 lg:grid-cols-4 lg:py-20 xl:grid-cols-7">
           <div className="col-span-2 sm:col-span-3 lg:col-span-4 xl:col-span-2 xl:pr-10">
-            <Logo inverse />
+            <Logo inverse stacked />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-on-dark/75">
               Kozijnen vervangen in Enschede en Twente, met een voorstel waarin elk onderdeel apart staat.
             </p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-on-dark/75">
-              Kozijnstudio is onderdeel van{" "}
+              Gewoon Puik is onderdeel van{" "}
               <Link href="/mtb-bouw" className="text-on-dark underline underline-offset-4 hover:text-accent">
                 MTB Bouw
               </Link>
@@ -95,13 +95,22 @@ export function SiteFooter() {
           ))}
         </nav>
 
+        {/* Brand closer */}
+        <div className="mt-14 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <p className="text-h1 font-extrabold">Zo. Gewoon puik.</p>
+          <p className="text-sm leading-snug lg:pb-3 lg:text-right">
+            <span className="block text-base font-extrabold">Kozijnen vervangen in heel Twente</span>
+            <span className="font-semibold">Een merk van MTB Bouw</span>
+          </p>
+        </div>
+
         {/* Bottom bar: social + legal */}
         <div className="mt-10 flex flex-col items-start justify-between gap-6 border-t border-on-dark/20 py-8 lg:flex-row lg:items-center">
           <div className="flex gap-2">
             <ContactLink
               kind="whatsapp"
               location="footer"
-              className="flex size-12 items-center justify-center border border-on-dark/25 text-on-dark/80 transition-colors hover:bg-surface hover:text-ink"
+              className="flex size-12 items-center justify-center rounded-full border-2 border-on-dark/25 text-on-dark/80 transition-colors hover:bg-surface hover:text-ink"
             >
               <WhatsAppIcon className="size-5" />
               <span className="sr-only">WhatsApp</span>
@@ -111,7 +120,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram van MTB Bouw"
-              className="flex size-12 items-center justify-center border border-on-dark/25 text-on-dark/80 transition-colors hover:bg-surface hover:text-ink"
+              className="flex size-12 items-center justify-center rounded-full border-2 border-on-dark/25 text-on-dark/80 transition-colors hover:bg-surface hover:text-ink"
             >
               <InstagramIcon className="size-5" />
             </a>

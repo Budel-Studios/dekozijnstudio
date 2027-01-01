@@ -496,7 +496,7 @@ export const FAQ_ITEMS: Array<{ question: string; answer: string }> = [
   {
     question: "Waar werken jullie?",
     answer:
-      "We werken vanuit Enschede in Twente. De montage regelen we. Is er bouwkundig werk nodig, zoals een opening vergroten, dan doet MTB Bouw dat. De Kozijnstudio is een handelsnaam van MTB Bouw B.V.",
+      "We werken vanuit Enschede in Twente. De montage regelen we. Is er bouwkundig werk nodig, zoals een opening vergroten, dan doet MTB Bouw dat. Gewoon Puik is een handelsnaam van MTB Bouw B.V.",
   },
   {
     question: "Kom ik met nieuwe kozijnen in aanmerking voor subsidie?",

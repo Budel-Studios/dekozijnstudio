@@ -38,12 +38,12 @@ export function ProductSpecs({ product }: { product: ProductGids }) {
   const maten = maatRows(product.materiaal, product.profielValue);
 
   return (
-    <div className="border border-border bg-surface p-6 sm:p-8">
+    <div className="rounded-lg border border-border bg-surface p-6 sm:p-8">
       <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
         {/* Beeld + kerngegevens */}
         <div>
           {product.afbeelding && (
-            <div className="relative mb-4 aspect-square w-full overflow-hidden border border-border bg-surface">
+            <div className="relative mb-4 aspect-square w-full overflow-hidden rounded-lg border border-border bg-surface">
               <Image
                 src={product.afbeelding}
                 alt={`Doorsnede van het profiel ${product.titel}`}

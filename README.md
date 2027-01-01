@@ -1,6 +1,6 @@
-# De Kozijnstudio
+# Gewoon Puik (voorheen De Kozijnstudio)
 
-> De website van **De Kozijnstudio** (onderdeel van **MTB Bouw**) — de meest transparante kozijnleverancier van Nederland.
+> De website van **Gewoon Puik** (een merk van **MTB Bouw**): kozijnen in Enschede en Twente.
 
 Een premium, minimalistische marketing- en informatiesite voor kozijnen (kunststof, hout, aluminium), montage en bouwkundige aanpassingen. De drie pijlers: **transparante prijzen**, **compleet ontzorgen** en **samen besparen**.
 
@@ -71,4 +71,4 @@ De site is bedoeld voor deployment op **[Vercel](https://vercel.com)**, gekoppel
 
 ---
 
-© De Kozijnstudio / MTB Bouw. Privé-repository — alle rechten voorbehouden.
+© Gewoon Puik / MTB Bouw. Privé-repository — alle rechten voorbehouden.

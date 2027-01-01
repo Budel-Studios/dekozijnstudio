@@ -55,6 +55,7 @@ Elk feit hieronder is nu verborgen. Bevestigen = status op `verified` + `bron` +
 ## Merkstijl december 2026: wat nog ontbreekt
 - [ ] **Losse woningrender** in hoge resolutie, en de drie materiaalbeelden. Nu uit de homepage-render geknipt (648 px breed) en opgeschaald. Vervangen in `public/images/` met dezelfde bestandsnaam is genoeg.
 - [ ] **Eigen projectfoto's** met toestemming, voor `/inspiratie` en `/projecten`.
-- [ ] **Handelsnaam:** nagaan of "Kozijnstudio" bij de KvK is ingeschreven. Juridische teksten noemen nog "De Kozijnstudio" (`company.handelsnaam`).
+- [ ] **Handelsnaam:** "Gewoon Puik" bij de KvK inschrijven als handelsnaam van MTB Bouw B.V., vóór de nieuwe naam live gaat. Ook het merkenregister (BOIP) nakijken.
+- [ ] **Domein:** gewoonpuik.nl en gewoonpuik.com vastleggen. Overstappen is een apart klusje (`NEXT_PUBLIC_SITE_URL`, `company.website`, doorverwijzingen, Search Console).
 - [ ] **Mail in Vercel:** zonder `RESEND_API_KEY` meldt het formulier eerlijk dat het niet is aangesloten.
 - [ ] **Google Bedrijfsprofiel en sociale kanalen:** nieuwe naam en logo (`public/brand/logo-512.png`).

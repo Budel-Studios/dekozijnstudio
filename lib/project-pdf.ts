@@ -33,10 +33,10 @@ export type PdfData = {
   overzicht: Array<[string, string]>;
 };
 
-const INK: [number, number, number] = [35, 39, 42];
-const ACCENT: [number, number, number] = [255, 87, 56];
-const GREY: [number, number, number] = [100, 107, 109];
-const LINE: [number, number, number] = [220, 221, 216];
+const INK: [number, number, number] = [22, 32, 92];
+const ACCENT: [number, number, number] = [255, 138, 31];
+const GREY: [number, number, number] = [75, 83, 129];
+const LINE: [number, number, number] = [211, 218, 238];
 
 export function buildProjectPdf(data: PdfData): { blob: Blob; base64: string } {
   const doc = new jsPDF({ unit: "pt", format: "a4" });
@@ -61,7 +61,7 @@ export function buildProjectPdf(data: PdfData): { blob: Blob; base64: string } {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(16);
-  doc.text("Kozijnstudio", margin + 18, y + 24);
+  doc.text("Gewoon Puik", margin + 18, y + 24);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(11);
   doc.text("Projectaanvraag", margin + 18, y + 42);

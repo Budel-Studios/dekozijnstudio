@@ -1,9 +1,9 @@
-# CLAUDE.md — Kozijnstudio
+# CLAUDE.md — Gewoon Puik (voorheen Kozijnstudio)
 
 > Projectgeheugen voor Claude Code. Lees dit aan het begin van elke sessie. Bevat bedrijf, merk, stack, conventies en harde regels.
 
 ## Bedrijf
-- **Naam:** Kozijnstudio (onderdeel van **MTB Bouw**; handelsnaam tot nu toe "De Kozijnstudio").
+- **Naam:** Gewoon Puik (een merk van **MTB Bouw**, alleen voor kozijnen; tot januari 2027 "Kozijnstudio").
 - **Tagline:** "De meest transparante kozijnleverancier van Nederland." *(merkclaim — onderbouwbaar houden of verdedigbaar herformuleren i.v.m. misleidende-reclameregels)*
 - **Missie:** de kozijnenmarkt is ondoorzichtig; wij maken prijzen en proces volledig transparant en ontzorgen compleet.
 - **Werkgebied:** start in Twente & Oost-Nederland, architectuur schaalbaar naar landelijk.
@@ -22,33 +22,33 @@
 - **Geen verzonnen content:** ontbrekende prijzen, foto's, cijfers en levertijden als duidelijke placeholder markeren.
 - **IP:** Kozijn.nl en concurrenten alleen als inspiratie/structuur gebruiken — originele teksten en eigen design, niets kopiëren.
 
-## Merk & design system (actief sinds 17-12-2026, keuze gebruiker)
-Richting: **slank hoeklogo, antraciet en fel koraaloranje**. Rustig, verfijnd, helder, persoonlijk, vakkundig. Veel witruimte en grote architectuurfoto's, dunne lijnen, weinig oranje. Vervangt de groene rebrand en het logo "hoekprofiel"; oudere notities verderop over mint, lime, forest, Hanken Grotesk, Sora of Bricolage gelden niet meer.
+## Merk & design system (actief sinds 1-1-2027, keuze eigenaar)
+Richting: **dezelfde speelse stijl als Jimmik** (ook een merk van MTB Bouw), met een **eigen logo en eigen kleuren**. Ronde wolkjes, reusachtige antwoorden, effen kleurvlakken, één oranje ding per beeld. Vervangt het hoeklogo, antraciet/koraal en het hoekige ontwerp; oudere notities verderop over mint, lime, forest, Manrope, hoekmotief, "geen ronde hoeken" en de oude naam gelden niet meer.
 
-- **Merknaam:** Kozijnstudio (logo: KOZIJNSTUDIO). `company.naam`. De eerdere naam "De Kozijnstudio" blijft alleen staan waar het om de handelsnaam gaat (`company.handelsnaam`, juridische teksten, schema.org `alternateName`).
-- **Designsysteem:** https://claude.ai/artifact/UX7UahC9Qd4tJhukbUeSCX (privé) en `/styleguide` (development en Vercel-previews).
-- **Tokens** in `app/globals.css` (`@theme`), als variabele én als Tailwind-klasse:
+- **Merknaam:** Gewoon Puik. In het logo altijd met "kozijnen" erbij, beide woorden even groot. `company.naam`; `company.vorigeNaam` ("Kozijnstudio") blijft alleen voor schema.org en de privacyverklaring. Domein is nog www.kozijnstudio.com (`lib/site.ts`).
+- **Merkboek:** https://claude.ai/artifact/QwAjE6Yc9XpwfKvbTqQ5u3 (privé) en `/styleguide` (development en Vercel-previews).
+- **Slogans:** kernslogan "Van tocht naar thuis.", afsluiter "Zo. Gewoon puik.", campagne "Het huis praat terug": een opmerking in een wolkje, daaronder groot het droge antwoord (hooguit vier woorden). Niemand is het mikpunt, en een grap is nooit een claim.
+- **Tokens** in `app/globals.css` (`@theme`):
   | Token | Hex | Gebruik |
   |---|---|---|
-  | `bg` | `#F7F5F4` | hoofdachtergrond |
-  | `surface` | `#FFFFFF` | formulieren, enkel vlak |
-  | `ink` / `dark` | `#23272A` | tekst / donkere sectie |
-  | `muted` | `#646B6D` | toelichting |
-  | `accent` (`accent-hover` `#FF7A61`) | `#FF5738` | primaire knop met **ink**-tekst, hoekmotief. Nooit als tekst op licht (2,9:1) |
-  | `accent-soft` | `#FFF0EB` | gekozen optie, opmerking |
-  | `accent-ink` | `#B93522` | kleine oranje tekst, links, cijfers op licht |
-  | `border` / `border-strong` | `#DCDDD8` / `#7F8587` | lijnen / rand van velden (3:1) |
-  | `on-dark` | `#FFFFFF` | tekst op donker |
+  | `bg` / `surface` | `#FFFFFF` | hoofdachtergrond, wolkjes, kaarten |
+  | `sky` (lucht) | `#CDE6FB` | kop van elke pagina, rustig vlak |
+  | `butter` (boter) / `peach` (perzik) | `#FFE79E` / `#FFD8C6` | kleurvlakken |
+  | `ink` / `dark` (nachtblauw) | `#16205C` | tekst / donkere sectie |
+  | `muted` | `#4B5381` | toelichting |
+  | `accent` (lampje; `accent-hover` `#FFA24D`) | `#FF8A1F` | primaire knop met **ink**-tekst, één ding per beeld. Nooit als tekst op licht (2,4:1) |
+  | `accent-soft` | `#FFF3CE` | gekozen optie, opmerking |
+  | `accent-ink` | `#2B3FB0` | links, cijfers en icoontjes op licht |
+  | `border` / `border-strong` | `#D3DAEE` / `#6F7AA8` | lijnen / rand van velden |
   | `error` | `#B42318` | foutmelding, altijd met tekst |
-- **Typografie:** Manrope, zelf gehost (`app/fonts`, `next/font/local`). `text-h1` (homepage), `text-h1-page`, `text-h2`, `text-h3`, `text-base` (16–18 px) zijn fluid. Koppen 400, tussenkoppen 500, knoppen en navigatie 600. Ruime letterspatiëring alleen in het logo en `label-caps`.
-- **Vorm:** radius 0–4 px (`rounded-sm` alleen op knoppen en velden), geen pills, schaduwen, glaseffecten of kleurverlopen. Secties delen één achtergrond en worden gescheiden door een dunne lijn; `py-section` is de sectieruimte. Inhoud max. 1280 px, lopende tekst max. 65 tekens.
-- **Donker:** één keer per pagina: de contactsectie (`CtaBlok`) plus de footer.
-- **Hoekmotief:** `components/ui/corner-accent.tsx`, hooguit op één foto per scherm, nooit op kaarten.
-- **Logo:** `components/logo.tsx`, bestanden in `public/brand/` (echte paden, geen font nodig): `logo`, `logo-inverse`, `logo-mono`, `logo-mono-white`, `logo-mark`, `logo-mark-inverse`, `logo-mark-mono`, `favicon` (stevigere lijn). Vrije ruimte: een kwart van de beeldmerkhoogte.
+- **Typografie:** Figtree, zelf gehost (`app/fonts`). Koppen 800, dicht op elkaar. Knoppen 700, menu 600. Geen hoofdletters met ruime spatiëring.
+- **Vorm:** `rounded-full` voor knoppen en menubalk, `rounded-sm` (12 px) velden, `rounded-md` wolkjes, `rounded-lg` kaarten, `rounded-xl` grote foto's. Geen schaduwen of verlopen. `Section tone="soft"` wisselt vanzelf van kleur (boter, lucht, perzik); `tone="paper"` is wit; `tone="ink"` één keer per pagina (`CtaBlok`).
+- **Wolkje:** `components/ui/bubble.tsx`, scherpe punt linksonder. `CtaBlok`: de vraag (`titel`) in het wolkje, `antwoord` groot eronder. **Illustraties:** `components/ui/illustraties.tsx`.
+- **Logo:** `components/logo.tsx` (één regel in de menubalk, `stacked` in de footer), bestanden in `public/brand/`. De twee o's zijn ramen; in één brandt licht.
 - **Hoofdactie:** overal "Plan een adviesgesprek" → `/offerte` (opent het aanvraagpaneel).
-- **Menu:** Kozijnen · Werkwijze · Inspiratie · Contact (`lib/navigation.ts`), vanaf `lg` als balk.
-- **Beelden:** `data/inspiratie.ts`. De woning- en materiaalbeelden zijn conceptrenders (uit de homepage-render geknipt en opgeschaald); altijd als conceptbeeld of sfeerbeeld benoemen. Vervangen zodra er losse originelen of eigen projectfoto's zijn.
-- **Homepage-H1:** "Meer licht. Meer thuis." met "Kozijnen vervangen in Enschede" als klein eerste deel van dezelfde H1 (SEO-focus blijft).
+- **Menu:** Kozijnen · Werkwijze · Inspiratie · Contact (`lib/navigation.ts`), vanaf `lg` als ronde witte balk.
+- **Beelden:** `data/inspiratie.ts`. Het zijn conceptrenders; altijd als conceptbeeld of sfeerbeeld benoemen. Vervangen zodra er eigen projectfoto's zijn.
+- **Homepage-H1:** "Van tocht naar thuis." met "Kozijnen vervangen in Enschede" als klein eerste deel van dezelfde H1 (SEO-focus blijft).
 
 ## Tech & conventies
 - **Next.js (App Router) + TypeScript + TailwindCSS.** Server Components voor content/SEO-pagina's.

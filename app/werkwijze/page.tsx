@@ -15,7 +15,7 @@ import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 export const metadata = pageMetadata({
   title: "Van eerste vraag tot nieuwe kozijnen",
   description:
-    "Van eerste foto's en wensen tot inmeten, een voorstel en uitvoering. Ontdek hoe een kozijntraject bij Kozijnstudio wordt voorbereid.",
+    "Van eerste foto's en wensen tot inmeten, een voorstel en uitvoering. Ontdek hoe een kozijntraject bij Gewoon Puik wordt voorbereid.",
   path: "/werkwijze",
 });
 
@@ -196,6 +196,7 @@ export default function WerkwijzePage() {
 
       <CtaBlok
         titel="Klaar voor de eerste stap?"
+        antwoord="Wij ook."
         lead="Vertel ons wat je wilt veranderen aan je kozijnen. Foto's helpen, maar zijn niet nodig."
         actions={
           <>

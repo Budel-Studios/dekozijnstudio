@@ -180,7 +180,7 @@ function faqGroups(): Array<{ title: string; items: FaqItem[] }> {
             <>
               Ja. Is er bouwkundig werk nodig, zoals een grotere opening, een nieuwe
               latei of aangepast metselwerk, dan doet MTB Bouw dat werk. De
-              Kozijnstudio is een handelsnaam van {company.entiteit}, dus het valt
+              Gewoon Puik is een handelsnaam van {company.entiteit}, dus het valt
               onder dezelfde planning. Lees meer over{" "}
               <Link href="/bouwkundige-aanpassingen" className={link}>
                 bouwkundige aanpassingen
@@ -353,7 +353,7 @@ export default function FaqPage() {
             staan de stappen, wat er in je voorstel komt en de vragen die daarover het meest gesteld worden.
           </p>
 
-          <div className="mt-10 border border-border bg-bg p-6 text-center">
+          <div className="mt-10 rounded-lg border border-border bg-bg p-6 text-center">
             <p className="font-medium text-ink">Staat je vraag er niet bij?</p>
             <p className="mt-2 text-sm text-muted">
               Neem contact met ons op, dan helpen we je verder.

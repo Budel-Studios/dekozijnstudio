@@ -12,9 +12,9 @@ import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { MODULES } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  absoluteTitle: "Contact met Kozijnstudio in Enschede",
+  absoluteTitle: "Contact met Gewoon Puik in Enschede",
   description:
-    "Een vraag over kozijnen in Enschede of Twente? Neem contact op met Kozijnstudio of stuur informatie over jouw woning en wensen.",
+    "Een vraag over kozijnen in Enschede of Twente? Neem contact op met Gewoon Puik of stuur informatie over jouw woning en wensen.",
   path: "/contact",
 });
 
@@ -32,7 +32,7 @@ export default function ContactPage() {
       />
       <PageHero
         eyebrow="Contact"
-        title="Neem contact op met Kozijnstudio"
+        title="Neem contact op met Gewoon Puik"
         lead={`Een vraag over kozijnen, materialen, subsidie of ons werkgebied? Bel, mail of app ons.${reactietermijn ? ` ${reactietermijn}.` : ""}`}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
@@ -43,7 +43,7 @@ export default function ContactPage() {
             <Eyebrow>Direct contact</Eyebrow>
             <h2 className="mb-6 mt-4 text-h3 text-ink">Bellen, mailen of appen</h2>
             <div className="space-y-4">
-              <div className="border border-border bg-bg p-5">
+              <div className="rounded-lg bg-sky p-5">
                 <p className="label-caps text-muted">Telefoon</p>
                 <p className="mt-1 font-medium text-ink">
                   <ContactLink kind="phone" location="contact" className="hover:text-accent-ink">
@@ -52,7 +52,7 @@ export default function ContactPage() {
                 </p>
                 <p className="mt-1 text-sm text-muted">Bereikbaar {company.openingstijden}</p>
               </div>
-              <div className="border border-border bg-bg p-5">
+              <div className="rounded-lg bg-sky p-5">
                 <p className="label-caps text-muted">WhatsApp</p>
                 <p className="mt-1 font-medium text-ink">
                   <ContactLink kind="whatsapp" location="contact" className="hover:text-accent-ink">
@@ -61,7 +61,7 @@ export default function ContactPage() {
                 </p>
                 <p className="mt-1 text-sm text-muted">Handig om foto&apos;s van je huidige kozijnen te sturen</p>
               </div>
-              <div className="border border-border bg-bg p-5">
+              <div className="rounded-lg bg-sky p-5">
                 <p className="label-caps text-muted">E-mail</p>
                 <p className="mt-1 font-medium text-ink">
                   <a href={`mailto:${company.email}`} className="hover:text-accent-ink">
@@ -88,7 +88,7 @@ export default function ContactPage() {
               )}
             </div>
 
-            <div className="mt-10 border border-border bg-surface p-6">
+            <div className="mt-10 rounded-lg border border-border bg-surface p-6">
               <p className="label-caps text-muted">Adres</p>
               <p className="mt-2 font-medium text-ink">
                 {company.naam}

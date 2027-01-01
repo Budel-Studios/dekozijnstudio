@@ -55,7 +55,7 @@ export default function NotFound() {
             <Link
               key={s.href}
               href={s.href}
-              className="group flex items-center justify-between gap-3 border border-border bg-surface px-4 py-3 text-left transition-colors hover:border-ink/40"
+              className="group flex items-center justify-between gap-3 rounded-sm border border-border bg-surface px-4 py-3 text-left transition-colors hover:border-ink/40"
             >
               <span>
                 <span className="block text-sm font-medium text-ink group-hover:text-accent-ink">{s.label}</span>

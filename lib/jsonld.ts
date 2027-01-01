@@ -26,7 +26,7 @@ export function organizationSchema() {
     "@type": "HomeAndConstructionBusiness",
     "@id": ORGANIZATION_ID,
     name: company.naam,
-    alternateName: company.handelsnaam,
+    alternateName: company.vorigeNaam,
     legalName: company.entiteit,
     url: SITE_URL,
     logo: `${SITE_URL}/brand/logo-512.png`,

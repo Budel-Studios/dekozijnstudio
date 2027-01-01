@@ -8,7 +8,7 @@ import { MODULES } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Privacyverklaring",
   description:
-    "Welke gegevens De Kozijnstudio verwerkt als je een voorstel aanvraagt of contact opneemt, waarvoor we ze gebruiken, hoe lang we ze bewaren en wat je rechten zijn.",
+    "Welke gegevens Gewoon Puik verwerkt als je een voorstel aanvraagt of contact opneemt, waarvoor we ze gebruiken, hoe lang we ze bewaren en wat je rechten zijn.",
   path: "/privacy",
 });
 
@@ -34,9 +34,9 @@ export default function PrivacyPage() {
     >
       <h2>1. Wie zijn wij?</h2>
       <p>
-        {company.handelsnaam} is een handelsnaam van {zinEinde(company.entiteit)} {company.entiteit} is
+        {company.handelsnaam} (voorheen {company.vorigeNaam}) is een handelsnaam van {zinEinde(company.entiteit)} {company.entiteit} is
         verantwoordelijk voor de verwerking van je persoonsgegevens zoals beschreven in deze
-        privacyverklaring. MTB Bouw en De Kozijnstudio zijn dus hetzelfde bedrijf.
+        privacyverklaring. MTB Bouw en Gewoon Puik zijn dus hetzelfde bedrijf.
       </p>
       <ul>
         <li>KvK: {company.kvk}</li>
@@ -171,7 +171,7 @@ export default function PrivacyPage() {
         <li>Instanties waaraan we volgens de wet gegevens moeten geven.</li>
       </ul>
       <p>
-        Hoort er bouwkundig werk bij je project, dan voert MTB Bouw dat uit. Omdat De Kozijnstudio
+        Hoort er bouwkundig werk bij je project, dan voert MTB Bouw dat uit. Omdat Gewoon Puik
         en MTB Bouw hetzelfde bedrijf zijn, delen we je gegevens daarvoor niet met een andere
         partij.
       </p>

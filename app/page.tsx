@@ -12,6 +12,7 @@ import { StepsRow } from "@/components/ui/steps-row";
 import { TextLink } from "@/components/ui/text-link";
 import { CtaBlok } from "@/components/kozijnen/cta-blok";
 import { HeroHome } from "@/components/home/hero-home";
+import { HuisPraatTerug } from "@/components/home/huis-praat-terug";
 import { MateriaalKaarten } from "@/components/home/materiaal-kaarten";
 import { InspiratieBeeld } from "@/components/inspiratie-beeld";
 import { inspiratieBeelden } from "@/data/inspiratie";
@@ -36,7 +37,7 @@ import { company } from "@/data/company";
  * No product teaser while there are no confirmed prices.
  */
 export const metadata = pageMetadata({
-  absoluteTitle: "Kozijnen vervangen in Enschede | Kozijnstudio",
+  absoluteTitle: "Kozijnen vervangen in Enschede | Gewoon Puik",
   description:
     "Kozijnen vervangen in Enschede? Van inmeten tot afwerking, met een voorstel waarin kozijn, glas, montage en afwerking apart staan. Plan een adviesgesprek.",
   path: "/",
@@ -218,6 +219,19 @@ export default function Home() {
         </Container>
       </Section>
 
+      {/* Campagne: het huis praat terug */}
+      <Section>
+        <Container>
+          <SectionHeading
+            title="Het huis praat terug."
+            intro="Je zegt thuis elke dag dezelfde dingen. Luister eens wat je ramen ervan vinden."
+          />
+          <div className="mt-10 lg:mt-12">
+            <HuisPraatTerug />
+          </div>
+        </Container>
+      </Section>
+
       <Section id="inspiratie" className="scroll-mt-20">
         <Container>
           <SectionHeading
@@ -252,7 +266,7 @@ export default function Home() {
             <h2 className="mt-4 text-h2 text-ink">Wanneer is het tijd om je kozijnen te vervangen?</h2>
             <FeatureList className="mt-6" items={signalen} />
           </div>
-          <div className="self-start border border-border bg-bg p-7">
+          <div className="self-start rounded-lg bg-peach p-7">
             <h3 className="text-h3 text-ink">Is vervangen altijd nodig?</h3>
             <p className="mt-3 leading-relaxed text-ink/70">
               Nee. Zijn de kozijnen zelf nog goed en gaat het vooral om warmteverlies, dan kan ander glas soms genoeg
@@ -349,7 +363,7 @@ export default function Home() {
                 .
               </p>
             </Callout>
-            <div className="mt-8 border border-border bg-bg p-6">
+            <div className="mt-8 rounded-lg border border-border bg-bg p-6">
               <h3 className="text-lg font-semibold text-ink">Planning en overlast</h3>
               <p className="mt-2 leading-relaxed text-ink/70">
                 Hoe lang het werk duurt, hangt af van het aantal kozijnen, de bereikbaarheid en eventueel bouwkundig

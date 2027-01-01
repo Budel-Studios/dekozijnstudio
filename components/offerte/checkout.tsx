@@ -240,7 +240,7 @@ export function Checkout() {
 
   if (!loaded) {
     return (
-      <div className="border border-border bg-surface p-8 text-sm text-muted">
+      <div className="rounded-lg border border-border bg-surface p-8 text-sm text-muted">
         Project laden…
       </div>
     );
@@ -248,7 +248,7 @@ export function Checkout() {
 
   if (done) {
     return (
-      <div className="border border-border bg-surface p-8 text-center sm:p-12">
+      <div className="rounded-lg border border-border bg-surface p-8 text-center sm:p-12">
         <div className="mx-auto mb-5 flex size-14 items-center justify-center bg-accent-soft">
           <CheckIcon className="size-7 text-accent-ink" />
         </div>
@@ -262,7 +262,7 @@ export function Checkout() {
           {pdfUrl && (
             <a
               href={pdfUrl}
-              download="projectaanvraag-dekozijnstudio.pdf"
+              download="projectaanvraag-gewoonpuik.pdf"
               className="inline-flex h-11 items-center justify-center gap-2 bg-accent px-6 text-sm font-medium text-ink transition-colors hover:bg-accent-hover"
             >
               ↓ Download pdf
@@ -278,7 +278,7 @@ export function Checkout() {
   // Leeg mandje
   if (loaded && items.length === 0) {
     return (
-      <div className="border border-border bg-surface p-8 text-center sm:p-12">
+      <div className="rounded-lg border border-border bg-surface p-8 text-center sm:p-12">
         <p className="font-display text-xl font-semibold text-ink">Je project is nog leeg</p>
         <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted">
           Stel je eerste kozijn samen in de configurator en voeg het toe aan je
@@ -316,12 +316,12 @@ export function Checkout() {
         ))}
 
         {/* ISDE — explanation only; amounts appear once the rates are checked (data/subsidie.ts) */}
-        <section className="border border-border bg-surface p-6 sm:p-8">
+        <section className="rounded-lg border border-border bg-surface p-6 sm:p-8">
           <h2 className="font-display text-lg text-ink">Subsidie (ISDE)</h2>
           {totals.isde.eligible ? (
             <>
               {totals.isde.subsidie > 0 ? (
-                <div className="mt-4 border border-border bg-accent-soft p-5">
+                <div className="mt-4 rounded-md bg-accent-soft p-5">
                   <p className="text-sm text-muted">Indicatieve ISDE-subsidie (ontvang je van RVO)</p>
                   <p className="font-display text-2xl font-semibold text-accent-ink">− {formatEuro(totals.isde.subsidie)}</p>
                   <p className="mt-1 text-xs text-muted">o.b.v. ± {totals.isde.glasM2.toFixed(1)} m² HR++- of triple glas in dit project</p>
@@ -361,7 +361,7 @@ export function Checkout() {
         </section>
 
         {/* Gegevens */}
-        <section className="border border-border bg-surface p-6 sm:p-8">
+        <section className="rounded-lg border border-border bg-surface p-6 sm:p-8">
           <h2 className="font-display text-lg text-ink">Je gegevens</h2>
           <p className="mt-1.5 text-sm text-muted">
             We gebruiken ze alleen om op je project te reageren.
@@ -395,7 +395,7 @@ export function Checkout() {
           {errors.privacyAkkoord && <p className="mt-1.5 text-sm text-error">{errors.privacyAkkoord}</p>}
 
           {submitError && (
-            <p role="alert" className="mt-5 border border-error bg-surface px-4 py-3 text-sm text-error">{submitError}</p>
+            <p role="alert" className="mt-5 rounded-sm border border-error bg-surface px-4 py-3 text-sm text-error">{submitError}</p>
           )}
 
           <div className="mt-6">
@@ -407,7 +407,7 @@ export function Checkout() {
       </div>
 
       {/* ── Prijsoverzicht (sticky) ── */}
-      <aside className="border border-border bg-bg p-6 lg:sticky lg:top-32">
+      <aside className="rounded-lg border border-border bg-bg p-6 lg:sticky lg:top-32">
         <p className="label-caps text-muted">Projectoverzicht</p>
         <p className="mt-1 text-sm text-muted">{items.length} kozijn{items.length === 1 ? "" : "en"}</p>
         <div className="mt-4">
@@ -442,7 +442,7 @@ function ProjectCard({
   const c = item.config;
 
   return (
-    <section className="border border-border bg-surface p-6 sm:p-8">
+    <section className="rounded-lg border border-border bg-surface p-6 sm:p-8">
       <div className="flex items-start justify-between gap-4">
         <h3 className="font-display text-lg font-semibold text-ink">Kozijn {index + 1}</h3>
         <button type="button" onClick={onRemove} className="text-sm font-medium text-muted underline underline-offset-2 hover:text-error">
@@ -451,7 +451,7 @@ function ProjectCard({
       </div>
 
       <div className="mt-5 grid gap-6 sm:grid-cols-[150px_1fr] sm:items-start">
-        <div data-kozijn-preview className="border border-border bg-bg p-3">
+        <div data-kozijn-preview className="rounded-sm border border-border bg-bg p-3">
           <KozijnPreview config={c} />
         </div>
         <dl className="space-y-1.5 text-sm">

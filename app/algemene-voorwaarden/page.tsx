@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Algemene voorwaarden",
   description:
-    "De algemene voorwaarden van De Kozijnstudio: voorstellen en prijzen, inmeten, betaling, levering en montage, annuleren, garantie, klachten en aansprakelijkheid.",
+    "De algemene voorwaarden van Gewoon Puik: voorstellen en prijzen, inmeten, betaling, levering en montage, annuleren, garantie, klachten en aansprakelijkheid.",
   path: "/algemene-voorwaarden",
 });
 
@@ -13,7 +13,7 @@ export default function AlgemeneVoorwaardenPage() {
   return (
     <LegalLayout
       title="Algemene voorwaarden"
-      intro="Deze voorwaarden gelden voor alle voorstellen, overeenkomsten, leveringen en werkzaamheden van De Kozijnstudio."
+      intro="Deze voorwaarden gelden voor alle voorstellen, overeenkomsten, leveringen en werkzaamheden van Gewoon Puik."
       path="/algemene-voorwaarden"
       lastUpdated="oktober 2026"
     >

@@ -26,9 +26,9 @@ export function PageHero({
   const hasMedia = media !== undefined;
 
   return (
-    <section className="bg-bg">
+    <section className="bg-sky">
       <Container
-        className={`py-12 sm:py-16 lg:py-24 ${hasMedia ? "grid items-center gap-10 lg:grid-cols-2 lg:gap-16" : ""}`}
+        className={`pb-14 pt-8 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-14 ${hasMedia ? "grid items-center gap-10 lg:grid-cols-2 lg:gap-16" : ""}`}
       >
         <div>
           {breadcrumbs && (
@@ -41,7 +41,7 @@ export function PageHero({
             {title}
           </h1>
           {lead && (
-            <p className="mt-6 max-w-2xl text-lg text-muted">
+            <p className="mt-6 max-w-2xl text-lg text-ink">
               {lead}
             </p>
           )}

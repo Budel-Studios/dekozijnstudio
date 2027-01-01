@@ -9,11 +9,11 @@ export function ScopeTabel({ ids }: { ids?: string[] }) {
   const rows = ids ? MONTAGE_SCOPE.filter((r) => ids.includes(r.id)) : MONTAGE_SCOPE;
   const metStatus = isVerified("montagescope");
   return (
-    <div tabIndex={0} role="region" aria-label="Tabel, scroll opzij voor meer" className="overflow-x-auto border border-border bg-surface">
+    <div tabIndex={0} role="region" aria-label="Tabel, scroll opzij voor meer" className="overflow-x-auto rounded-lg border border-border bg-surface">
       <table className="w-full min-w-[36rem] text-left text-sm">
         <caption className="sr-only">Onderdelen van het monteren van kozijnen</caption>
         <thead>
-          <tr className="border-b border-border bg-bg text-xs uppercase tracking-widest text-muted">
+          <tr className="border-b border-border bg-bg text-xs font-semibold text-muted">
             <th scope="col" className="px-5 py-3 font-semibold">Onderdeel</th>
             <th scope="col" className="px-5 py-3 font-semibold">Wat het inhoudt</th>
             {metStatus && (

@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils";
 type CalloutVariant = "info" | "warning" | "disclaimer";
 
 const styles: Record<CalloutVariant, string> = {
-  info: "border-border bg-accent-soft text-ink",
-  warning: "border-border bg-accent-soft text-ink",
+  info: "bg-accent-soft text-ink",
+  warning: "bg-accent-soft text-ink",
   disclaimer:
-    "border-border bg-bg text-muted text-sm",
+    "border border-border bg-bg text-muted text-sm",
 };
 
 /**
@@ -28,7 +28,7 @@ export function Callout({
   return (
     <div
       className={cn(
-        "self-start border px-5 py-4",
+        "self-start rounded-md rounded-bl-none px-6 py-5",
         styles[variant],
         className,
       )}

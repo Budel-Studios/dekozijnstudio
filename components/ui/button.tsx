@@ -6,10 +6,10 @@ type Variant = "primary" | "secondary" | "ghost" | "light";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border py-3 text-center text-[1rem] font-semibold leading-tight transition-colors duration-200 [&_svg]:size-4 [&_svg]:shrink-0";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 py-3 text-center text-[1rem] font-bold leading-tight transition-colors duration-200 [&_svg]:size-4 [&_svg]:shrink-0";
 
-// Flat buttons, radius 4 px, at least 48 px high. Only the colour changes on
-// hover. Orange always carries dark text (4.8:1), never white.
+// Flat, fully round buttons, at least 48 px high. Only the colour changes on
+// hover. Orange always carries dark text (6.4:1), never white.
 const variants: Record<Variant, string> = {
   primary: "border-transparent bg-accent text-ink hover:bg-accent-hover",
   secondary: "border-ink bg-transparent text-ink hover:bg-dark hover:text-on-dark",

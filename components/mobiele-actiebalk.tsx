@@ -60,14 +60,14 @@ export function MobieleActiebalk() {
         <ContactLink
           kind="phone"
           location="actiebalk"
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-sm border border-ink px-4 text-[1rem] font-semibold text-ink"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-full border-2 border-ink px-4 text-[1rem] font-semibold text-ink"
         >
           <PhoneIcon className="size-4" />
           Bel
         </ContactLink>
         <Link
           href={href}
-          className="inline-flex h-12 flex-1 items-center justify-center rounded-sm bg-accent px-3 text-[1rem] font-semibold text-ink transition-colors hover:bg-accent-hover"
+          className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-accent px-3 text-[1rem] font-bold text-ink transition-colors hover:bg-accent-hover"
         >
           Plan een adviesgesprek
         </Link>

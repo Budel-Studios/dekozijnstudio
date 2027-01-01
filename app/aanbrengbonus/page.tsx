@@ -40,7 +40,7 @@ const stappen: Step[] = [
   {
     title: "Die persoon wordt klant",
     description:
-      "De persoon die je aandraagt noemt jouw code bij de aanvraag en geeft daarna zelf opdracht aan Kozijnstudio.",
+      "De persoon die je aandraagt noemt jouw code bij de aanvraag en geeft daarna zelf opdracht aan Gewoon Puik.",
   },
   {
     title: "Je ontvangt je bonus",
@@ -58,7 +58,7 @@ const stappen: Step[] = [
 ];
 
 const goedOmTeWeten = [
-  "Je hebt zelf een opdracht gegeven aan Kozijnstudio",
+  "Je hebt zelf een opdracht gegeven aan Gewoon Puik",
   "Je draagt iemand aan binnen je aanbrengjaar",
   "De persoon die je aandraagt, had nog geen aanvraag of opdracht bij ons lopen",
   "Je krijgt de bonus nadat het aangedragen project is opgeleverd en betaald",
@@ -85,7 +85,7 @@ export default function AanbrengbonusPage() {
       <PageHero
         eyebrow="Aanbrengbonus"
         title="Beveel ons aan en ontvang een bonus"
-        lead="Ben je klant bij Kozijnstudio en ken je iemand die ook nieuwe kozijnen wil? Draag diegene aan. Wordt die persoon klant, dan ontvang je een bonus."
+        lead="Ben je klant bij Gewoon Puik en ken je iemand die ook nieuwe kozijnen wil? Draag diegene aan. Wordt die persoon klant, dan ontvang je een bonus."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Aanbrengbonus" }]}
         actions={
           <>
@@ -142,6 +142,7 @@ export default function AanbrengbonusPage() {
 
       <CtaBlok
         titel="Nog geen klant?"
+        antwoord="Dat kan nog."
         lead="Plan een adviesgesprek voor je eigen kozijnen. Na je akkoord krijg je je persoonlijke aanbrengcode."
         actions={
           <>

@@ -14,13 +14,13 @@ export function MontageTarieven() {
 
   return (
     <div>
-      <div className="overflow-hidden border border-border bg-surface">
+      <div className="overflow-hidden rounded-lg border border-border bg-surface">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">
             Montagetarieven per eenheid, inclusief btw
           </caption>
           <thead>
-            <tr className="border-b border-border bg-bg text-xs uppercase tracking-widest text-muted">
+            <tr className="border-b border-border bg-bg text-xs font-semibold text-muted">
               <th scope="col" className="px-5 py-3 font-semibold">
                 Werkzaamheid
               </th>
